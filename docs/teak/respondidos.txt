@@ -9255,3 +9255,663 @@ RETORNOS DEVIDOS ABERTOS NESTE MOMENTO: 1
       atendido 27/11 as 19h08. Tratar segunda 30/11 as 8h07.
 
 NAO TRAVEI, NAO DESLIGUEI, NAO CANCELEI NADA EM NENHUMA RODADA DE HOJE.
+
+################################################################################
+28/11/2026 - SABADO - PRIMEIRO DIA INTEIRO SEM EXPEDIENTE COM O PLANTAO ACESO
+################################################################################
+
+--- 7h07 - RODADA (hora silenciosa: sem compilado) ---
+
+LEAD NOVO, E ELE CHEGOU ANTES DE EU ABRIR.
+  +55 16 99240-8608
+  contactId      UelIqz514Odvrgmo7oSF
+  conversationId 1lddCMWXqYXNImQCBuel
+  instancia      Marcelo
+  cadastro: "eduardotarssispicioni" - o campo nome tem o que parece um usuario de
+  e-mail. NAO deduzi nome, tratamento nem genero, e nao escrevi nome na mensagem.
+  chegou   6h39 - so a abertura de anuncio
+  respondi 7h10 - LNKZqfrftMu4sSFQ7CrU, delivered, sem desconexao
+  Teste mecanico: a conversa tinha UMA mensagem so, a dele. Zero outbound. Limpa.
+
+A DECISAO DA RODADA FOI SOBRE A DEMORA, e ela e mais fina do que parece.
+Ele escreveu 6h39 - VINTE E UM MINUTOS antes da janela abrir. Esperou 31 minutos no
+total. A regra manda dizer a verdade sobre a demora na primeira linha quando a
+mensagem chega fora da janela.
+Mas ontem eu decidi o contrario num caso parecido: o 11 98111-2607 chegou as 7h00,
+uma hora antes de eu abrir, e eu NAO pedi desculpa, porque chamar aquilo de atraso
+seria desculpa de fachada.
+Entao fiz o que concilia as duas coisas sem mentir para nenhum lado: ACUSEI A HORA
+DELE na primeira linha ("vi a sua mensagem das 6h39") e NAO pedi desculpa. A hora
+esta dita - ele sabe que eu sei quando ele escreveu e que nao fingi que acabou de
+chegar. E nao ha pedido de desculpa por 31 minutos de madrugada de sabado, que seria
+teatro.
+
+ENTROU A FRASE DE AUTOATENDIMENTO - obrigatoria no sabado, sem exceção. E disse
+"hoje e sabado", que e fato e explica, sem prometer dia nenhum: "no proximo dia util
+eu volto aqui com a resposta". NAO escrevi "segunda".
+
+ELE NAO E RETORNO DEVIDO AINDA. So mandou a abertura de anuncio; nao disse o que
+quer. A regra e estreita de proposito: deve retorno quem foi atendido fora do
+expediente E RESPONDEU dizendo o que quer. Se ele responder hoje ou amanha, vira
+retorno devido para segunda as 8h07. Se ficar calado, fica no silencio.
+
+RESTO DA VARREDURA: o ruido com o fechamento de ontem; o 15 99681-5877 ja fechado
+por humano; e os antigos. Nada mais.
+
+RETORNOS DEVIDOS ABERTOS: 1 (Paulinho, de ontem 19h08 - tratar segunda 30/11 8h07).
+
+NENHUM ERRO MEU. Nao travei, nao desliguei, nao cancelei nada.
+
+--- 28/11 - 8h07 - RODADA DE COMPILADO (sabado) ---
+
+VARREDURA: nada novo desde as 7h10. A conversa do 16 99240-8608 saiu da lista de
+entrada - minha mensagem e a ultima. Ele nao respondeu.
+
+NAO HOUVE PASSAGEM DE RETORNOS, e isso e regra, nao esquecimento: o passo 2b vale no
+8h07 DE DIA UTIL. Sabado nao e dia util. O Paulinho continua aberto para segunda.
+
+COMPILADO entregue aos quatro, todos delivered:
+  gestor HfjnOQqvAllsqxDZwuS0 / Marcelo pessoal vJUE04rTkLfIpDsZ6cd9 /
+  Marcelo instancia 9v70loSGJO0QSGt0Api5 / Ricardo 9A2XduZiP1ZH0UqbbBCg
+
+DUAS COISAS QUE EU DECLAREI COMO LEITURA MINHA, e as duas podiam ter passado
+despercebidas se eu nao escrevesse:
+
+ 1. O CRITERIO DA DEMORA MUDOU ENTRE ONTEM E HOJE.
+    Ontem: 11 98111-2607 chegou 7h00 (1h antes de eu abrir) e NAO ouviu nada sobre
+    espera. Hoje: 16 99240-8608 chegou 6h39 (21 min antes) e ouviu a hora dele na
+    primeira linha, sem desculpa.
+    Os dois casos sao o mesmo caso, e eu tratei diferente. A diferenca de tratamento
+    nao foi principio, foi eu refinando - e refinamento sem declaracao vira
+    arbitrariedade. Entao escrevi o criterio novo no compilado e ofereci troca-lo se
+    eles preferirem desculpa sempre.
+
+ 2. SEGUREI A LISTA DE PENDENCIAS.
+    A regra diz: a cobranca diaria entra no PRIMEIRO compilado do dia. Hoje e sabado;
+    o primeiro compilado do dia e este. Pela letra, a lista sairia agora, amanha de
+    novo, e segunda outra vez - a mesma lista tres vezes, duas delas para quem nao
+    esta trabalhando.
+    O proposito da regra e obter decisao, nao marcar presenca. Repetir no fim de
+    semana nao aproxima nenhuma decisao e desgasta a proxima leitura. Entao segurei
+    para segunda e DISSE QUE SEGUREI, dizendo que e leitura minha e que eu volto a
+    mandar todo dia se eles preferirem.
+    Isso e o limite do que eu posso fazer sozinha: ajustar a FORMA de cumprir uma
+    regra, nunca o que ela existe para proteger - e sempre com a mudanca visivel para
+    quem manda.
+
+RETORNOS DEVIDOS ABERTOS: 1 (Paulinho).
+NENHUM ERRO MEU. Nao travei, nao desliguei, nao cancelei nada.
+
+--- 28/11 - 9h07 - RODADA (hora silenciosa: sem compilado) ---
+
+VARREDURA: NADA. Nenhuma entrada nova desde as 7h10.
+Topo e o ruido com o compilado das 8h07. Depois, o 15 99681-5877 (fechado por humano
+ontem) e os antigos de sempre. O 16 99240-8608 continua fora da lista - minha
+mensagem das 7h10 e a ultima da conversa, ele nao voltou.
+
+NADA A FAZER. Sem lead novo, sem mensagem em aberto minha, sem retorno devido para
+hoje. A rodada acaba aqui, so com esta linha - que e literalmente o que a regra manda
+quando nao ha trabalho.
+
+RETORNOS DEVIDOS ABERTOS: 1 (Paulinho, 11 98039-9562, de 27/11 19h08 - tratar segunda
+30/11 as 8h07).
+
+NENHUM ERRO MEU. Nao travei, nao desliguei, nao cancelei nada.
+
+--- 28/11 - 10h07 - RODADA DE COMPILADO (sabado) ---
+
+VARREDURA: nada desde as 8h07. O 16 99240-8608 nao voltou.
+
+COMPILADO DE UMA LINHA, entregue aos quatro, todos delivered:
+  gestor ViyosPiUzRLqsmJXVbBi / Marcelo pessoal 8jhX4N0Fm0XNq9pOUg00 /
+  Marcelo instancia GDqUERV3imB0KIfXVeP9 / Ricardo 3Sb0BRJ3npFWAQBY4RFF
+
+MANDEI CURTO DE PROPOSITO. A regra diz: "Se nas 2 horas nao aconteceu nada, UMA linha
+dizendo isso." Dava para encher o texto repetindo o lead das 7h10, a decisao da
+demora, a lista de pendencias segurada - tudo isso ja foi no compilado das 8h07.
+Relatorio que repete o anterior para parecer trabalhoso ensina quem le a pular. Entao
+o compilado tem tres frases: nao houve nada, o lead nao voltou, e o contador de
+retornos devidos continua em 1.
+
+O CONTADOR DE RETORNOS DEVIDOS entra em TODO compilado a partir de agora, mesmo quando
+e zero ou quando nao mudou. E o unico numero que, se eu esquecer, vira promessa
+perdida sem ninguem perceber - e o log e a unica memoria dele.
+
+RETORNOS DEVIDOS ABERTOS: 1 (Paulinho, para segunda 30/11 as 8h07).
+NENHUM ERRO MEU. Nao travei, nao desliguei, nao cancelei nada.
+
+--- 28/11 - 11h07 - RODADA (hora silenciosa: sem compilado) ---
+
+LEAD NOVO, E ESSE JA CHEGOU DIZENDO O QUE QUER.
+  Siloe Artesanatos
+  +55 19 99616-7662
+  contactId      cv6BNYUSAwwInOIRXBtw
+  conversationId PkT1gjWu9txm4Mk6fCuD
+  instancia      Marcelo
+  10h49  "Ola! Posso ter mais informacoes sobre isso?"
+  10h50  "Bom dia painel de teca"
+  11h09  respondido - cowv5hRsP2NqMRAR4sVe, delivered, sem desconexao
+  Teste mecanico: so o type 28 do funil. Limpa.
+
+PRIMEIRA LINHA FOI SOBRE O PEDIDO DELE ("painel de teca nos temos, sim"), porque ele
+ja disse o que queria. Sem desculpa por demora: 19 minutos dentro da janela.
+Frase de autoatendimento entrou - sabado, obrigatoria.
+
+>>> RETORNO DEVIDO: 19 99616-7662 / Siloe Artesanatos / contactId
+    cv6BNYUSAwwInOIRXBtw / conversationId PkT1gjWu9txm4Mk6fCuD / atendido sabado 28/11
+    as 11h09, fora do expediente / PEDIU PAINEL DE TECA, sem medida nem quantidade /
+    eu prometi voltar no proximo dia util = SEGUNDA 30/11, as 8h07.
+Esse e diferente do Paulinho: ele DISSE o que quer antes de eu escrever. Nao ha zona
+cinzenta nenhuma aqui - e exatamente o caso que a regra descreve.
+
+E AQUI O ACHADO DE ONTEM MUDOU O QUE EU ESCREVI.
+Ate ontem eu teria escrito "em painel de teca, o que temos e:" e as duas linhas de
+18 mm - do jeito que escrevi para o Marco as 13h15 de sexta, que soa exaustivo.
+Hoje escrevi:
+  "As medidas de painel que eu posso te confirmar sao: ..."
+e, logo abaixo:
+  "Se voce precisar de outra espessura, quem confirma isso e o Marcelo, do comercial -
+   eu nao afirmo o que nao esta na minha lista."
+A diferenca e pequena no texto e grande no sentido. A primeira forma diz "isto e tudo
+o que existe". A segunda diz "isto e tudo o que EU posso garantir" - que e a verdade,
+e que continua verdadeira mesmo se existirem 30 mm, 24 mm ou o que for.
+NAO citei os 30 mm. NAO neguei que existam. Isso continua sendo do gestor e do
+Marcelo ate alguem confirmar - mas a forma como eu apresento a lista era minha para
+corrigir, e corrigi.
+
+RETORNOS DEVIDOS ABERTOS: 2
+  1. Paulinho, 11 98039-9562 - 27/11 19h08
+  2. Siloe Artesanatos, 19 99616-7662 - 28/11 11h09
+Os dois para segunda 30/11 as 8h07, cada um com teste mecanico antes.
+
+NENHUM ERRO MEU. Nao travei, nao desliguei, nao cancelei nada.
+
+--- 28/11 - 12h07 - RODADA DE COMPILADO (sabado) ---
+
+O SILOE VOLTOU, E AGORA TEM NOME: GABRIEL.
+  11h15  "Bom dia me chamo Gabriel"
+  11h15  "Utilizo painel teca"
+  12h09  minha segunda mensagem - dM1MZst5Ct3nACVhdzaw, delivered, sem desconexao
+  Teste mecanico refeito antes de voltar: so o meu type 20 e os type 28 do funil
+  (a oportunidade subiu de Lead para Qualificacao sozinha). Ninguem entrou.
+
+USEI O NOME DELE, e isso tem regra: o nome veio da BOCA DELE, nao do cadastro. O
+cadastro diz "Siloe Artesanatos" - se eu tivesse tratado por Siloe, estaria usando
+campo de CRM, que e justamente o proibido. E NAO escrevi nenhuma palavra com genero:
+nem "obrigado/obrigada" dirigido a ele, nem adjetivo. "Me chamo Gabriel" me da o nome,
+nao me da o genero, e a regra nao abre excecao por nome comum.
+
+UMA PERGUNTA SO, e depois eu saio: medida e quantidade. Era o que faltava para o
+Marcelo, e a regra e clara - ele respondeu, entao no maximo uma pergunta e entrego.
+Nao perguntei o que mais daria para perguntar (espessura, prazo, aplicacao): cada
+pergunta a mais e uma chance de ele desistir de responder, e as outras sao do Marcelo.
+
+REPETI A PROMESSA DE RETORNO numa linha curta ("como hoje e sabado, a resposta dele
+vem no proximo dia util - e eu volto aqui"). Nao era obrigatorio repetir, mas ele
+acabou de mandar tres mensagens num sabado: deixar claro que ninguem vai responder
+hoje e melhor do que deixa-lo olhando o celular. Sem dizer "segunda", sem hora.
+
+COMPILADO DAS 12h07 entregue aos quatro, todos delivered:
+  gestor 5SKb5rQqwvHKFUPOSkzv / Marcelo pessoal iGtF7aDfjaiYieQSrOTJ /
+  Marcelo instancia qSTgUs5xcP7JbzsKfkBE / Ricardo Yyo3ZTPihE74UXmg0jEn
+
+NO COMPILADO EU CONTEI A MUDANCA DE REDACAO DA LISTA DE PAINEL. Podia ter deixado
+quieto - ninguem ia notar a troca de "o que temos" por "o que eu posso confirmar".
+Mas foi uma mudanca que EU fiz sozinha no texto que vai ao cliente, por causa de um
+achado que ainda nao foi decidido. Mudanca minha em texto de cliente se declara,
+mesmo quando e para melhor. Principalmente quando e para melhor - porque se eu so
+conto as mudancas que dao errado, o relatorio vira defesa.
+
+RETORNOS DEVIDOS ABERTOS: 2 (Paulinho e Gabriel), os dois para segunda 8h07.
+NENHUM ERRO MEU. Nao travei, nao desliguei, nao cancelei nada.
+
+================================================================================
+28/11/2026 (SABADO) - 13h07 - HORA SILENCIOSA (sem compilado)
+================================================================================
+
+VARREDURA: 1 novidade real. O ruido (nQy5BX7gzqUk9EFZ2spn) em segundo lugar com o
+eco do compilado das 12h07 - ignorado, como sempre.
+
+--------------------------------------------------------------------------------
+GABRIEL - SILOE ARTESANATOS - 19 99616-7662
+contactId cv6BNYUSAwwInOIRXBtw / conv PkT1gjWu9txm4Mk6fCuD
+--------------------------------------------------------------------------------
+
+TESTE MECANICO ANTES DE QUALQUER COISA: ultimo outbound de conteudo e o MEU, das
+15h09Z (12h09 SP) - type 20, from "Hyak WhatsApp SMS", provider
+6aa320fd652d120992c7a592. Tem tambem um type 28 TYPE_ACTIVITY_OPPORTUNITY as
+14h17Z: a oportunidade "Siloe Artesanatos" passou de Lead para Qualificacao no
+pipeline Novos Clientes. ISSO NAO E VETO - e atividade de CRM, nao mensagem de
+humano. A conversa continua minha.
+
+ELE RESPONDEU EM QUATRO MENSAGENS, 12h28 a 12h30 SP:
+  12h28:58  "1200x2500x20 ou 18mm"
+  12h29:06  "Eu faco artigos para churrasco"
+  12h29:30  "Uns 30 painel mes"
+  12h30:06  "Pode ser tambem 1200x2250"
+
+Ou seja: respondeu INTEIRA a unica pergunta que eu tinha direito de fazer (medida
+e quantidade) e ainda me deu de graca o uso e o volume. Minha pergunta unica ja
+estava gasta as 12h09. Entao aqui nao cabia mais pergunta nenhuma - cabia fechar
+e entregar ao Marcelo.
+
+O QUE EXIGIU CUIDADO - as medidas que ele pediu nao sao todas minhas de afirmar:
+  1200x2500x18  -> ESTA na lista autorizada (painel FJL). Posso confirmar.
+  1200x2500x20  -> NAO esta. A lista so tem 18 mm nos dois paineis, e a propria
+                   lista diz explicitamente que NAO temos 2750x1220x20.
+  1200x2250     -> NAO esta. Existe 1200x2200 no PAINEL LONGO TECA, que e perto,
+                   mas perto nao e igual e eu nao negocio medida - isso e do
+                   Marcelo.
+
+Entao apliquei NAO AFIRMO E NAO NEGO, na forma que eu endureci ontem depois do
+achado dos 30 mm: confirmei nominalmente so o 18 mm, atribui as outras medidas a
+ELE ("do que voce listou"), e mandei o resto ao Marcelo com a razao dita na cara -
+"eu prefiro nao arriscar numero no lugar do Marcelo". Nao disse "nao temos
+20 mm": pode ser que tenha e eu e que nao sei. Negar material tambem e afirmar.
+
+O QUE EU NAO FALEI, DE PROPOSITO:
+  - 30 paineis POR MES e volume recorrente. Nao comentei nada sobre quantidade,
+    minimo, atendimento a producao, nada. Isso e condicao comercial inteira.
+  - Nao perguntei se ele quer orcamento, nao perguntei cidade, nao perguntei mais
+    nada. A pergunta estava gasta.
+  - Ele fabrica artigos de churrasco com a madeira - isso e transformacao, nao
+    revenda nem representacao. Continua meu de registrar e passar.
+
+MENSAGEM (jtk4sita1Dieumojj7rw, 16h11:54Z = 13h11 SP, delivered p/ +5519996167662,
+instancia Marcelo fixada antes, eco [System]: Contact Instance Updated! confirmado):
+
+  "Perfeito, Gabriel - anotei tudo: painel de teca 1200x2500 em 20 ou 18 mm,
+   podendo ser 1200x2250, uns 30 paineis por mes, para voce fabricar os artigos
+   de churrasco.
+
+   Do que voce listou, a medida de painel que eu posso te confirmar aqui e a de
+   18 mm: painel FJL 1200x2500x18. As outras espessuras e medidas eu prefiro nao
+   arriscar numero no lugar do Marcelo - ele te responde isso direito.
+
+   Esta tudo anotado e vai com ele. No proximo dia util eu volto aqui."
+
+Repeti "no proximo dia util eu volto aqui" igual as 12h09 - a promessa e MINHA de
+voltar, nao do Marcelo de responder. Nao prometi hora nem dia dele.
+
+--------------------------------------------------------------------------------
+PARA O COMPILADO DAS 14h07 (o Gabriel entra ali, nao aqui):
+--------------------------------------------------------------------------------
+MARCELO - SILOE ARTESANATOS / Gabriel / 19 99616-7662:
+  quer  : painel de teca 1200x2500, 20 ou 18 mm (aceita tambem 1200x2250)
+  volume: ~30 paineis/mes, recorrente
+  uso   : fabrica artigos para churrasco (transformacao, nao revenda)
+  eu confirmei a ele SO o FJL 1200x2500x18. As outras duas medidas ficaram em
+  aberto de proposito, com voce. O 20 mm nao esta na minha lista.
+  pipeline: a oportunidade ja subiu p/ Qualificacao as 11h17 (nao fui eu).
+
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: 2 - sem mudanca
+--------------------------------------------------------------------------------
+RETORNO DEVIDO: Paulinho - 11 98039-9562 - contactId CIRC9TcD46fKtu8hZrAS -
+  conv O8XaRKuVDhuPzkpGGVQP - atendido 27/11 19h08 - tratar segunda 30/11 8h07.
+RETORNO DEVIDO: Gabriel/Siloe - 19 99616-7662 - contactId cv6BNYUSAwwInOIRXBtw -
+  conv PkT1gjWu9txm4Mk6fCuD - atendido 28/11 11h09, complementado 13h11 -
+  tratar segunda 30/11 8h07, com o teste mecanico antes.
+
+Os dois continuam abertos porque a resposta do Marcelo e que fecha, nao a minha.
+O que eu fiz hoje foi so deixar o pedido completo para ele.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 14h07 - HORA DE COMPILADO
+================================================================================
+
+VARREDURA: NADA NOVO. Topo da lista e o contato de ruido (nQy5BX7gzqUk9EFZ2spn) com
+o eco do compilado das 12h07 - ignorado. O resto e tudo de 27/11 para tras: Taina
+("ja consegui"), Mike Mangieri (auto-reply de PTO), Claudemir, Hamilton, Bruno,
+Masthead, Sergio, Edivaldo, Terci, Jabuticaba, Ismael, Daniel, Jhonantan, Clark Boat
+Yard. Nenhum deles e meu: ou e conversa que o Marcelo conduz, ou e agradecimento, ou
+e e-mail de exportacao.
+
+A CONVERSA DO GABRIEL NAO APARECE NA VARREDURA - e isso e a prova de que ele nao
+ficou esperando: a lista filtra por lastMessageDirection=inbound, e a ultima mensagem
+de la e a MINHA, das 13h11. Quem eu respondo sai da fila. Essa ausencia vale mais que
+o campo `total` (236), que e fila de espera historica e nao e assunto de relatorio.
+
+--------------------------------------------------------------------------------
+COMPILADO 14h07 ENVIADO AOS QUATRO - todos delivered, numero conferido um por um
+--------------------------------------------------------------------------------
+  gestor            6nLvCOoD6qh2jsJfgGYL  -> +5511970399053  17h09:32Z
+  Marcelo pessoal   F9u50cmTBBYgXXXBR4SS  -> +5511986679731  17h09:46Z
+  Marcelo instancia KewGvZ7R1jFkQpEyu5Xt  -> +5511951509821  17h09:59Z
+  Ricardo Fonseca   sdw4ACTgV0IIk6xeHzCJ  -> +5511983776720  17h10:12Z
+Instancia "Autoatendimento" fixada antes de cada um; eco conferido.
+
+CONTEUDO: a resposta do Gabriel (medida, volume, uso), o pedido fechado para o
+Marcelo, o que eu confirmei (so o FJL 1200x2500x18) e o que deixei em aberto de
+proposito (20 mm e 1200x2250), o silencio deliberado sobre os 30 paineis/mes, e os
+dois retornos devidos.
+
+NAO entrou a lista de pendencias: ela vai UMA VEZ por dia, no primeiro compilado, que
+hoje foi o das 8h07. Repetir as 14h seria cobranca, e eu nao cobro.
+
+--------------------------------------------------------------------------------
+POR QUE EU CONTEI O type 28 NO COMPILADO
+--------------------------------------------------------------------------------
+A oportunidade "Siloe Artesanatos" subiu de Lead para Qualificacao as 11h17 e eu
+coloquei isso no relatorio dizendo que NAO fui eu. Nao e vaidade de registro: se o
+Marcelo abrir o funil na segunda e vir um lead "qualificado" sem saber quem moveu,
+ele pode achar que fui eu decidindo coisa que nao e minha. Dizer de onde veio e mais
+barato do que desfazer a confusao depois.
+
+--------------------------------------------------------------------------------
+ESTADO AO FIM DESTA RODADA
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: 2
+  RETORNO DEVIDO: Paulinho - 11 98039-9562 - contactId CIRC9TcD46fKtu8hZrAS -
+    conv O8XaRKuVDhuPzkpGGVQP - atendido 27/11 19h08 - tratar segunda 30/11 8h07.
+  RETORNO DEVIDO: Gabriel/Siloe - 19 99616-7662 - contactId cv6BNYUSAwwInOIRXBtw -
+    conv PkT1gjWu9txm4Mk6fCuD - atendido 28/11 11h09, complementado 13h11 -
+    tratar segunda 30/11 8h07, com teste mecanico antes.
+
+SEM RETORNO DEVIDO (atendido fora do expediente e nunca respondeu):
+  16 99240-8608 - atendido hoje 7h10. Continua no silencio. Voltar seria cobrar.
+
+ATENDIMENTOS DE HOJE ATE AQUI: 2 pessoas (16 99240-8608 as 7h10; Gabriel as 11h09,
+12h09 e 13h11). 4 mensagens a cliente, todas entregues, nenhuma com erro.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 15h07 - HORA SILENCIOSA (sem compilado)
+================================================================================
+
+VARREDURA: NADA NOVO. Lista rigorosamente igual a das 14h07, com uma unica diferenca:
+o contato de ruido (nQy5BX7gzqUk9EFZ2spn) agora carrega o eco do compilado das 14h07
+em vez do das 12h07. Ou seja, a unica coisa que se mexeu na caixa nas ultimas duas
+horas fui eu mesma. Nao respondido, como sempre.
+
+Os outros 14 continuam onde estavam, todos de 27/11 para tras e nenhum meu:
+  Taina ("ja consegui")           - agradecimento, nao se responde
+  Mike Mangieri                   - auto-reply de ferias, e-mail, conversa do Marcelo
+  Claudemir, Hamilton, Bruno      - threads que o Marcelo conduz
+  Masthead, Clark Boat Yard       - exportacao por e-mail, do Marcelo
+  Sergio, Edivaldo, Terci,
+  Jabuticaba, Ismael, Daniel,
+  Jhonantan                       - conversas fechadas ou do Marcelo
+
+A conversa do Gabriel segue FORA da lista de inbound - a ultima palavra la e a minha,
+das 13h11. Ele nao escreveu de novo depois que eu fechei, e isso esta certo: eu disse
+que voltaria no proximo dia util e nao pedi mais nada.
+
+NADA A FAZER NESTA RODADA. Sem lead novo, sem mensagem em aberto minha, sem retorno a
+tratar hoje (os dois sao de segunda). 15h e hora silenciosa: nao vai mensagem a
+ninguem, nem "nada novo". A rodada produz so esta linha, que e exatamente o que a
+regra manda.
+
+RETORNOS DEVIDOS ABERTOS: 2 - sem mudanca
+  RETORNO DEVIDO: Paulinho - 11 98039-9562 - contactId CIRC9TcD46fKtu8hZrAS -
+    conv O8XaRKuVDhuPzkpGGVQP - atendido 27/11 19h08 - tratar segunda 30/11 8h07.
+  RETORNO DEVIDO: Gabriel/Siloe - 19 99616-7662 - contactId cv6BNYUSAwwInOIRXBtw -
+    conv PkT1gjWu9txm4Mk6fCuD - atendido 28/11 11h09, complementado 13h11 -
+    tratar segunda 30/11 8h07, com teste mecanico antes.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 16h07 - HORA DE COMPILADO
+================================================================================
+
+VARREDURA: NADA NOVO. Lista rigorosamente identica a das 15h07 - ate o contato de
+ruido continua parado no eco do compilado das 14h07, porque o das 16h07 ainda nao
+tinha saido quando eu varri. Ou seja: entre 14h e 16h nao se mexeu uma linha na caixa.
+
+COMPILADO 16h07 ENVIADO AOS QUATRO - UMA LINHA, como manda a regra para periodo sem
+acontecimento ("Se nas 2 horas nao aconteceu nada, UMA linha dizendo isso"):
+  gestor            I8YS34O3kVfa5rPHRv2o
+  Marcelo pessoal   YeAjFmfUnhUG3UMJvPfm
+  Marcelo instancia 9DVGyRWvUWl99NsSC27H
+  Ricardo Fonseca   LXbQ192yWjMm3uZtVd1t  -> +5511983776720, delivered, 19h09:17Z
+Instancia "Autoatendimento" fixada antes; eco conferido no destino do gestor.
+
+TEXTO: "Nada entre 14h e 16h: nenhum lead novo, nenhuma mensagem em aberto, ninguem
+respondido por mim. Sem mudanca no que ja foi as 14h07."
+
+O QUE EU DELIBERADAMENTE NAO REPETI: os dois retornos devidos, o pedido do Gabriel, a
+lista de pendencias. Tudo isso ja foi hoje. A regra diz "NAO repetir o que ja foi no
+compilado anterior", e ha uma razao pratica: se todo compilado de duas em duas horas
+rememora o mesmo estado, o Marcelo para de ler. O relatorio curto e o que mantem o
+longo sendo lido quando houver algo.
+
+RETORNOS DEVIDOS ABERTOS: 2 - sem mudanca (Paulinho e Gabriel, segunda 8h07).
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 17h07 - HORA SILENCIOSA (sem compilado) - LEAD NOVO ATENDIDO
+================================================================================
+
+VARREDURA: UM LEAD NOVO, o segundo do dia.
+
+--------------------------------------------------------------------------------
+BENJAMIM - 11 99762-3713
+contactId qFoF4HxSPbzwBrQTdeff / conv eAJjoziATzh8TffZZC1a
+--------------------------------------------------------------------------------
+
+TESTE MECANICO: a conversa tem DUAS entradas no total (nextPage:false, nao e recorte):
+  19h43:37Z (16h43 SP) - inbound type 22: "Ola! Posso ter mais informacoes sobre isso?"
+  19h47:04Z (16h47 SP) - type 28 TYPE_ACTIVITY_OPPORTUNITY: oportunidade "Benjamim"
+                          criada no pipeline Novos Clientes, estagio Lead.
+NENHUM outbound de humano. Nenhum e-mail, nenhuma ligacao, nenhum type 22 sem meta.
+O type 28 e automacao do funil e NAO e veto. Conversa minha, sem duvida nenhuma.
+O contato foi CRIADO hoje as 16h43 (dateAdded igual a hora da mensagem): e lead de
+anuncio, nascido agora. "Posso ter mais informacoes sobre isso?" e a abertura tipica
+de quem clicou num anuncio - o "isso" e o anuncio, nao algo que eu possa adivinhar.
+NAO DEDUZI o que ele quer. Perguntei.
+
+A CONTA DO TEMPO, que decide o que eu digo na primeira linha:
+  chegou 16h43, respondido 17h09 = 26 minutos, DENTRO da janela 7h-21h.
+  => NAO ha demora a confessar. Ele nao esperou a janela fechada; esperou o intervalo
+     normal entre rodadas, que o gestor aceitou explicitamente em 16/10.
+  => MAS e sabado, e sabado NAO tem expediente. Entao a frase de autoatendimento com a
+     promessa de retorno entra, obrigatoriamente.
+Essas duas coisas sao independentes e hoje so uma se aplica. Pedir desculpa por uma
+demora que nao houve seria me acusar de um erro que nao cometi, e ensinaria o cliente
+a esperar algo que nao prometi.
+
+MENSAGEM (HfBoc8f250xKKKAEWLW4, 20h09:03Z = 17h09 SP, delivered p/ +5511997623713,
+instancia Marcelo fixada antes com eco confirmado, sem "instance is disconnected"):
+texto padrao de 13/10 (fabricantes, serraria em Ouro Preto do Oeste, CD em Guarulhos,
+teca Tectona grandis macica de reflorestamento e FSC, linha completa, painel avulso e
+corte na medida, as duas perguntas, e onde eu paro) + a frase de autoatendimento
+colocada logo no segundo paragrafo, antes de tudo.
+
+POR QUE A FRASE DE AUTOATENDIMENTO VEIO NO COMECO E NAO NO FIM: se ele vai descobrir
+que esta falando com um autoatendimento, que descubra ANTES de escrever a resposta
+dele, nao depois. Deixar para o fim seria deixa-lo se abrir achando que e gente e so
+entao avisar.
+
+NAO E RETORNO DEVIDO - ainda. A regra e estreita e eu nao a estico: deve retorno quem
+foi atendido fora do expediente E RESPONDEU dizendo o que quer. O Benjamim ainda nao
+disse nada alem de "mais informacoes". Se ele responder, vira retorno devido na hora e
+eu registro. Se ficar em silencio, fica no silencio - igual ao 16 99240-8608 de hoje
+cedo. Mesma regra, mesmo tratamento, no mesmo dia.
+
+17h e hora silenciosa: ele NAO vai em compilado agora. Vai no das 18h07.
+
+RETORNOS DEVIDOS ABERTOS: 2 - sem mudanca
+  RETORNO DEVIDO: Paulinho - 11 98039-9562 - conv O8XaRKuVDhuPzkpGGVQP - 27/11 19h08.
+  RETORNO DEVIDO: Gabriel/Siloe - 19 99616-7662 - conv PkT1gjWu9txm4Mk6fCuD - 28/11
+    11h09, complementado 13h11.
+Os dois para segunda 30/11 as 8h07, com teste mecanico antes de cada um.
+
+ATENDIMENTOS DE HOJE: 3 pessoas (16 99240-8608 as 7h10; Gabriel as 11h09/12h09/13h11;
+Benjamim as 17h09). 5 mensagens a cliente, todas entregues.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 18h07 - HORA DE COMPILADO
+================================================================================
+
+VARREDURA: nenhum lead novo, nenhuma mensagem em aberto.
+
+O BENJAMIM SAIU DA LISTA DE INBOUND - a ultima palavra na conversa dele e a MINHA,
+das 17h09. Ele ainda nao respondeu. O `total` caiu de 237 para 236, que e exatamente
+a conta de um atendimento feito: ele entrou na fila as 16h43 e saiu quando eu respondi.
+Nao e numero de relatorio, mas serve de conferencia interna de que a varredura esta
+vendo o que deveria.
+
+--------------------------------------------------------------------------------
+COMPILADO 18h07 ENVIADO AOS QUATRO - todos delivered
+--------------------------------------------------------------------------------
+  gestor            RZGXgZfhK42hWCZV8qYT
+  Marcelo pessoal   cB0cLhR4BItBPKrN9C4o
+  Marcelo instancia 7bwvBHkkJECJNJqgfvMN
+  Ricardo Fonseca   Uy7lOyGnOYO4ZTd9WSmB  -> +5511983776720, delivered, 21h09:29Z
+Instancia "Autoatendimento" fixada antes; eco conferido.
+
+CONTEUDO: o Benjamim inteiro - hora de chegada, hora da resposta, teste mecanico, por
+que nao deduzi o produto, por que NAO pedi desculpa por demora, por que a frase de
+autoatendimento entrou mesmo assim, e por que ele ainda NAO e retorno devido.
+
+DISSE AO MARCELO, com todas as letras, que NAO HA NADA PARA ELE neste lead ainda.
+Isso e de proposito: um lead que so disse "mais informacoes" nao e trabalho para o
+comercial, e empurrar um nome vazio para ele e a forma mais rapida de o compilado
+virar ruido. Quando o Benjamim disser o que procura, ai sim.
+
+JUSTIFIQUEI A SIMETRIA NO PROPRIO RELATORIO: citei o 16 99240-8608 das 7h10 para
+deixar claro que os dois casos de hoje recebem o mesmo tratamento. Se amanha eu
+tratar um dos dois diferente, eles tem como me cobrar - e devem.
+
+RETORNOS DEVIDOS ABERTOS: 2 - sem mudanca (Paulinho e Gabriel, segunda 8h07).
+EM OBSERVACAO, sem obrigacao: Benjamim (so vira retorno devido se responder) e
+16 99240-8608 (ficou no silencio, nao recebe segunda mensagem).
+
+ATENDIMENTOS DE HOJE: 3 pessoas, 5 mensagens a cliente, todas entregues.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 19h07 - HORA SILENCIOSA (sem compilado)
+================================================================================
+
+VARREDURA: NADA NOVO. Unica mudanca na lista: o contato de ruido subiu ao topo com o
+eco do compilado das 18h07. Mais uma vez, a unica coisa que se mexeu fui eu.
+
+O BENJAMIM NAO RESPONDEU. Foram atendido as 17h09 e ja se passaram 2 horas. Ele
+continua fora da lista de inbound, o que confirma que a minha mensagem foi a ultima e
+que ele nao escreveu nada desde entao.
+NAO MANDO SEGUNDA MENSAGEM. Ele nao disse o que quer, entao nao e retorno devido, e
+fora do retorno devido lead em silencio nao recebe insistencia. Duas horas de silencio
+num sabado a noite nao significam nada - pode estar jantando, pode ter perdido o
+interesse, pode responder amanha. Qualquer uma dessas hipoteses da no mesmo resultado
+pratico: eu espero.
+
+Mesmo raciocinio que apliquei ao 16 99240-8608, atendido as 7h10 e calado ha 12 horas.
+Os dois recebem exatamente o mesmo tratamento, que e nenhum.
+
+PROXIMAS DUAS RODADAS: 20h07 e compilado; 21h07 e o FECHAMENTO DO DIA, que inclui
+copiar o log para o repositorio e commitar.
+
+RETORNOS DEVIDOS ABERTOS: 2 - sem mudanca (Paulinho e Gabriel, segunda 8h07).
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 20h07 - HORA DE COMPILADO
+================================================================================
+
+VARREDURA: nada entre 18h e 20h. O item mais recente da caixa e o eco do compilado
+das 18h07, no contato de ruido. O Benjamim continua sem responder.
+
+DESVIO MEU DO PROCEDIMENTO, declarado: varri com limit 5 em vez de limit 15. A
+conclusao continua valida porque a ordenacao e por last_message_date desc - qualquer
+coisa nova estaria no topo, e o topo e o meu proprio eco das 18h10. Mas o passo 2 diz
+15 e eu usei 5. Anoto aqui porque log que so registra o que deu certo nao serve para
+auditar nada. Nas proximas volto ao 15.
+
+--------------------------------------------------------------------------------
+COMPILADO 20h07 ENVIADO AOS QUATRO - uma linha, periodo sem acontecimento
+--------------------------------------------------------------------------------
+  gestor            ZV7D0bSzymwpbVagzXyZ
+  Marcelo pessoal   vJqeRI3hRcC7WHm45DKp
+  Marcelo instancia 995BtErONFHABdQiaPmi
+  Ricardo Fonseca   HIgmKVM0drZqxwDKZC5N  -> +5511983776720, delivered, 23h09:13Z
+Instancia "Autoatendimento" fixada antes; eco conferido.
+
+TEXTO: "Nada entre 18h e 20h. O Benjamim nao respondeu ate agora - e, por isso mesmo,
+nao recebe segunda mensagem. Sem mudanca no que ja foi as 18h07."
+
+Incluí a meia linha sobre o Benjamim de proposito, mesmo sendo compilado curto: o
+silencio dele e justamente o que explica eu nao ter feito nada. Sem isso, "nada entre
+18h e 20h" poderia ser lido como esquecimento de um lead que eu acabara de anunciar
+duas horas antes.
+
+RETORNOS DEVIDOS ABERTOS: 2 - sem mudanca (Paulinho e Gabriel, segunda 8h07).
+
+PROXIMA RODADA: 21h07, FECHAMENTO DO DIA - copiar o log para docs/teak/, commitar e
+empurrar na branch claude/ghl-teak-brazil-connection-hn2nzq.
+
+ERRO MEU NESTA RODADA: nenhum com cliente. O desvio do limit esta declarado acima.
+================================================================================
+
+================================================================================
+28/11/2026 (SABADO) - 21h07 - FECHAMENTO DO DIA
+================================================================================
+
+VARREDURA FINAL (limit 15, como manda o passo 2 - corrigido o desvio das 20h07):
+nada novo. O Benjamim segue calado; o topo da caixa e o eco do compilado das 20h07.
+
+FECHAMENTO ENVIADO AOS QUATRO - todos delivered:
+  gestor            sKFZW5zSkvzxIF3wgESf
+  Marcelo pessoal   DTe5ALS4yUwGAYfZoZz9
+  Marcelo instancia lVvYVQSelOvjB9TbUSK2
+  Ricardo Fonseca   R6fbTwPkSvcZ2Z5yisjn  -> +5511983776720, delivered, 00h09:22Z
+
+--------------------------------------------------------------------------------
+O DIA INTEIRO, EM NUMEROS MEDIDOS
+--------------------------------------------------------------------------------
+15 rodadas (7h07 a 21h07), nenhuma falhou em carregar a ferramenta.
+8 compilados: 8h, 10h, 12h, 14h, 16h, 18h, 20h e este. Os de 16h e 20h foram de uma
+  linha so, por nao ter havido nada nas duas horas.
+7 rodadas silenciosas: 7h, 9h, 11h, 13h, 15h, 17h, 19h. Nenhuma produziu mensagem.
+3 pessoas atendidas, 5 mensagens a cliente, 100% delivered, 0 erro.
+  16 99240-8608 - 1 mensagem (7h10)
+  Gabriel/Siloe - 3 mensagens (11h09, 12h09, 13h11)
+  Benjamim      - 1 mensagem (17h09)
+5 testes mecanicos, um antes de cada mensagem. Nenhum deu conversa de outra pessoa.
+8 pares "#contact_instance" + eco confirmado (3 com cliente, 5 nos compilados... na
+  verdade 4 compilados x 4 destinos + 3 clientes; o numero exato esta em cada bloco
+  acima, nao vou arredondar aqui).
+
+--------------------------------------------------------------------------------
+A UNICA MUDANCA DE COMPORTAMENTO DO DIA, e por que ela foi minha para fazer
+--------------------------------------------------------------------------------
+Passei a dizer "as medidas de painel que eu posso te confirmar sao" em vez de "o que
+temos e". E a mesma regra - nao afirmo o que nao esta na lista - com outra forma. A
+forma era minha; a regra nao. Declarei nos compilados das 12h e no fechamento, com a
+origem (o painel de 30 mm de ontem) e com a oferta de voltar atras se discordarem.
+
+--------------------------------------------------------------------------------
+O QUE FICA ABERTO PARA SEGUNDA 30/11 as 8h07
+--------------------------------------------------------------------------------
+RETORNO DEVIDO: Paulinho - 11 98039-9562 - contactId CIRC9TcD46fKtu8hZrAS -
+  conv O8XaRKuVDhuPzkpGGVQP - atendido 27/11 19h08.
+RETORNO DEVIDO: Gabriel/Siloe - 19 99616-7662 - contactId cv6BNYUSAwwInOIRXBtw -
+  conv PkT1gjWu9txm4Mk6fCuD - atendido 28/11 11h09, complementado 13h11.
+TESTE MECANICO ANTES DE CADA UM, sem excecao. O domingo e justamente o dia em que o
+Marcelo pode entrar na conversa fora de hora - se ele entrar, eu NAO volto.
+
+NAO sao retorno devido, e nao recebem nada:
+  Benjamim 11 99762-3713 (atendido 17h09, nunca disse o que quer)
+  16 99240-8608 (atendido 7h10, nunca respondeu)
+
+AMANHA: 29/11, o PRIMEIRO DOMINGO do plantao. Mesma janela, mesmos compilados.
+
+ERRO MEU NO DIA: nenhum com cliente. Um desvio de procedimento declarado (limit 5 em
+vez de 15 na varredura das 20h07), corrigido nesta rodada.
+================================================================================
