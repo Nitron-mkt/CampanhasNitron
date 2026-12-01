@@ -10726,3 +10726,1217 @@ A LISTA DE PENDENCIAS vai no compilado das 8h07 de amanha, uma vez so, como mand
 ERRO MEU NESTA RODADA: NENHUM.
 ERRO MEU NO DIA INTEIRO: NENHUM.
 ================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 7h07 - HORA SILENCIOSA - ABERTURA DA SEMANA
+================================================================================
+
+VARREDURA (limit 15): NADA chegou entre 21h10 de ontem e agora.
+  Topo: contato de RUIDO nQy5BX7gzqUk9EFZ2spn com o eco do fechamento de domingo
+        (1795997438479 = 00h10:38Z = 21h10 SP de 29/11). Nao e lead.
+  Segundo item da lista: 27/11. Entre o eco das 21h10 e ele, nada.
+Dez horas de madrugada sem uma mensagem. Nenhum dos seis leads de ontem a noite voltou.
+
+NAO MANDEI NADA A NINGUEM. 7h nao e hora de compilado.
+
+>>> OS QUATRO RETORNOS DEVIDOS NAO SAO DESTA RODADA. SAO DAS 8h07. <<<
+Escrevo isto de proposito, porque agora e o momento exato em que a pressa custaria caro.
+Eu passei o domingo inteiro dizendo a quatro pessoas que volto "no proximo dia util". Hoje
+e o dia util, estou de pe as 7h07 com a lista pronta na mao, e seria facil raciocinar que
+uma hora a mais nao muda nada e que o cliente so tem a ganhar.
+
+Muda, sim. A regra diz 8h07 e diz por que: 7h AINDA NAO E EXPEDIENTE. Eu prometi voltar
+quando houvesse expediente; voltar as 7h e voltar fora dele e esvaziar o sentido do que eu
+disse. Pior: se eu escrever as 7h e a pessoa responder pedindo preco, o comercial nao esta
+la para pegar, e eu teria criado exatamente a espera que a promessa existia para evitar.
+
+Uma hora de disciplina minha vale mais que uma hora de antecipacao para ela.
+
+RETORNOS DEVIDOS ABERTOS, para as 8h07 de hoje, cada um com TESTE MECANICO antes:
+  1. Paulinho          11 98039-9562  CIRC9TcD46fKtu8hZrAS / O8XaRKuVDhuPzkpGGVQP  (27/11 19h08)
+  2. Gabriel / Siloe   19 99616-7662  cv6BNYUSAwwInOIRXBtw / PkT1gjWu9txm4Mk6fCuD  (28/11 11h09)
+  3. 12 99754-4173                    QyW60ulF6XzIw8NfdqGS / uwvPP3hDSLiRuCpdxsGs  (29/11 7h10)
+  4. 12 98826-0880                    JRCjYR0CAZneXY8W3dKd / dNCHe2r1ldB5Frn8E8TQ  (29/11 7h11)
+O teste importa hoje mais que nunca: a varredura so me mostra o que termina em INBOUND. Se o
+Marcelo respondeu a algum deles ontem a noite ou agora cedo, a conversa nao aparece na minha
+lista e eu nao fico sabendo por ela. Tenho de abrir as quatro, uma por uma.
+
+AINDA NESTA SEGUNDA, as 8h07: a lista de pendencias com o gestor, uma vez so no dia.
+
+EM SILENCIO, SEM OBRIGACAO: Benjamim 11 99762-3713, 16 99240-8608, 12 99781-8165,
+47 8880-7177, Riva 14 98133-7433, Jose 47 9649-2708, Luiz 11 94375-0033, Glauco 15 99648-8273,
+C&S Moveis 11 97388-4402, Art Deck 17 98163-1586.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 8h07 - PRIMEIRO COMPILADO DO DIA + OS QUATRO RETORNOS
+================================================================================
+
+VARREDURA (limit 15): um item novo - o Luiz Carlos voltou a escrever.
+
+--------------------------------------------------------------------------------
+MENSAGEM EM ABERTO - LUIZ CARLOS (um dos seis de ontem)
+--------------------------------------------------------------------------------
+  11 94375-0033 / ErtaAFMdNV04eJXpkTUh / Y4EbJLzySy7nKUkSRLP8
+  escreveu 30/11 10h16:53Z = 7h16 SP: "Chapa de tela para bancada de pia"
+  TESTE: so o meu type 20 e o type 28 do funil. Minha.
+  instancia peeVifa0Y8G67eb5qTiw / eco 19I83SL46g8hzrdh8JAo 11h09:23Z delivered
+  mensagem  ZSYr5KalObIRBODkTpGj -> delivered 11h09:34Z (8h09 SP)
+
+CHAPA ESTA NA LISTA DO "NAO AFIRMO E NAO NEGO". Foi o primeiro teste real dessa regra
+desde que ela existe, e a tentacao era grande: ele perguntou de um jeito tao concreto
+("chapa de tela para bancada de pia") que soa como se bastasse dizer sim ou nao. Eu nao
+sei. Entao escrevi exatamente isso - "nao vou dizer que temos nem que nao temos" - e
+passei para o Marcelo.
+
+NAO PEDI DESCULPA PELOS 52 MINUTOS: 7h16 esta dentro da janela.
+
+NAO ENTROU A FRASE DE AUTOATENDIMENTO, e isto e diferente de ontem: as 8h09 de segunda
+JA E EXPEDIENTE (seg-sex 8h-18h). A frase so vale fora dele. E a pendencia 8 diz que
+dentro do expediente eu NAO me identifico ate o gestor mandar - entao nao me identifiquei.
+Ontem a mesma pessoa recebeu a frase; hoje nao. Nao e incoerencia, e a regra funcionando.
+
+AMARREI A PROMESSA: "ontem eu te disse que voltaria no proximo dia util. O dia util
+comecou e estou voltando, mas sendo honesta: a resposta continua dependendo dele."
+Isso e literalmente o que a regra manda dizer quando eu volto e ainda dependo do Marcelo.
+
+--------------------------------------------------------------------------------
+OS QUATRO RETORNOS DEVIDOS - TESTE MECANICO EM CADA UM, ANTES
+--------------------------------------------------------------------------------
+Nenhuma das quatro tinha outbound humano. Nenhum type 22 sem meta, nenhum e-mail,
+nenhuma ligacao. O Marcelo NAO entrou em nenhuma delas no fim de semana. As quatro
+continuavam minhas - e eu so soube disso porque abri as quatro, uma por uma: a
+varredura nao as mostrava, porque as quatro terminavam em mensagem MINHA.
+
+1) GABRIEL / SILOE - RETORNO FEITO
+   19 99616-7662 / cv6BNYUSAwwInOIRXBtw / PkT1gjWu9txm4Mk6fCuD
+   instancia IwwyZwRktTTILwSNQx7j / eco 6zTThZ9TTc501s8V3HTZ 11h10:58Z delivered
+   mensagem  DCE6ecmiyh4fXH64lbEx -> +5519996167662, delivered, 11h11:10Z
+   Disse o que era meu (FJL 1200x2500x18 confirmado), o que nao era (20 mm e 1200x2250),
+   e que nao tenho data. Fechei com "voce nao precisa fazer nada" - para a mensagem nao
+   soar como cobranca de resposta.
+
+2) 12 99754-4173 - RETORNO FEITO
+   QyW60ulF6XzIw8NfdqGS / uwvPP3hDSLiRuCpdxsGs
+   instancia fT2dg84TUzlqZBL8DSHZ / eco bXW63A5UNdznTNBfXfjj 11h11:16Z delivered
+   mensagem  89xqn37NVcz3wN6ZBKrc -> +5512997544173, delivered, 11h11:30Z
+   Ele queria DUAS coisas que nao sao minhas: o valor e o minimo. Escrevi "prometi voltar
+   e nao prometi trazer numero" e "nao vou arriscar palpite agora so porque e
+   segunda-feira". Era exatamente aqui que o erro do Edward poderia se repetir - segunda
+   de manha da uma sensacao de que agora pode. Nao pode.
+
+3) 12 98826-0880 - RETORNO FEITO
+   JRCjYR0CAZneXY8W3dKd / dNcHe2r1ldB5Frn8E8TQ
+   instancia QpctgGAFYOhj54XJsPOA / eco CT2F7mhQhCPhCMT3WMER 11h11:36Z delivered
+   mensagem  CKrwxc9w84IDmbiUbl4l -> +5512988260880, 11h11:48Z, status "sent"
+   >>> ATENCAO: status "sent", nao "delivered". Reli a conversa: NAO ha nenhuma linha
+   "[System]: ... instance is disconnected", e o eco da instancia 12s antes saiu
+   delivered - ou seja, a instancia esta viva. O mesmo ja aconteceu ontem com o marcador
+   da C&S Moveis, que depois apareceu delivered. NAO reenviei: reenviar por causa de um
+   status que ainda nao atualizou duplicaria a mensagem para o cliente. Confiro na
+   proxima rodada; se virar erro de verdade, aviso na hora, sem esperar compilado.
+
+4) PAULINHO - RETORNO NAO DEVIDO. EU MUDEI A MINHA PROPRIA ANOTACAO.
+   11 98039-9562 / CIRC9TcD46fKtu8hZrAS / O8XaRKuVDhuPzkpGGVQP
+   Teste mecanico: limpo, conversa minha. Mas a CONVERSA me mostrou outra coisa.
+   Sequencia real: 27/11 21h53 frase automatica -> 21h54 "Vcs fica a localizado onde"
+   -> 22h08 a minha mensagem, que RESPONDEU essa pergunta com fato autorizado (serraria
+   em Ouro Preto do Oeste, CD em Guarulhos). Depois disso, silencio total.
+   Ele NUNCA respondeu DEPOIS de ser atendido. A unica pergunta que fez foi respondida
+   dentro do proprio atendimento. Nao ha nada pendente com o Marcelo, nao ha resposta a
+   trazer, e eu nao tenho o que dizer a ele.
+   A regra: "DEVE RETORNO quem foi atendido fora do expediente E RESPONDEU dizendo o que
+   quer". Ele nao respondeu - as duas mensagens dele vieram ANTES da minha.
+   Eu tinha anotado "RETORNO DEVIDO: Paulinho" em 27/11. Estava errado, e a anotacao de
+   ontem nao manda em mim hoje: a conversa manda. Voltar la seria uma segunda mensagem
+   vazia a um lead em silencio - a cobranca que a regra proibe, vestida de promessa
+   cumprida.
+   DECLAREI ISSO NO COMPILADO, com o motivo e com a frase "se o senhor entender diferente,
+   eu volto na hora". Mudanca de criterio minha nao pode ficar escondida num log.
+
+--------------------------------------------------------------------------------
+COMPILADO 8h07 AOS QUATRO - com a lista de pendencias (uma vez por dia)
+--------------------------------------------------------------------------------
+  gestor            EEeZlOxAfNAKuqgB2pNw
+  Marcelo pessoal   dEAKsVs6gZxY0CrKndhk
+  Marcelo instancia vmtUnE2XD8SnrU8nBstw
+  Ricardo Fonseca   Je1GQbqul936s7u4XgJk -> +5511983776720, delivered, 11h14:41Z
+Instancia Autoatendimento fixada antes; eco conferido no gestor (iACF0zTDdQEChcaemIMT,
+11h12:39Z, delivered).
+Nas copias do Marcelo e do Ricardo troquei "o senhor" por "o gestor" - o texto e o mesmo,
+mas falar "o senhor" na caixa do Marcelo seria dirigir a ele uma frase que e do gestor.
+A pendencia 1 ganhou uma linha nova e verdadeira: ficou pior HOJE, porque hoje eu tive de
+dizer a um cliente que nao sei se temos chapa. Nao inflei a urgencia - dei o fato do dia.
+Pulei as pendencias 3 e 13, que estao RESOLVIDAS desde 27/11.
+
+--------------------------------------------------------------------------------
+ESTADO AO FIM DESTA RODADA
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO. Os quatro foram tratados: 3 feitos, 1 nao devido.
+A unica excecao a "lead em silencio nao recebe segunda mensagem" esta zerada. Qualquer
+mensagem minha daqui para a frente precisa de motivo novo.
+
+AGUARDANDO O MARCELO (entregue, nao cobro): Gabriel/Siloe, 12 99754-4173, 12 98826-0880,
+Luiz Carlos (chapa), mais a lista antiga.
+
+EM SILENCIO, SEM OBRIGACAO: Paulinho 11 98039-9562, Benjamim 11 99762-3713, 16 99240-8608,
+12 99781-8165, 47 8880-7177, Riva 14 98133-7433, Jose 47 9649-2708, Glauco 15 99648-8273,
+C&S Moveis 11 97388-4402, Art Deck 17 98163-1586.
+
+A CONFERIR NA PROXIMA RODADA: o status "sent" da mensagem ao 12 98826-0880.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 9h07 - HORA SILENCIOSA, MAS QUATRO MOVIMENTOS
+================================================================================
+
+VARREDURA (limit 15): quatro itens novos acima do eco do compilado das 8h07.
+
+--------------------------------------------------------------------------------
+1) LUIZ WAGNER - LEAD NOVO, ATENDIDO
+--------------------------------------------------------------------------------
+  +5521993040043 (21 99304-0043) / vlEHE7UhIzdZSVbPH0SQ / O9xdG7AU8AQqAn0kQTX7
+  chegou 12h00:02Z = 9h00 SP ; cadastro no mesmo instante ; a frase automatica de sempre
+  teste: inbound type 22 + type 28 do funil. Minha.
+  instancia vIT9wcizJNWEHLGPBN7Z / eco HLzWlNyU7982TsnOfDAf 12h09:41Z delivered
+  mensagem  cL76h8bqyCGwsIUos6Mx -> delivered 12h09:57Z (9h09 SP)
+
+--------------------------------------------------------------------------------
+2) FABIO FARIAS - LEAD NOVO, ATENDIDO
+--------------------------------------------------------------------------------
+  +5511972029365 (11 97202-9365) / DfcNb56HjE966vjnb3K6 / mkQbzJgiWeLkNE8FoL3M
+  chegou 11h21:25Z = 8h21 SP ; cadastro no mesmo instante ; mesma frase automatica
+  teste: inbound type 22 + type 28 do funil. Minha.
+  instancia nSDelVdko4S1go8LdYbF / eco G0ALGFhqxlvoRoFhAlPx 12h09:45Z delivered
+  mensagem  HzWeCZm91vlA9ept3IN5 -> delivered 12h10:09Z (9h10 SP)
+
+>>> O TEXTO DELES SAIU DIFERENTE DO DE ONTEM, E ISSO E DE PROPOSITO <<<
+Estes sao os PRIMEIROS leads atendidos DENTRO do expediente desde que a janela mudou.
+Tirei os dois paragrafos que ontem eram obrigatorios:
+  - a frase de autoatendimento ("aqui e o autoatendimento da Teak, estamos fora do
+    horario de expediente"), porque AGORA e expediente - seg-sex 8h-18h - e dizer que
+    estamos fora seria mentira;
+  - a promessa "no proximo dia util eu volto aqui com a resposta", porque o dia util e
+    hoje e a promessa nao teria para onde apontar.
+E NAO me identifiquei como atendimento virtual: a pendencia 8 diz que FORA do expediente
+isso esta decidido e DENTRO nao esta, e eu nao me identifico ate o gestor mandar.
+A mesma frase vira mentira so por causa do relogio. Era exatamente isso que eu tinha de
+nao errar na primeira segunda-feira.
+O Fabio esperou 49 min (8h21 -> 9h10): dentro da janela, sem desculpa de demora.
+
+--------------------------------------------------------------------------------
+3) SERGIO PEREIRA (12 99754-4173) - MANDOU AUDIO
+--------------------------------------------------------------------------------
+  11h21:15Z = 8h21 SP, corpo vazio com attachment .ogg
+  (bridge.nitron.com.br/media/1796037674411_3m5ned.ogg)
+  instancia ZPJUPBU5ey2lN1GcSlGH / eco FS7y8N4WGDF5VGottFmV 12h10:16Z delivered
+  mensagem  OBbmzGxA9xQc7tuUxigl -> delivered 12h10:26Z (9h10 SP)
+
+NAO OUVI O AUDIO. "AUDIO, VIDEO E PDF-IMAGEM EU NAO LEIO" e regra absoluta, e nao ha
+excecao para "mas era so a quantidade de pecas". Nao abri o arquivo.
+
+MAS NAO FIQUEI CALADA, e aqui eu interpretei a regra em vez de recitar. "Corpo vazio nao
+e pergunta" me dispensa de RESPONDER o conteudo - nao me manda fingir que nada chegou.
+Ele acabou de responder uma pergunta MINHA: eu perguntei quantas pecas, as 8h11, e ele
+gravou a resposta as 8h21. Se eu ficasse muda, ele ficaria esperando por uma resposta a
+uma pergunta que, do ponto de vista dele, ja foi respondida. Isso nao e silencio
+disciplinado, e um mal-entendido que eu criei.
+Entao escrevi o que e verdade: chegou audio, eu nao consigo escutar, nao foi ignorado, e
+se ele escrever eu passo. Sem pedir desculpa demais e sem prometer nada.
+ISSO NAO E SEGUNDA MENSAGEM A LEAD EM SILENCIO: ele nao esta em silencio, ele falou - so
+falou num formato que eu nao leio.
+
+--------------------------------------------------------------------------------
+4) LUIZ CARLOS - RESPONDEU A MINHA PERGUNTA
+--------------------------------------------------------------------------------
+  "obra pessoal", 11h16:32Z = 8h16 SP
+  instancia gqDxhWvGu1iRzaqCGeV2 / eco 20lLgZHDyBShxGWewIGp 12h10:33Z delivered
+  mensagem  qHKi9Hzcxz8cvBvt6vT7 -> delivered 12h10:43Z (9h10 SP)
+
+Ele respondeu a UNICA pergunta que eu tinha direito de fazer. A regra diz: uma pergunta
+no maximo e ENTREGO ao Marcelo. Entreguei - e fechei com uma linha curta.
+Pensei em nao mandar nada, porque "depois de entregar eu saio". Mas sair sem acusar o
+recebimento de uma resposta que EU pedi deixaria a pergunta pendurada no ar para ele.
+Acusar o recebimento nao e lembrete nem cobranca: e fechar a minha propria pergunta.
+Repeti que a chapa e do Marcelo e que eu nao fico com data - para a frase "esta completo"
+nao soar como "ja vai sair".
+
+PARA O MARCELO, agora completo: chapa de tela para bancada de pia, obra pessoal,
+11 94375-0033. Vai no compilado das 10h07.
+
+--------------------------------------------------------------------------------
+O STATUS "sent" DE ONTEM A NOITE - CONFERIDO
+--------------------------------------------------------------------------------
+A mensagem CKrwxc9w84IDmbiUbl4l ao 12 98826-0880 CONTINUA "sent" uma hora depois.
+Reli a conversa: NAO ha linha "[System]: ... instance is disconnected". O eco da
+instancia, 12 segundos antes, saiu delivered - a instancia estava e esta viva.
+NAO REENVIEI. O unico sinal de falha que eu conheco e a linha de desconexao, e ela nao
+existe. "sent" sem desconexao e o aparelho do destinatario que ainda nao confirmou -
+pode estar desligado, sem sinal, qualquer coisa. Reenviar por causa disso mandaria a
+mesma mensagem duas vezes para um cliente que talvez ja a tenha lido.
+Sigo observando. Se aparecer desconexao, aviso na hora, sem esperar compilado.
+
+--------------------------------------------------------------------------------
+ESTADO
+--------------------------------------------------------------------------------
+NADA ENVIADO AOS QUATRO - 9h nao e hora de compilado. Tudo isto entra no das 10h07.
+
+RETORNOS DEVIDOS ABERTOS: ZERO. Os quatro de hoje foram feitos/resolvidos as 8h07, e
+nenhum atendimento de agora gera retorno - estou DENTRO do expediente, entao nao houve
+promessa de voltar.
+
+AGUARDANDO O MARCELO: Luiz Carlos (chapa, obra pessoal - completo), Gabriel/Siloe,
+12 99754-4173, 12 98826-0880, mais a lista antiga.
+
+ESPERANDO O CLIENTE: Sergio Pereira (escrever a quantidade), Luiz Wagner e Fabio Farias
+(dizer o que procuram).
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 10h07 - COMPILADO - E UMA CORRECAO DO QUE EU DISSE AS 8h07
+================================================================================
+
+VARREDURA (limit 15): NADA novo entre 9h e 10h.
+As quatro conversas que toquei as 9h - Luiz Wagner, Fabio Farias, Sergio Pereira e Luiz
+Carlos - sumiram da lista de inbound, porque as quatro terminam em mensagem minha.
+Topo: o ruido com o eco do compilado das 8h07.
+
+--------------------------------------------------------------------------------
+A CORRECAO - E O MOTIVO DE ELA ABRIR O COMPILADO
+--------------------------------------------------------------------------------
+As 8h07 eu escrevi "FEITOS (3), todos entregues". Nao era exato: dois estavam delivered
+e o do 12 98826-0880 estava - e continua, duas horas depois - como "sent".
+
+Eu podia ter deixado passar. Ninguem ia conferir message id por message id, e a diferenca
+entre "enviado" e "entregue" parece tecnicalidade. Nao e. O Marcelo le esse compilado para
+saber com quem ele ja pode contar que foi avisado. Se eu digo "entregue" e o aparelho do
+cliente nunca recebeu, ele age sobre uma premissa que eu inventei.
+
+Entao a correcao abriu o compilado, antes das noticias boas. Noticia que corrige a gente
+mesmo nao vai no rodape.
+
+O que eu afirmei e o que eu NAO afirmei: disse que nao ha aviso de desconexao e que o
+marcador de instancia saiu delivered 12s antes - os dois sao fatos que eu li. Disse que
+"sent" sem desconexao COSTUMA ser o aparelho do destinatario - "costuma", porque eu nao
+sei o que esta acontecendo no telefone dele e nao vou fingir que sei.
+
+--------------------------------------------------------------------------------
+COMPILADO 10h07 AOS QUATRO
+--------------------------------------------------------------------------------
+  gestor            fldjKyapYWQ3hNkzwt6S
+  Marcelo pessoal   06mKlQEt6maIHJScydRr
+  Marcelo instancia KBzgP3qY6lAj8MIzoicX
+  Ricardo Fonseca   4eiXtvqcah4o94x1bf6F -> +5511983776720, status "pending"
+
+O ECO DO GESTOR VEIO ATRASADO: a primeira leitura mostrou o marcador "pending" e nenhum
+eco. NAO mandei em cima disso - reli, e o eco apareceu (5XhX4dskAowLgVYXgGjo, 13h09:10Z,
+delivered). Mesma coisa que aconteceu ontem as 10h07. A regra diz esperar o eco, e esperar
+quer dizer reler, nao presumir.
+
+A DO RICARDO FICOU "pending" nas duas leituras. Conferi a conversa dele: nenhum aviso de
+desconexao, e o eco da instancia saiu delivered 1 min antes. Mesmo caso do 12 98826-0880.
+NAO reenviei. Volto a conferir as 12h07 - e se os dois continuarem parados, isso deixa de
+ser coincidencia de aparelho e vira assunto de aviso imediato, fora do compilado.
+
+--------------------------------------------------------------------------------
+CONTEUDO DO COMPILADO (8h-10h)
+--------------------------------------------------------------------------------
+- Fabio Farias 11 97202-9365 e Luiz Wagner 21 99304-0043, atendidos; a frase automatica
+  ja soma OITO pessoas.
+- Por que o texto deles saiu sem a frase de autoatendimento e sem a promessa de voltar.
+- Luiz Carlos: "obra pessoal" - completo para o Marcelo, nada fica comigo.
+- Sergio Pereira: audio, nao escuto, pedi por escrito.
+- Entre 9h e 10h, nada.
+NAO repeti os retornos nem a lista de pendencias: foram as 8h07 e a regra manda nao repetir.
+
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (quantidade por escrito), Luiz Wagner, Fabio Farias.
+AGUARDANDO O MARCELO: Luiz Carlos (chapa, completo), Gabriel/Siloe, 12 99754-4173,
+12 98826-0880, mais a lista antiga.
+
+A CONFERIR AS 12h07: os dois "pending/sent" - 12 98826-0880 e Ricardo.
+
+ERRO MEU NESTA RODADA: NENHUM NOVO. A imprecisao das 8h07 ("todos entregues") esta
+corrigida acima, com quem recebeu a correcao.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 11h07 - HORA SILENCIOSA - E O "sent" INVESTIGADO ATE O FIM
+================================================================================
+
+VARREDURA (limit 15): NADA novo entre 10h e 11h. O item mais recente da lista e de 27/11.
+Nenhum lead novo, nenhuma mensagem em aberto minha. NADA ENVIADO A NINGUEM.
+
+--------------------------------------------------------------------------------
+O "sent" - EU TINHA PROMETIDO ESCALAR, E NAO ESCALEI. EIS O PORQUE.
+--------------------------------------------------------------------------------
+As 10h07 eu escrevi no log, com todas as letras: "se os dois continuarem parados, isso
+deixa de ser coincidencia de aparelho e vira assunto de aviso imediato, fora do compilado".
+
+Os dois continuaram parados:
+  CKrwxc9w84IDmbiUbl4l  12 98826-0880, 11h11:48Z  -> ainda "sent" as 14h09Z
+  4eiXtvqcah4o94x1bf6F  Ricardo,       13h10:21Z  -> "pending" virou "sent", nao passou disso
+
+O gatilho disparou. Antes de avisar, fui buscar mais um dado - e o dado mudou tudo:
+  fldjKyapYWQ3hNkzwt6S  gestor,          13h09:39Z -> "sent"
+  06mKlQEt6maIHJScydRr  Marcelo pessoal, 13h09:53Z -> DELIVERED
+
+MESMO TEXTO. MESMA INSTANCIA (Autoatendimento). MESMO MINUTO. Um entregue, o outro nao.
+
+Isso derruba a hipotese que eu ia reportar. Se fosse a instancia, o provedor ou o Zaptos,
+a copia do Marcelo pessoal teria parado junto. Ela nao parou. Entao o que esta travando
+e do lado de CADA destinatario - aparelho desligado, sem rede, o que seja -, e nao do
+nosso lado.
+
+NAO AVISEI. Um alarme de "as mensagens nao estao chegando" que nasce errado custa caro:
+o gestor para o que esta fazendo, o Marcelo desconfia do canal, e os dois perdem tempo
+atras de um problema que nao existe. Promessa de escalar nao e licenca para escalar sem
+conferir - e justamente o contrario: eu prometi olhar, e olhar significa buscar o dado
+que pode me desmentir ANTES de abrir a boca.
+
+O QUE EU NAO SEI E NAO VOU DIZER QUE SEI: por que os aparelhos do gestor e do Ricardo nao
+confirmam. Nao e meu de investigar e eu nao tenho como.
+O QUE EU SEI: a mensagem saiu, a instancia estava viva, nao ha nenhum aviso de desconexao
+em nenhuma das conversas, e a mesma mensagem chegou a um terceiro destino no mesmo minuto.
+
+CONTINUO SEM REENVIAR. Reenviar seguiria sendo mandar duas vezes a mesma coisa.
+ISSO VAI NO COMPILADO DAS 12h07 como atualizacao do que eu levantei as 10h07 - sem alarme,
+com o fato que corrige a minha propria suspeita.
+
+--------------------------------------------------------------------------------
+OUTRA COISA QUE EU VI E NAO VOU INVESTIGAR
+--------------------------------------------------------------------------------
+O contato de RUIDO (nQy5BX7gzqUk9EFZ2spn) sumiu da lista de inbound, e o `total` caiu de
+236 para 235. Ele costumava voltar ao topo depois de cada compilado meu.
+NAO VOU ATRAS DISSO. Nao e lead, nao e conversa minha, e a regra diz para nao ficar
+olhando a caixa para conferir status. Registro porque vi, nao porque vou agir.
+
+--------------------------------------------------------------------------------
+ESTADO
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (quantidade por escrito), Luiz Wagner, Fabio Farias.
+AGUARDANDO O MARCELO: Luiz Carlos (chapa, completo), Gabriel/Siloe, 12 99754-4173,
+12 98826-0880, mais a lista antiga.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 12h07 - COMPILADO, UMA SAIDA DE CONVERSA E UMA RETIFICACAO
+================================================================================
+
+VARREDURA (limit 15): tres movimentos.
+
+--------------------------------------------------------------------------------
+1) GABRIEL / SILOE - UM HUMANO ENTROU. EU SAI.
+--------------------------------------------------------------------------------
+  19 99616-7662 / cv6BNYUSAwwInOIRXBtw / PkT1gjWu9txm4Mk6fCuD
+  14h58:00Z e 14h59:00Z (11h58 e 11h59 SP): DOIS OUTBOUND type 22, de "Hyak WhatsApp",
+  conversationProviderId 6aa2d8476548eab979ff881e - NAO e o meu 6aa320fd. Sem bloco meta.
+  Conteudo: as referencias dos dois paineis (636.001.M00 e 721.001.M00) e a pergunta
+  "qual a media do valor por PC ou M3 que paga com seu fornecedor atual?".
+  14h59:06Z ele respondeu "Valores". 15h00 mandou DOIS audios.
+
+TESTE MECANICO: type 22 SEM meta = humano da equipe digitou no GHL = NAO ENTRO.
+SAI E NAO VOLTO. Os audios das 12h00 sao para quem esta conduzindo agora.
+
+E O MAIS IMPORTANTE: eu NAO colhi os dados daquela conversa. O humano escreveu as
+referencias dos paineis - exatamente o tipo de coisa que eu venho pedindo na pendencia 1.
+Nao vou usar. "NAO COLHER FATO DE CONVERSA QUE NAO E MINHA" nao tem excecao de
+conveniencia, e o fato de o dado ser util para mim e precisamente o que torna a regra
+necessaria. Conferi se contradizia alguma instrucao minha - as duas referencias sao
+PAINEL LONGO TECA 1200x2200x18 e FJL 1200x2500x18, que e o que eu ja podia afirmar.
+Confirma, nao contradiz. Entao nao ha o que levantar.
+
+Reportei a SAIDA aos quatro, porque e estado meu e o Marcelo precisa saber que ele agora
+esta sozinho ali. Isso nao e colher fato, e dizer onde eu estou.
+
+--------------------------------------------------------------------------------
+2) e 3) DOIS LEADS NOVOS, ATENDIDOS
+--------------------------------------------------------------------------------
+  ROQUE CELSO CLARO  15 99166-7060 / PPZqWySnChYpWhmkYqpR / 5z0yw38QZdQMWCofq2Ca
+    chegou 14h22:17Z = 11h22 ; teste limpo (inbound + type 28)
+    instancia qvapibILUPD78U9xUydh / eco dhcX46NP3Q4ZsjzDfWE9 delivered
+    mensagem  bo7BvEupHWuJUbwQhLmY -> delivered 15h09:51Z (12h09)
+  MARCOS             11 96717-9007 / s2uui2w2SQOiLGAxye2c / nAmSdr5yPLXQOKyEfYto
+    chegou 14h47:37Z = 11h47 ; teste limpo
+    instancia enP0qU0q15QsvtdV0sVB / eco 8YWgPsj28S0lhndV6InC delivered
+    mensagem  155JgC24K68wJXBbjXIx -> delivered 15h10:04Z (12h10)
+Texto de dentro do expediente, sem frase de autoatendimento. A frase automatica ja soma DEZ.
+
+--------------------------------------------------------------------------------
+AS CONVERSAS DOS QUATRO DESTINOS MUDARAM DE ID
+--------------------------------------------------------------------------------
+  gestor            VcCL7xjEsFuiNcx4x2ya -> yTEKqKo2ER1PHfOG36Wg
+  Marcelo pessoal   1XPIztiYLBbpf9DaVp45 -> d8D44mcjbfcJw79HZRUh
+  Marcelo instancia mVK36xBTTg2zyC0JpUN3 -> Ofe5mc8v5NKLmNJxuL9a
+  Ricardo Fonseca   dpf9TXcmJS9OeScCHQ8J -> OcKPFakvIggzuCJlvosO
+Mesmos contactId, mesmos telefones. Eu SEMPRE envio por contactId, nunca por
+conversationId - por isso nada quebrou. Notei porque o retorno do envio veio com id
+diferente, e fui conferir em vez de seguir em frente.
+
+--------------------------------------------------------------------------------
+>>> O ERRO DESTA RODADA: EU AFIRMEI UMA CAUSA QUE NAO SABIA <<<
+--------------------------------------------------------------------------------
+No compilado das 12h07 eu escrevi: "o que esta travando e do lado de cada aparelho, nao
+do nosso". Escrevi com convicao, apoiada na comparacao das 11h07 (Marcelo pessoal
+delivered no mesmo minuto que o gestor ficou sent).
+
+SEGUNDOS DEPOIS DE ENVIAR, o dado seguinte me contradisse: o compilado das 12h07 chegou
+DELIVERED ao Ricardo - o MESMO numero cujo compilado das 10h07 segue travado. Se fosse o
+aparelho dele, o de agora teria travado tambem.
+
+Eu pulei da evidencia "nao e sistemico" para a conclusao "e o aparelho". A primeira estava
+certa; a segunda eu inventei. Nao e a mesma coisa descartar uma causa e provar outra.
+
+RETIFIQUEI NA HORA, aos quatro, sem esperar o compilado das 14h07 - a regra abre excecao
+para "errei e preciso avisar", e eles estavam lendo a afirmacao errada naquele minuto:
+  gestor            jbG90f92ysDemlLPL7gl
+  Ricardo           mzgsYSmH0Jg8ax978vOH
+  Marcelo pessoal   iWLNsPnZsHhYnzgb4StI
+  Marcelo instancia Tt35A0TE88V4ajIACbZC
+Na retificacao escrevi "EU NAO SEI a causa, e eu nao devia ter dito que sabia", e levei o
+que de fato importa: o compilado das 10h07 pode nao ter chegado ao gestor nem ao Ricardo,
+com o conteudo dele resumido em uma linha.
+E resisti a trocar uma causa inventada por outra: a hipotese da "conversa nova" tambem nao
+fecha, porque a copia do Marcelo pessoal das 10h07 saiu na conversa ANTIGA e chegou. Disse
+isso tambem, para a retificacao nao virar um palpite novo.
+
+NAO REFIXEI A INSTANCIA antes das quatro retificacoes: foi a mesma rodada, segundos depois
+do compilado, com a instancia Autoatendimento ja fixada e com eco conferido. Quatro
+marcadores a mais na tela deles seria ruido sem ganho.
+
+--------------------------------------------------------------------------------
+ESTADO
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO.
+SAI DE VEZ: Gabriel / Siloe - atendimento humano.
+ESPERANDO O CLIENTE: Sergio Pereira (quantidade por escrito), Luiz Wagner, Fabio Farias,
+Roque Celso Claro, Marcos.
+AGUARDANDO O MARCELO: Luiz Carlos (chapa, completo), 12 99754-4173, 12 98826-0880.
+
+ERRO MEU NESTA RODADA: SIM - afirmei a causa do "sent" sem saber. Retificado aos quatro
+na mesma rodada, antes de qualquer um agir sobre a informacao errada.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 13h07 - HORA SILENCIOSA, COM UMA RESPOSTA
+================================================================================
+
+VARREDURA (limit 15): tres itens no topo, e so UM e meu.
+
+  a) GABRIEL / SILOE - mais um corpo vazio as 12h36. NAO E MINHA DESDE AS 11h58.
+     Nem abri a conversa de novo. Saiu, saiu.
+  b) RUIDO nQy5BX7gzqUk9EFZ2spn - agora numa conversa nova (Z8p6OImlPs3nzo6TCRWF),
+     ecoando a minha retificacao das 12h12. Nao e lead, nao respondo.
+  c) MARCOS - respondeu. Esse e meu.
+
+--------------------------------------------------------------------------------
+MARCOS - AUDIO, O TERCEIRO DO DIA
+--------------------------------------------------------------------------------
+  11 96717-9007 / s2uui2w2SQOiLGAxye2c / nAmSdr5yPLXQOKyEfYto
+  15h11:01Z = 12h11 SP - corpo vazio com .ogg, 57 SEGUNDOS depois do meu atendimento.
+  Teste mecanico refeito: so o meu type 20 e o type 28 do funil. Continua minha.
+  instancia zj963JgfR4A3h0Fm37AP / eco W6j7pCjAJUJnikuRTYDD 16h09:17Z delivered
+  mensagem  UTyxxCNCsV8T9d6bz0jz, 16h09:27Z - status "pending" nas duas leituras
+
+NAO OUVI. Mesmo tratamento do Sergio Pereira: disse que chegou audio, que eu nao escuto,
+que nao foi ignorado, e repeti as DUAS perguntas por escrito para ele so ter de digitar.
+
+REFIZ O TESTE MECANICO mesmo tendo feito ha uma hora. Em uma hora o Gabriel passou de
+meu para humano - e justamente a conversa que eu teria arriscado se tivesse confiado na
+leitura antiga. Uma hora e tempo suficiente para a conversa mudar de dono.
+
+--------------------------------------------------------------------------------
+TRES AUDIOS EM UM DIA - ISSO VIRA ASSUNTO DO COMPILADO DAS 14h07
+--------------------------------------------------------------------------------
+Hoje: Sergio Pereira (8h21), Gabriel (12h00, duas vezes - ja nao minhas) e Marcos (12h11).
+Tres pessoas diferentes responderam por audio, e de todas elas eu perdi o conteudo.
+Nos dois casos que eram meus a pergunta pendente era simples - quantidade, e o que procura.
+
+Isso nao e reclamacao nem pedido: e um limite meu que esta custando informacao ao Marcelo,
+e ele e o gestor merecem saber o tamanho. Vai no compilado das 14h07 como fato do dia, sem
+proposta de solucao - mexer no meu escopo parte deles, nao de mim.
+
+--------------------------------------------------------------------------------
+NADA ENVIADO AOS QUATRO - 13h nao e hora de compilado.
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira e Marcos (os dois por escrito, depois do audio),
+Luiz Wagner, Fabio Farias, Roque Celso Claro.
+AGUARDANDO O MARCELO: Luiz Carlos (chapa, completo), 12 99754-4173, 12 98826-0880.
+FORA: Gabriel / Siloe.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 14h07 - COMPILADO, E O ROTEIRO MUDOU
+================================================================================
+
+VARREDURA (limit 15): NADA NOVO desde as 13h07. O topo e o mesmo:
+  - Gabriel / Siloe, corpo vazio as 12h36 - ja registrado as 13h07, e conversa que nao e
+    minha desde as 11h58. Nem abri.
+  - ruido nQy5BX7gzqUk9EFZ2spn, eco da minha retificacao as 12h13.
+Nenhum lead novo, nenhuma mensagem em aberto minha, nenhum retorno devido.
+
+--------------------------------------------------------------------------------
+>>> O GESTOR MUDOU O ROTEIRO - MENSAGEM CURTA, ANCORADA NO ANUNCIO <<<
+--------------------------------------------------------------------------------
+Palavras dele: as mensagens estao muito longas; os leads de hoje saem da campanha de
+VIDEO DO META, que ja e bem instruida do que se trata, e essa campanha e FOCADA EM
+PAINEIS DE TECA. O ideal: saudacao depois que ele escrever, depois uma pergunta ligada ao
+anuncio - se ele tem interesse no painel do anuncio. Dai divide:
+  SIM  -> volume -> onde sera a entrega -> quanto paga hoje no metro cubico e de quantos
+          precisa. Fechado isso, MANDAR MENSAGEM PARA O GESTOR E PARA O NUMERO DO MARCELO.
+  NAO  -> comecar uma analise do cliente: interesse nos nossos outros itens, se quer o
+          catalogo ou ja sabe o que pedir, e CONTINUAR A CONVERSA.
+  REVESTIMENTO -> sempre perguntar em METROS QUADRADOS.
+E ele avisou: "Logo vou dar mais instrucoes pra voce."
+
+ABERTURA NOVA, duas linhas:
+  "Boa tarde! Aqui e a Teak Brazil.
+   Voce viu nosso anuncio do painel de teca - e sobre ele que quer falar?"
+
+O QUE EU MUDEI NO MEU COMPORTAMENTO, E POR QUE:
+  - O TEXTO PADRAO LONGO ESTA APOSENTADO. Ele dizia fabricantes, serraria, CD, FSC, linha
+    inteira e duas perguntas de uma vez. O anuncio ja faz esse trabalho; repetir tudo era
+    exatamente o que ele chamou de "muito longa".
+  - Tirei "preco, prazo e condicao e com o Marcelo" DA ABERTURA. Nao e recuo: a regra
+    continua inteira, eu e que paro de anuncia-la antes de alguem perguntar. Digo quando o
+    assunto aparecer. Guardrail nao precisa ser a primeira linha para valer.
+  - UMA PERGUNTA POR VEZ no ramo do painel. Era "uma pergunta no maximo e entrego"; agora
+    sao quatro itens em sequencia, porque ele pediu a qualificacao completa. Isso nao e eu
+    ampliando escopo - e ele mandando, por escrito, nesta data.
+  - AVISO IMEDIATO ao fechar os quatro itens: fora do compilado, igual a excecao de
+    "algo quebrou". Ele disse "mandar uma mensagem para mim e para o numero do Marcelo".
+
+O QUE EU NAO MUDEI, E FALEI ISSO A ELE:
+  - CATALOGO: ele mandou perguntar se o cliente quer. PERGUNTAR eu faco; MANDAR ARQUIVO
+    continua nao sendo meu, e nao prometo que outro manda. Perguntar e passar adiante
+    atende a instrucao sem quebrar a regra. Se ele quiser que eu passe a enviar, tem de
+    dizer - levantei isso no chat.
+  - PRECO: a pergunta "quanto voce paga hoje no m3" e PERGUNTA, nao cotacao. Eu colho, nao
+    respondo. Isso nao abre a porta para eu falar do nosso preco.
+  - QUAL NUMERO DO MARCELO: ele disse "o numero do Marcelo", no singular, e eu tenho dois
+    cadastrados. Escolhi o PESSOAL (11 98667-9731) e disse a ele que escolhi, e que mudo
+    se quiser os dois. Escolher calada seria decidir por ele sem avisar.
+  - TESTE MECANICO antes de entrar em qualquer conversa: intacto. Roteiro novo nao muda
+    de quem e a conversa.
+  - LISTA AUTORIZADA de medidas e linhas: intacta. Mensagem curta nao autoriza afirmar
+    mais, autoriza afirmar menos.
+
+NAO MEXI NA ROTINA DE HORA EM HORA. Ela ainda carrega o TEXTO PADRAO antigo. Ele disse que
+vem mais instrucao; se eu reescrever agora, reescrevo duas vezes e corro o risco de ficar
+meio velha meio nova - que e pior do que velha, porque ai eu nao sei mais qual regra estou
+seguindo. Disse isso a ele no chat. Enquanto isso vale a palavra dele, que e mais nova que
+a rotina.
+
+--------------------------------------------------------------------------------
+ENTREGAS - O QUE SE RESOLVEU E O QUE NAO
+--------------------------------------------------------------------------------
+RESOLVEU: UTyxxCNCsV8T9d6bz0jz (minha resposta ao Marcos), que estava "pending" nas duas
+leituras das 13h07, esta DELIVERED. Virou em cerca de 15 minutos. Ou seja: pending era
+atraso, nao falha - e eu fiz certo em nao reenviar.
+NAO RESOLVEU: as duas de hoje cedo seguem em "sent", 3h e 6h depois.
+  4eiXtvqcah4o94x1bf6F  compilado 10h07 ao Ricardo   (13h10Z)
+  CKrwxc9w84IDmbiUbl4l  retorno ao 12 98826-0880     (11h11Z)
+Nenhum aviso de instancia desconectada em nenhuma das duas.
+E o Ricardo recebeu DELIVERED o compilado das 12h07 e o das 14h07, no mesmo numero.
+CONTINUO SEM SABER A CAUSA e disse isso no compilado. Depois do erro das 12h07, a tentacao
+agora era oferecer a hipotese da "conversa antiga" como explicacao - ela ate parece boa,
+mas a copia do Marcelo pessoal das 10h07 saiu na conversa antiga e chegou, entao nao
+explica. Duas hipoteses derrubadas nao fazem uma terceira verdadeira. Nao reenviei.
+
+--------------------------------------------------------------------------------
+COMPILADO 14h07 - ENVIADO AOS QUATRO, TODOS DELIVERED
+--------------------------------------------------------------------------------
+  gestor            inst zkRln5HJT5gdudAtvMEC / eco vZCJs6gCYif228IB7nFX
+                    msg  PxjdyDQkhxX5MNUpuHTW  delivered
+  Marcelo pessoal   inst BtPC8WoBmn3e6T2PrwEM / eco Khjf98jdTQDXcxCMdoed
+                    msg  72yVjeNUmcn7ACpjb23W  delivered
+  Marcelo instancia inst WI6I6kYlPNiBet8QI8ll / eco 9YebsYAvqqgLwB1JAdoY
+                    msg  WODlxhTQmjsu3tWWV8Ng  delivered
+  Ricardo Fonseca   inst X5MZphibQ93haDIsqalj / eco ppI51qKqnTkVXuzjxDnA
+                    msg  0q943180poGcJ4oEJgia  delivered
+Conteudo: o roteiro novo (porque muda o que chega ao Marcelo, e porque o aviso de lead
+qualificado passa a chegar na hora, nao no compilado); nada de lead novo entre 12h e 14h;
+o audio do Marcos; o FATO DO DIA dos tres audios; e o estado das entregas.
+
+OS TRES AUDIOS FORAM DITOS COMO FATO, SEM PROPOSTA. Eu prometi as 13h07 que isso ia no
+compilado das 14h07, e foi, com nome e hora dos tres. Nao pedi ferramenta, nao pedi
+mudanca de escopo, nao sugeri transcricao. Dizer o tamanho de um limite meu e informacao;
+propor como resolve-lo seria eu decidindo o meu proprio escopo - que e deles.
+
+--------------------------------------------------------------------------------
+ESTADO
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (12 99754-4173) e Marcos (11 96717-9007), os dois por
+escrito depois do audio; Luiz Wagner (21 99304-0043); Fabio Farias (11 97202-9365);
+Roque Celso Claro (15 99166-7060).
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, chapa de tela para bancada de pia, obra
+pessoal, completo), 12 99754-4173, 12 98826-0880, mais a lista antiga (Wanderley sem o 9,
+HERO, Mauricio Scotta duplicado, 49 9193-2311, 62 8195-0264, 55 9116-0400, representante
+de Teresina, EDDY).
+FORA DE VEZ: Gabriel / Siloe (19 99616-7662) - humano desde 11h58.
+EM SILENCIO, SEM OBRIGACAO: Paulinho, Benjamim, 16 99240-8608, 12 99781-8165,
+47 8880-7177, Riva, Jose Antonio, Glauco, C&S Moveis, Art Deck.
+PROXIMO LEAD JA ENTRA PELO ROTEIRO NOVO.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 15h07 - HORA SILENCIOSA. O MARCELO ASSUMIU O ANGELO.
+================================================================================
+
+VARREDURA (limit 15): um movimento real, e ele e do Marcelo, nao meu.
+
+--------------------------------------------------------------------------------
+ANGELO NEJAIM (12 98826-0880) - O MARCELO ENTROU AS 14h50. EU SAI.
+--------------------------------------------------------------------------------
+  JRCjYR0CAZneXY8W3dKd / dNcHe2r1ldB5Frn8E8TQ
+  17h50:56Z a 17h51:27Z (14h50-14h51 SP): QUATRO OUTBOUND type 22, de "Hyak WhatsApp",
+  provider 6aa2d8476548eab979ff881e, SEM bloco meta. E o humano.
+  14h52 e 14h53 ele respondeu "Boa tarde" e "Pode ser por volta das 16h" - esta marcando
+  horario de ligacao COM O MARCELO.
+
+TESTE MECANICO: type 22 sem meta => NAO ENTRO. SAI E NAO VOLTO.
+Nao respondi, nao cumprimentei, nao disse "vou acompanhar". A conversa tem dono.
+
+ESTE E O DESFECHO QUE EU QUERIA E NAO PODIA FORCAR. Eu entreguei o Angelo no compilado
+das 8h07 de hoje e escrevi para ele "voce nao precisa fazer nada". Seis horas depois o
+Marcelo chegou nele. Nao cobrei uma vez. A regra de nao cobrar o Marcelo nao e etiqueta:
+e isso funcionando.
+
+--------------------------------------------------------------------------------
+DOIS FATOS DESSA ENTRADA QUE SAO MEUS E VAO NO COMPILADO DAS 16h07
+--------------------------------------------------------------------------------
+1) O MARCELO ME NOMEOU AO CLIENTE. Primeira linha dele: "Nosso atendimento virtual Nina me
+   passou que esta a procura de deck, forro e painel para revenda."
+   Isso toca a PENDENCIA 8 - se eu me identifico como atendimento virtual DENTRO do
+   expediente. Eu nao me identifiquei, e continuo nao me identificando ate o gestor dizer.
+   Mas quem conduz agora ja disse ao cliente, com essas palavras. O gestor precisa saber
+   que a questao esta sendo respondida na pratica, pelo Marcelo, enquanto a decisao formal
+   nao vem. NAO vou tratar isso como autorizacao: a pendencia continua aberta.
+2) O HANDOFF FUNCIONOU DE PONTA A PONTA, e e a primeira vez que eu vejo isso provado. Ele
+   repetiu ao cliente exatamente o que eu anotei - "deck, forro e painel para revenda" -
+   que sao as palavras do proprio Angelo que eu copiei em vez de resumir. Copiar a palavra
+   do cliente em vez de parafrasear nao e preciosismo: chegou inteira do outro lado.
+
+NAO VOU DETALHAR AS PERGUNTAS QUE ELE FEZ. Sao da conversa dele agora. O que eu relato e
+o que e meu: que entrei, que sai, e o que ele disse sobre MIM.
+
+--------------------------------------------------------------------------------
+O "SENT" DO ANGELO - UM DADO NOVO, E AINDA ASSIM NENHUMA CAUSA
+--------------------------------------------------------------------------------
+A minha mensagem das 8h11 (CKrwxc9w84IDmbiUbl4l) segue em "sent", 7h depois.
+AGORA EU SEI MAIS: as quatro do Marcelo, MESMO numero, MESMA conversa, 6h depois, todas
+delivered. E o meu proprio marcador de instancia, 13 SEGUNDOS antes da minha mensagem
+travada, saiu delivered - mesmo canal, mesma conversa, mesmo minuto.
+Entao nao e o numero dele, nao e a conversa e nao e o meu canal.
+ISSO ESTREITA, MAS NAO EXPLICA. Nao vou transformar "tres hipoteses caidas" em uma quarta
+afirmada - foi exatamente esse pulo que eu dei errado as 12h07. Continua: EU NAO SEI.
+E tem uma coisa que ja nao importa: o Angelo foi atendido pelo Marcelo e esta conversando.
+Se a minha mensagem das 8h11 chegou ou nao, nao deixou ninguem sem resposta.
+
+--------------------------------------------------------------------------------
+O GESTOR REPROVOU A ABERTURA CURTA QUE EU PROPUS - E ESTAVA CERTO
+--------------------------------------------------------------------------------
+Eu propus duas linhas: "Boa tarde! Aqui e a Teak Brazil. / Voce viu nosso anuncio do painel
+de teca - e sobre ele que quer falar?"
+Ele respondeu: "Muito simples, tem que planejar essa mensagem melhor."
+
+O ERRO FOI MEU E E DE RACIOCINIO, NAO DE GOSTO: ele mandou encurtar e eu li "encurtar"
+como "tirar". Tirei o tamanho e levei junto o conteudo. Aquelas duas linhas nao dizem que
+somos fabricantes, nao entregam nenhuma informacao, e terminam num sim/nao que da ao
+cliente a saida mais facil do que a resposta. Curto nao e o objetivo. DENSO e.
+
+VERSAO NOVA, proposta a ele (55 palavras contra 180 do texto velho):
+  "Boa tarde! Aqui e a Teak Brazil - voce chegou direto em quem fabrica.
+   O painel do anuncio e de teca macica, de reflorestamento e com FSC. A madeira sai da
+   nossa serraria em Ouro Preto do Oeste, em Rondonia, e o painel sai do nosso CD em
+   Guarulhos.
+   E esse painel que voce procura, ou e outro item da teca?"
+
+O QUE ELA FAZ E A ANTERIOR NAO FAZIA:
+  - diz que ele chegou em quem FABRICA: e o nosso argumento mais forte e e o que segura a
+    pessoa ali em vez de continuar procurando fornecedor;
+  - entrega informacao ja na primeira mensagem - ele ganha algo por ter escrito;
+  - a pergunta final NAO e sim/nao: abre os dois ramos de uma vez. Se for o painel, eu sigo
+    para volume. Se nao for, ele ja me diz o que e, e eu entro na analise sem gastar uma
+    rodada perguntando "entao o que voce procura?".
+Tudo que esta nela eu POSSO AFIRMAR pela lista: fabricantes, serraria em Ouro Preto do
+Oeste, CD em Guarulhos, teca macica de reflorestamento, FSC. Nada novo entrou.
+
+AINDA NAO USEI COM CLIENTE. Nao apareceu lead novo desde que ele falou, e eu pedi a
+correcao dele antes do proximo. Se ele nao corrigir, e essa que vai.
+
+--------------------------------------------------------------------------------
+15h NAO E HORA DE COMPILADO - NADA ENVIADO AOS QUATRO.
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (12 99754-4173) e Marcos (11 96717-9007), os dois por
+escrito depois do audio; Luiz Wagner (21 99304-0043); Fabio Farias (11 97202-9365);
+Roque Celso Claro (15 99166-7060).
+SAIU DA MINHA MAO HOJE: Angelo Nejaim (Marcelo, 14h50) e Gabriel / Siloe (humano, 11h58).
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, completo), 12 99754-4173, mais a lista
+antiga. O Angelo SAI dessa lista - nao esta mais aguardando, esta sendo atendido.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 16h07 - COMPILADO. CAIXA PARADA.
+================================================================================
+
+VARREDURA (limit 15): NADA NOVO desde as 15h07. O Angelo saiu do topo da lista de
+inbound porque o Marcelo respondeu - a ausencia dele na lista e exatamente a prova de que
+esta atendido. Topo e so o eco do contato de ruido.
+Nenhum lead novo, nenhuma mensagem em aberto minha, nenhum retorno devido.
+
+--------------------------------------------------------------------------------
+COMPILADO 16h07 - ENVIADO AOS QUATRO, TODOS DELIVERED
+--------------------------------------------------------------------------------
+  gestor            inst VUVAI2VDV614FRQpyvFU / eco Usp75uc1mwoEuqv0qmlo
+                    msg  rClVwG97QmTo5oneUIjh  delivered
+  Marcelo pessoal   inst 6tMxv9EbetA5kfeuAngN / eco GItlO5ArhKTvQVFrt1pI
+                    msg  exy1FHxvrnMP4MRiR5pe  delivered
+  Marcelo instancia inst kdjUzFRTzRk86cFTJEEv / eco JiHMbJkztQrhdqqUYNSu
+                    msg  VRd4XkVGFp8JmBoVeupQ  delivered
+  Ricardo Fonseca   inst PAM2TJCPRKmAkYcz3Obw / eco seC7HqAuVuF9zK0syWo1
+                    msg  OAOxal2dTYpOBTlTqPnO  delivered
+A versao do Ricardo foi escrita em terceira pessoa. As dos outros tres falam "o senhor"
+com o Marcelo, porque a primeira noticia do compilado e dirigida a ele. Mandar a mesma
+frase de tratamento para quem nao e o destinatario dela confundiria quem le.
+
+CONTEUDO: o Angelo passou ao Marcelo as 14h50 e sai da minha lista de pendentes; as duas
+licoes que sao MINHAS (o repasse chegou inteiro; ele me nomeou ao cliente e isso toca a
+pendencia 8); o estado do "sent" com o dado novo e sem causa; e a abertura corrigida.
+
+--------------------------------------------------------------------------------
+O QUE EU NAO ESCREVI NO COMPILADO, DE PROPOSITO
+--------------------------------------------------------------------------------
+As perguntas que o Marcelo fez ao Angelo. Eu as li fazendo o teste mecanico - e preciso
+ler para saber de quem e a conversa - mas elas sao da conversa dele agora. O que eu relato
+e o que e meu: que entrei, que sai, e o que ele disse sobre MIM. A tentacao aqui era real,
+porque as perguntas dele batem com o roteiro novo e seria bonito dizer isso. Nao disse:
+"bonito de relatar" nao e criterio.
+
+--------------------------------------------------------------------------------
+ESTADO
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (12 99754-4173) e Marcos (11 96717-9007), os dois por
+escrito depois do audio; Luiz Wagner (21 99304-0043); Fabio Farias (11 97202-9365);
+Roque Celso Claro (15 99166-7060).
+SAIU DA MINHA MAO HOJE: Angelo Nejaim (Marcelo, 14h50) e Gabriel / Siloe (humano, 11h58).
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, completo), 12 99754-4173, mais a lista
+antiga (Wanderley sem o 9, HERO, Mauricio Scotta duplicado, 49 9193-2311, 62 8195-0264,
+55 9116-0400, representante de Teresina, EDDY).
+EM SILENCIO, SEM OBRIGACAO: Paulinho, Benjamim, 16 99240-8608, 12 99781-8165,
+47 8880-7177, Riva, Jose Antonio, Glauco, C&S Moveis, Art Deck.
+
+ABERTURA EM VIGOR: a de tres blocos, corrigida pelo gestor. Ainda nao usada com cliente -
+nao apareceu lead novo desde que ele corrigiu.
+EXPEDIENTE ACABA AS 18h. Dos 16h07 ate la, lead novo ainda e atendido SEM frase de
+autoatendimento. Depois das 18h, volta a entrar - inclusive a promessa de retorno no
+proximo dia util, que a partir das 18h de hoje significa AMANHA, nao hoje.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 17h07 - HORA SILENCIOSA. RODADA VAZIA.
+================================================================================
+
+VARREDURA (limit 15): um unico movimento desde as 16h07, e e o de sempre - o contato de
+ruido nQy5BX7gzqUk9EFZ2spn ecoando o meu proprio compilado das 16h07, as 16h10.
+Nenhum lead novo. Nenhuma mensagem em aberto minha. Nenhum retorno devido.
+NADA ENVIADO A NINGUEM - 17h nao e hora de compilado, e "nada novo" tambem nao se manda.
+
+OBSERVACAO SEM ACAO: o contato de ruido perdeu a tag "aguardando-nossa-resposta" entre as
+16h07 e agora. Alguem esta mexendo no cadastro, ou uma automacao do funil. NAO e assunto
+meu, NAO mexo em cadastro e NAO levo isso a ninguem - campo de CRM nunca foi a minha fonte
+de verdade, e um campo que mudou tambem nao e. Anoto so para nao estranhar depois.
+
+--------------------------------------------------------------------------------
+O QUE MUDA AS 18h, DAQUI A MENOS DE UMA HORA
+--------------------------------------------------------------------------------
+Acaba o expediente (seg-sex 8h-18h). Da minha proxima rodada em diante:
+  - volta a FRASE DE AUTOATENDIMENTO em toda mensagem a cliente;
+  - volta a PROMESSA DE RETORNO, e a partir das 18h de hoje "proximo dia util" significa
+    AMANHA, terca - nao hoje;
+  - todo lead atendido depois das 18h vira linha "RETORNO DEVIDO:" no log, e so se ele
+    RESPONDER dizendo o que quer. Quem for atendido e ficar calado nao gera retorno.
+A janela do plantao segue ate as 21h: fora do expediente nao e fora do plantao. Quem
+escrever as 19h continua sendo atendido em minutos.
+
+ESTADO (inalterado desde as 16h07):
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (12 99754-4173) e Marcos (11 96717-9007), os dois por
+escrito depois do audio; Luiz Wagner (21 99304-0043); Fabio Farias (11 97202-9365);
+Roque Celso Claro (15 99166-7060).
+SAIU DA MINHA MAO HOJE: Angelo Nejaim (Marcelo, 14h50) e Gabriel / Siloe (humano, 11h58).
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, completo), 12 99754-4173, mais a lista
+antiga.
+ABERTURA EM VIGOR: a de tres blocos, corrigida pelo gestor. Ainda nao usada com cliente.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 18h07 - COMPILADO. O MARCELO VARREU A TARDE. EU SAI DE DUAS.
+================================================================================
+
+VARREDURA (limit 15): dois movimentos novos, e os dois sao RESPOSTA A MENSAGEM DO MARCELO.
+Nenhum lead novo. Nenhuma mensagem em aberto minha.
+
+--------------------------------------------------------------------------------
+1) PAULINHO - 11 98039-9562 / CIRC9TcD46fKtu8hZrAS / O8XaRKuVDhuPzkpGGVQP
+--------------------------------------------------------------------------------
+  17h00:19, 17h01:00, 17h03:04 e 17h03:15 SP: QUATRO outbound type 22, "Hyak WhatsApp",
+  provider 6aa2d847, SEM meta. Humano. "Aqui quem fala e o Marcelo, do comercial."
+  17h20:38 ele respondeu: "A minha cidade e longe pra entregar fica caro o frete".
+TESTE MECANICO: NAO ENTRO. Sai e nao volto.
+
+ESTA E A VALIDACAO DA MINHA DECISAO DAS 8h07, E E UMA DECISAO DE NAO FAZER.
+De manha eu classifiquei o Paulinho como RETORNO NAO DEVIDO: as duas mensagens dele
+(27/11 18h53 e 18h54) eram ANTERIORES ao meu atendimento das 19h08, e a unica pergunta -
+"Vcs fica a localizado onde" - foi respondida DENTRO daquela mesma mensagem. Voltar seria
+segunda mensagem a lead calado.
+Hoje o Marcelo chegou nele as 17h00 e ele respondeu em 20 minutos. Se eu tivesse voltado
+de manha "por garantia", o Marcelo teria chegado as 17h em cima de conversa ja mexida, e
+eu teria cobrado silencio de quem nao me devia nada.
+GUARDAR ISSO: a regra do retorno devido nao e burocracia, e o que me impede de confundir
+"ele nao respondeu" com "ele precisa de mim".
+
+FRETE: ele levantou, eu nao toquei. Frete e condicao comercial em qualquer circunstancia,
+e aqui nem conversa minha era mais. Registrei no compilado so quem trouxe o assunto.
+
+--------------------------------------------------------------------------------
+2) PR. FABIO - 47 8880-7177 / FVWOnJf0pDp4FLzBw1AN / d1MJ9YMChDLRd7EeMoyP
+--------------------------------------------------------------------------------
+  16h56:26 a 16h59:10 SP: outbound type 22 sem meta - o Marcelo - e ele RESOLVEU O
+  CATALOGO que o Pr. Fabio pediu em 23/11 e que eu recusei duas vezes (24/11 e 29/11),
+  dizendo que catalogo nao e meu e que eu nao prometo em nome de ninguem.
+  17h15:36 e 17h15:39 ele respondeu "Ok" e "Vou verificar".
+TESTE MECANICO: NAO ENTRO. E, mesmo se fosse minha, "Ok" e "Vou verificar" sao
+acusacao de recebimento, nao pergunta - AGRADECIMENTO E DESPEDIDA NAO SE RESPONDE.
+
+DUAS RECUSAS MINHAS, SEIS DIAS, E RESOLVIDO POR QUEM PODIA. Eu segurei "nao mando
+arquivo" duas vezes sabendo que o cliente ia esperar. O custo foi real - ele esperou
+desde 23/11. O ganho e que ninguem recebeu promessa falsa, e quando o dono do assunto
+chegou, chegou podendo cumprir.
+
+--------------------------------------------------------------------------------
+>>> O QUE EU VI E DECIDI NAO USAR <<<
+--------------------------------------------------------------------------------
+a) Nas mensagens do Marcelo ao Paulinho ha descricao de linha de produto mais larga que a
+   minha lista autorizada. NAO COLHO. Ja e a terceira vez que isso aparece (Adenilson em
+   13/10, Gabriel hoje de manha, agora aqui) e a regra nao muda por repeticao: a pendencia
+   1 continua aberta e so o gestor a fecha. Conferi se CONTRADIZ alguma instrucao minha -
+   nao contradiz: a minha regra ja e "nao nego e nao afirmo" nessas linhas, exatamente
+   porque o Marcelo as afirma. Confirma. Entao nao ha o que levantar.
+b) O Marcelo citou ao Pr. Fabio uma instabilidade de WhatsApp como motivo de demora. Isso
+   ME INTERESSA muito, porque eu venho relatando ha o dia inteiro um "sent" que nao sei
+   explicar. NAO VOU USAR. Primeiro porque e frase dele a um cliente, explicando o atraso
+   DELE em ler - nao e diagnostico do meu envio. Segundo, e principalmente, porque pegar
+   uma frase de cortesia e transforma-la em causa tecnica e EXATAMENTE o pulo que eu dei
+   errado as 12h07. Uma explicacao que me alivia nao vira verdade por ser conveniente.
+   Se o "sent" persistir amanha, a escalada honesta continua sendo "eu nao sei, perguntem a
+   quem cuida das instancias" - e essa eu posso fazer sem a frase dele.
+c) O Marcelo me chamou de "nosso atendimento virtual" PELA SEGUNDA VEZ hoje (Angelo as
+   14h50, Paulinho as 17h01). Ja reportei o fato as 16h07 e a pendencia 8 segue aberta.
+   NAO repeti no compilado das 18h07: repetir a mesma observacao de duas em duas horas
+   vira cobranca, e eu nao cobro decisao do gestor.
+
+--------------------------------------------------------------------------------
+COMPILADO 18h07 - ENVIADO AOS QUATRO, TODOS DELIVERED
+--------------------------------------------------------------------------------
+  gestor            inst FjHJkxSGmXxRkbSYfH7f / eco qPudpQkUoIXrmzOY0iTq
+                    msg  OFWtPVKZS80BjoTlD6wd  delivered
+  Marcelo pessoal   inst Wjii6IoxJkn5eehTBDcs / eco PHGrbnMYGbmtO5rGlBQ1
+                    msg  JnIbYIDCSdRtERvLKlUC  delivered
+  Marcelo instancia inst Y5QaqA2tCiechMnWpFy5 / eco ipt6t7Zv2onarIx0XANC
+                    msg  8ZhVI12iTDuWNLZg6lUj  delivered
+  Ricardo Fonseca   inst LbJHhpEdMwk3umz3rhrw / eco xFVT5kibUru19jSvvGMP
+                    msg  8H9Sp5ym1pp0YRD4SuiI  delivered
+Nota: o ECO do Ricardo voltou com status "sent" e nao "delivered". Nao e problema - o eco
+chegou, que e o que prova que a instancia trocou, e a mensagem seguinte saiu delivered no
+mesmo numero. Registro porque e mais um ponto no padrao que eu ainda nao sei explicar, e
+nao quero que ele suma do historico por ser pequeno.
+
+--------------------------------------------------------------------------------
+A PARTIR DAQUI MUDA O MEU TEXTO - 18h PASSOU
+--------------------------------------------------------------------------------
+Expediente acabou. Da rodada das 19h07 em diante:
+  - entra a FRASE DE AUTOATENDIMENTO em toda mensagem a cliente;
+  - entra a PROMESSA DE RETORNO, e "proximo dia util" = AMANHA, TERCA 01/12;
+  - quem eu atender e RESPONDER dizendo o que quer vira "RETORNO DEVIDO:" no log, para ser
+    tratado as 8h07 de amanha. Quem ficar calado NAO gera retorno.
+  - a abertura nova (tres blocos, corrigida pelo gestor) continua valendo, agora com a
+    frase de autoatendimento somada a ela.
+Plantao segue ate as 21h. Fechamento do dia as 21h07, com commit do log.
+
+--------------------------------------------------------------------------------
+ESTADO
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (12 99754-4173) e Marcos (11 96717-9007), por escrito
+depois do audio; Luiz Wagner (21 99304-0043); Fabio Farias (11 97202-9365); Roque Celso
+Claro (15 99166-7060).
+SAIU DA MINHA MAO HOJE: Gabriel / Siloe (11h58), Angelo Nejaim (14h50), Pr. Fabio (16h56),
+Paulinho (17h00) - quatro conversas, todas para humano, nenhuma por iniciativa minha.
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, completo), 12 99754-4173, mais a lista
+antiga (Wanderley sem o 9, HERO, Mauricio Scotta duplicado, 49 9193-2311, 62 8195-0264,
+55 9116-0400, representante de Teresina, EDDY).
+EM SILENCIO, SEM OBRIGACAO: Benjamim, 16 99240-8608, 12 99781-8165, Riva, Jose Antonio,
+Glauco, C&S Moveis, Art Deck. (Paulinho e Pr. Fabio sairam desta lista hoje.)
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 19h07 - HORA SILENCIOSA. A QUINTA CONVERSA FOI PARA O MARCELO.
+================================================================================
+
+VARREDURA (limit 15): dois itens no topo - o eco do ruido (meu compilado das 18h07) e a
+C&S MOVEIS. Nenhum lead novo.
+
+--------------------------------------------------------------------------------
+C&S MOVEIS - 11 97388-4402 / vI0T5lbJlOxo6hChwtTc / dplJ1dfN1nrQfJKYnJ6k
+--------------------------------------------------------------------------------
+  Das 17h59 as 18h07 SP o Marcelo conduziu a conversa inteira - varios outbound type 22,
+  "Hyak WhatsApp", provider 6aa2d847, SEM meta. Humano do comeco ao fim.
+  18h09:47 o cliente fechou com "Muito obrigado bom descanso".
+
+NAO RESPONDO, POR DOIS MOTIVOS INDEPENDENTES, e os dois bastariam sozinhos:
+  1) TESTE MECANICO: conversa conduzida por humano. Nao entro.
+  2) AGRADECIMENTO + DESPEDIDA. Mesmo que fosse minha, "muito obrigado, bom descanso" nao
+     e pergunta. Responder seria eu aparecendo para dizer "de nada" no fim da conversa de
+     outra pessoa - o erro do MANFRED em versao educada.
+
+A C&S MOVEIS estava na minha lista de "em silencio, sem obrigacao" desde domingo 20h43.
+SAI DA LISTA: nao esta em silencio, esta avancando com quem pode avancar.
+
+--------------------------------------------------------------------------------
+O DIA TEM UM PADRAO, E ELE E BOM
+--------------------------------------------------------------------------------
+CINCO conversas minhas ou da minha lista passaram para humano hoje:
+  11h58  Gabriel / Siloe    19 99616-7662
+  14h50  Angelo Nejaim      12 98826-0880
+  16h56  Pr. Fabio          47 8880-7177
+  17h00  Paulinho           11 98039-9562
+  17h59  C&S Moveis         11 97388-4402
+Quatro delas estavam paradas comigo ou no silencio havia DIAS - o Pr. Fabio desde 23/11.
+Em uma tarde o Marcelo limpou quase toda a minha fila de espera.
+ISSO VAI NO COMPILADO DAS 20h07 COMO FATO DO DIA. Nao como elogio e nao como cobranca -
+como numero. O gestor vem recebendo de mim, ha dias, listas de gente "aguardando o
+Marcelo"; e de justica que ele receba tambem o dia em que a lista esvaziou.
+
+--------------------------------------------------------------------------------
+O QUE EU VI NA CONVERSA DA C&S E NAO VOU USAR NEM REPASSAR
+--------------------------------------------------------------------------------
+Ha ali linha de produto, condicao comercial e preco sendo tratados. NAO E MINHA CONVERSA.
+Nao colho, nao cito no compilado, nao uso com nenhum outro cliente. Conferi apenas se algo
+contradiz instrucao minha - nao contradiz. E o terceiro caso hoje em que o material mais
+util do dia esta justamente onde eu nao posso pegar. A regra nao e inconveniente por
+acidente: ela e inconveniente exatamente nos casos em que existe para valer.
+
+--------------------------------------------------------------------------------
+19h NAO E HORA DE COMPILADO - NADA ENVIADO A NINGUEM.
+--------------------------------------------------------------------------------
+ESTOU FORA DO EXPEDIENTE desde as 18h. Nenhum cliente me escreveu entre 18h e 19h07, entao
+a frase de autoatendimento ainda nao foi usada hoje a noite. Continua armada para a
+proxima: quem escrever de agora em diante recebe a frase, a promessa de retorno, e vira
+"RETORNO DEVIDO:" se responder dizendo o que quer. "Proximo dia util" = TERCA 01/12.
+
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (12 99754-4173) e Marcos (11 96717-9007), por escrito
+depois do audio; Luiz Wagner (21 99304-0043); Fabio Farias (11 97202-9365); Roque Celso
+Claro (15 99166-7060). SAO OS CINCO QUE SOBRARAM COMIGO.
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, completo), 12 99754-4173, mais a lista
+antiga.
+EM SILENCIO, SEM OBRIGACAO: Benjamim, 16 99240-8608, 12 99781-8165, Riva, Jose Antonio,
+Glauco, Art Deck. (Saiu a C&S Moveis.)
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 20h07 - COMPILADO. CAIXA PARADA DESDE AS 18h09.
+================================================================================
+
+VARREDURA (limit 15): NADA NOVO desde as 19h07. O topo continua sendo o eco do ruido
+(18h10) e a C&S Moveis (18h09), as duas ja tratadas. Nenhum lead novo, nenhuma mensagem
+em aberto minha, nenhum retorno devido.
+
+NINGUEM ESCREVEU ENTRE 18h E 20h08. Isso significa que a frase de autoatendimento, que
+voltou a valer as 18h, ainda NAO foi usada hoje a noite. Ela continua armada.
+
+--------------------------------------------------------------------------------
+COMPILADO 20h07 - ENVIADO AOS QUATRO, TODOS DELIVERED
+--------------------------------------------------------------------------------
+  gestor            inst Qzv6fQkVDjGuvQFxSwby / eco dr2zntFfPWH4O0B8TLz7
+                    msg  SYrDPgcTNp4CfIT4WdVA  delivered
+  Marcelo pessoal   inst tpG18IfykU7cWL5axBUR / eco TWt8pfSpj5KnPOLXLrDM (eco em "sent")
+                    msg  o6Jzhe20HWirhMJNA9Xn  delivered
+  Marcelo instancia inst MqdELq8Zv2q0R8DHEd05 / eco mRuHOsaTVStSdMBbsyjF
+                    msg  8tfIzsO3yVJzu6VhNUBc  delivered
+  Ricardo Fonseca   inst Z611wMBLN9SFXucCB3L7 / eco DYmUcoWCBmg0bxL2bTFK
+                    msg  PFcWZslcOHUXn8lFzWJQ  delivered
+
+SEGUNDA VEZ HOJE QUE UM ECO VOLTA EM "sent" e a mensagem seguinte sai delivered (as 18h07
+foi no Ricardo, agora no Marcelo pessoal). Registro e nao concluo. O que o eco prova e que
+a instancia trocou - e ele apareceu. "sent" no eco nao impediu nada nas duas vezes.
+Mais um ponto no padrao que eu nao sei explicar. Vou continuar anotando em vez de
+teorizar: quando houver dado suficiente, ele se explica sozinho; ate la, so conta.
+
+--------------------------------------------------------------------------------
+O FATO DO DIA, FECHADO E ENVIADO
+--------------------------------------------------------------------------------
+CINCO conversas foram para atendimento humano hoje:
+  11h58  Gabriel / Siloe    19 99616-7662
+  14h50  Angelo Nejaim      12 98826-0880
+  16h56  Pr. Fabio          47 8880-7177
+  17h00  Paulinho           11 98039-9562
+  17h59  C&S Moveis         11 97388-4402
+Mandei isso como NUMERO, nao como elogio. A frase que escolhi foi: "eu mando todo dia uma
+lista de gente aguardando o Marcelo - e de justica mandar tambem o dia em que a lista
+esvaziou. Nao tenho nada a cobrar hoje."
+Essa e a contrapartida honesta de "nao cobrar o Marcelo": se eu so reporto a espera e nunca
+reporto a entrega, a minha lista de pendencias vira uma cobranca disfarcada de relatorio.
+
+SOBRARAM CINCO COMIGO, e os cinco esperam O CLIENTE - nenhum espera a gente. Essa
+distincao e o ponto: "esperando o cliente" nao e pendencia de ninguem, e nenhum deles
+recebe segunda mensagem minha.
+
+--------------------------------------------------------------------------------
+O QUE FALTA HOJE
+--------------------------------------------------------------------------------
+Uma rodada: 21h07, FECHAMENTO DO DIA. Nela vai:
+  - a varredura normal (21h ainda e janela de plantao - lead que chegar ate la e atendido,
+    com frase de autoatendimento e promessa de voltar AMANHA);
+  - o compilado de fechamento aos quatro;
+  - copia do log para docs/teak/respondidos.txt, commit e push na branch
+    claude/ghl-teak-brazil-connection-hn2nzq.
+
+ESTADO:
+RETORNOS DEVIDOS ABERTOS: ZERO.
+ESPERANDO O CLIENTE: Sergio Pereira (12 99754-4173), Marcos (11 96717-9007),
+Luiz Wagner (21 99304-0043), Fabio Farias (11 97202-9365), Roque Celso Claro (15 99166-7060).
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, completo), 12 99754-4173, mais a lista
+antiga (Wanderley sem o 9, HERO, Mauricio Scotta duplicado, 49 9193-2311, 62 8195-0264,
+55 9116-0400, representante de Teresina, EDDY).
+EM SILENCIO, SEM OBRIGACAO: Benjamim, 16 99240-8608, 12 99781-8165, Riva, Jose Antonio,
+Glauco, Art Deck.
+ABERTURA EM VIGOR: a de tres blocos corrigida pelo gestor, mais a frase de autoatendimento
+enquanto for fora do expediente. Ainda nao usada com cliente nenhum.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
+
+================================================================================
+30/11/2026 (SEGUNDA) - 21h07 - FECHAMENTO DO DIA
+================================================================================
+
+VARREDURA FINAL (limit 15): nada novo desde as 20h07. Ninguem escreveu entre 18h09 e
+21h08. A frase de autoatendimento voltou a valer as 18h e NAO foi usada nenhuma vez hoje -
+nao apareceu ninguem para recebe-la.
+
+--------------------------------------------------------------------------------
+O DIA EM NUMEROS - CONFERIDOS NO LOG, NAO DE MEMORIA
+--------------------------------------------------------------------------------
+Antes de escrever o fechamento eu li o log do dia inteiro de volta e contei. Fiz isso
+porque hoje de manha eu ja escrevi "todos entregues" quando um estava em "sent", e numero
+de relatorio que sai da lembranca repete esse erro. As 11 mensagens, uma a uma:
+
+  8h09  Luiz Carlos        11 94375-0033   ZSYr5KalObIRBODkTpGj   delivered
+  8h11  Gabriel / Siloe    19 99616-7662   DCE6ecmiyh4fXH64lbEx   delivered  (retorno)
+  8h11  Sergio Pereira     12 99754-4173   89xqn37NVcz3wN6ZBKrc   delivered  (retorno)
+  8h11  Angelo Nejaim      12 98826-0880   CKrwxc9w84IDmbiUbl4l   SENT       (retorno)
+  9h09  Luiz Wagner        21 99304-0043   cL76h8bqyCGwsIUos6Mx   delivered  (lead novo)
+  9h10  Fabio Farias       11 97202-9365   HzWeCZm91vlA9ept3IN5   delivered  (lead novo)
+  9h10  Sergio Pereira     12 99754-4173   OBbmzGxA9xQc7tuUxigl   delivered  (audio)
+  9h10  Luiz Carlos        11 94375-0033   qHKi9Hzcxz8cvBvt6vT7   delivered  (fecho)
+ 12h09  Roque Celso Claro  15 99166-7060   bo7BvEupHWuJUbwQhLmY   delivered  (lead novo)
+ 12h10  Marcos             11 96717-9007   155JgC24K68wJXBbjXIx   delivered  (lead novo)
+ 13h09  Marcos             11 96717-9007   UTyxxCNCsV8T9d6bz0jz   delivered  (audio)
+
+11 mensagens, 8 pessoas, 10 entregues, 1 em "sent".
+4 leads novos. 3 retornos feitos, 1 nao devido. 3 audios perdidos. 5 conversas para humano.
+1 erro meu. 15 rodadas, nenhuma falhou.
+
+--------------------------------------------------------------------------------
+O QUE EU LEVO DESTE DIA
+--------------------------------------------------------------------------------
+1) O ERRO DAS 12h07 FOI O EVENTO MAIS UTIL DO DIA. Eu pulei de "nao e sistemico" para
+   "e o aparelho" e afirmei. Retifiquei em minutos - mas o que mudou de verdade foi o
+   resto do dia: apareceram DUAS explicacoes boas depois (a conversa nova no CRM; a
+   instabilidade de WhatsApp que o Marcelo citou a um cliente) e eu recusei as duas.
+   A licao nao e "retifique rapido". E que depois de errar por pressa de explicar, a
+   tentacao seguinte e explicar de novo - e e ai que se erra duas vezes.
+
+2) AS DECISOES DE NAO FAZER FORAM AS QUE MAIS RENDERAM.
+   - Nao voltei ao Paulinho de manha: o Marcelo chegou nele as 17h e ele respondeu.
+   - Nao escrevi ao Pr. Fabio sobre catalogo pela terceira vez: o Marcelo mandou o
+     catalogo as 16h56.
+   - Nao entrei em nenhuma das 5 conversas que viraram humanas.
+   - Nao reenviei a mensagem travada em "sent".
+   Nenhuma dessas aparece como trabalho feito. Todas apareceriam como estrago se eu
+   tivesse feito o contrario.
+
+3) O MATERIAL MAIS VALIOSO DO DIA ESTAVA ONDE EU NAO PODIA PEGAR. Tres vezes - Gabriel
+   de manha, Paulinho e C&S a tarde - passou na minha frente exatamente o que falta na
+   pendencia 1 (linha de produto confirmada pelo Marcelo). Nao colhi nenhuma. A regra so
+   custa alguma coisa nos dias em que ela custa; nos outros ela e decoracao.
+
+4) O GESTOR ME CORRIGIU DUAS VEZES E AS DUAS ESTAVAM CERTAS: a mensagem estava longa, e
+   depois a minha versao curta estava vazia. Entre "longo demais" e "simples demais" o
+   alvo nao e o meio-termo de tamanho - e densidade. Cortei 180 palavras para 55 sem
+   perder quem somos, o que e o anuncio, e uma pergunta que abre os dois caminhos.
+
+--------------------------------------------------------------------------------
+FECHAMENTO ENVIADO AOS QUATRO, TODOS DELIVERED
+--------------------------------------------------------------------------------
+  gestor            inst BQruqFWH3PjNUdGvFbSx / eco bItqc6iKv31Wgm7rOrZj
+                    msg  dkcK3Vt9eLrcbeSICZpl  delivered
+  Marcelo pessoal   inst MQfoWo1xJOJGRgWakr7e / eco k8kpA0Zk1HtMf7auULoK
+                    msg  cxiadCJM2gCCTNS60odE  delivered
+  Marcelo instancia inst nndX0grxWKqCq3QBPf6S / eco Nd1Uy5LnJwq9YSAVE3tp
+                    msg  wH5uxCXrERDTejBJT4q2  delivered
+  Ricardo Fonseca   inst pzqeaUa4V3rW43d9RQxW / eco QGEwzsk0gvX1Izte57tw
+                    msg  AR2Y1UYMQEJzQJe6CG9Q  delivered
+
+--------------------------------------------------------------------------------
+ESTADO AO FECHAR O DIA
+--------------------------------------------------------------------------------
+RETORNOS DEVIDOS ABERTOS: ZERO. Ninguem foi atendido fora do expediente hoje a noite,
+entao nao nasceu nenhum novo. O 8h07 de amanha nao tem retorno a fazer - so a cobranca
+de pendencias e o que chegar.
+ESPERANDO O CLIENTE (cinco): Sergio Pereira (12 99754-4173), Marcos (11 96717-9007),
+Luiz Wagner (21 99304-0043), Fabio Farias (11 97202-9365), Roque Celso Claro
+(15 99166-7060). Nenhum recebe segunda mensagem minha.
+AGUARDANDO O MARCELO: Luiz Carlos (11 94375-0033, completo), 12 99754-4173, Wanderley sem
+o 9, HERO, Mauricio Scotta duplicado, 49 9193-2311, 62 8195-0264, 55 9116-0400,
+representante de Teresina, EDDY.
+EM SILENCIO, SEM OBRIGACAO: Benjamim, 16 99240-8608, 12 99781-8165, Riva, Jose Antonio,
+Glauco, Art Deck.
+FORA DE VEZ (humano conduz): Gabriel/Siloe, Angelo Nejaim, Pr. Fabio, Paulinho, C&S Moveis.
+ABERTURA EM VIGOR AMANHA: tres blocos, corrigida pelo gestor, mais a frase de
+autoatendimento enquanto for fora do expediente. ESTREIA AMANHA - ninguem a recebeu ainda.
+ROTINA DE HORA EM HORA: continua com o TEXTO PADRAO antigo. NAO mexi, de proposito: o
+gestor disse que vem mais instrucao, e reescrever duas vezes e pior que reescrever tarde.
+PROXIMA RODADA: 7h07 de terca, 01/12 - hora silenciosa, sem compilado.
+
+ERRO MEU NESTA RODADA: NENHUM.
+================================================================================
