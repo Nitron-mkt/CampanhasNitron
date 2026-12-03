@@ -13570,3 +13570,54 @@ todos parados e já vetados.
 AMANDA SILVA segue em silêncio desde as 23h09 de ontem.
 RETORNOS DEVIDOS ABERTOS: ZERO (Amanda conferida no CRM nesta rodada).
 13h07 não é hora de compilado — mas HOUVE QUEBRA, e quebra se avisa na hora.
+
+AVISO DE QUEBRA ENVIADO — fora do compilado, a três destinos (gestor e as
+duas pontas do Marcelo). O Ricardo não recebeu: ele acompanha os relatórios,
+e isto é quebra operacional, não relatório.
+  Marcadores: 1Xv2LPgLgypv67H07kNb, Mloopd7iqmbSM8jEwzUA, Yb2hEkwwkh5gQLJ6cVhW
+  ENTREGUE: gestor        LZEh9mQ010Bc7NtnRJ7A  delivered  16:12:02 UTC
+  ENTREGUE: Marcelo pess. 7MFXZQlDvocC2Co5GO7p  delivered  16:12:09 UTC
+  ENTREGUE: Marcelo inst. m0MQ1TffIwj8ml4TZevl  delivered  16:12:15 UTC
+
+ERRO MEU NESSE AVISO, registrado porque não escondo erro: saiu "plantaão"
+no lugar de "plantão", nas três cópias. Escorreguei na escrita do acento.
+Não muda nada do que foi dito e não vale uma segunda mensagem fora de hora
+só para corrigir uma letra — mas fica anotado.
+
+LOG COMMITADO E EMPURRADO: 6d9e68d na branch
+claude/ghl-teak-brazil-connection-hn2nzq. docs/teak/respondidos.txt confere
+byte a byte com o scratchpad (diff -q = IDENTICOS). A partir de agora commito
+a cada compilado.
+
+----------------------------------------------------------------
+RODADA 14h07 — quinta, 03/12/2026 (SP) — COMPILADO ENVIADO
+----------------------------------------------------------------
+Scratchpad conferido antes de tudo: o log está de pé, com a reconstrução e o
+commit registrados. A restauração segurou.
+
+Varredura: nenhum inbound novo desde as 12h07. O topo da lista agora é o
+Siloe (9h29) — o eco do meu compilado das 12h07 saiu da lista de inbound em
+aberto. Nada mais se mexeu: instância Autoatendimento, PCP Faruk, Edson,
+Silvio Ricardo, Morgan Hurley, todos parados e já vetados.
+AMANDA SILVA segue em silêncio desde as 23h09 de ontem.
+RETORNOS DEVIDOS ABERTOS: ZERO.
+
+COMPILADO DAS 14h07: duas linhas — nada novo de cliente, mais a quebra do
+log, em resumo curto. Incluí a quebra porque o Ricardo não recebeu o aviso
+das 13h10 (foi só ao gestor e ao Marcelo) e o compilado é o registro.
+Sem cobrança de pendência: já entrou às 8h07, uma vez.
+
+Marcadores: 4jN5KM7aepIWWFabXtpq, mg33xCMoDCLSDq8hDmOv,
+QMD98RiMrFOiIk3WfGNe, LCXj8jGSEE7BBdICYzt2.
+ENTREGUE: gestor        tbaoUcSA9JYj5Pr793vT  delivered  17:09:36 UTC
+ENTREGUE: Marcelo pess. WgzVjmHA4IfWigbGk7pd  delivered  17:09:52 UTC
+ENTREGUE: Marcelo inst. yD8KMDG2QL92fHgaYbYy  delivered  17:09:57 UTC
+ENTREGUE: Ricardo       bnAcwUGJHr1IRnkZ2zEN  delivered  17:10:03 UTC
+4 de 4, sem travamento em "sent".
+
+ACENTO — método novo depois do "plantaão" das 13h10: mandei PRIMEIRO a cópia
+do gestor, li o texto gravado com get-message, confirmei "plantão" correto, e
+só então mandei as outras três. Confere antes de replicar, não depois.
+Os conversationIds dos quatro destinos rodaram nesta rodada:
+  gestor lOc0qZW6LJDNBkF95Noz / Marcelo pess. XsJY4VaDbLzPhB6DMBPL /
+  Marcelo inst. XRBq04CkPaclDEnLthQP / Ricardo Tk6PqMwBwFHFbCQnAR4g
