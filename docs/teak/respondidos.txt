@@ -13489,3 +13489,84 @@ FECHAMENTO enviado aos quatro.
           Marcelo instância UAmV1UbAeTD2Fy0uS4Fl — ENTREGUE
           Ricardo BDwZOb2afg09un0KLjgi — ENTREGUE
   OS QUATRO ENTREGUES.
+
+================================================================
+QUEBRA — O LOG SUMIU. CONTAINER RECICLADO EM 03/12/2026 ~16:09 UTC
+================================================================
+Às 13h07 (SP) de quinta, 03/12, o append da rodada falhou com "No such file
+or directory". O scratchpad inteiro tinha sido apagado: a pasta existia
+vazia, tudo datado de 16:09 UTC. Container reciclado.
+
+O QUE SOBREVIVEU: a cópia versionada em docs/teak/respondidos.txt, commitada
+no fechamento de ontem (765.395 bytes). Restaurei dela. Ela termina no
+FECHAMENTO DAS 21h07 DE 02/12 — é o último registro íntegro que existe.
+
+O QUE SE PERDEU: tudo entre o fechamento de 21h07 de 02/12 e esta rodada —
+as rodadas da noite de 02/12 (22h07, 23h07), as da madrugada de 03/12
+(0h07 a 7h07) e as de hoje até as 12h07.
+
+ISTO É RECONSTRUÇÃO, NÃO LOG. O que vem abaixo eu escrevo do que carrego em
+contexto, não do arquivo. Onde pude, CONFERI NO CRM em vez de confiar na
+memória — está marcado. Não afirmo que a lista de RETORNO DEVIDO das
+rodadas da madrugada está inteira: as rodadas de 0h07 a 7h07 eu não
+reproduzo linha a linha. Pelo que sei, nenhuma teve lead novo.
+
+AVISADO ao gestor e ao Marcelo fora do compilado — é quebra, e quebra não
+espera o compilado.
+
+---- RECONSTRUÇÃO: 02/12 noite ----
+AMANDA SILVA — CONFERIDO NO CRM AGORA, não é memória:
+  +55 17 99176-7747 — contactId r5MYv2h2daE4TdepptOX
+  conversationId 4EiWQSJVxB664X9ze7Y4
+  Entrou às 22h34 de 02/12. Respondi 23h09 com a abertura padrão de lead de
+  anúncio ("Boa noite!" — sem pedir desculpa pela hora, regra do gestor de
+  01/12). A última mensagem da conversa é a MINHA, provider
+  6aa320fd652d120992c7a592. ELA NUNCA RESPONDEU.
+  RETORNO NÃO DEVIDO: ela não chegou a dizer o que quer. Lead em silêncio
+  não recebe segunda mensagem. Isto está verificado na fonte, não lembrado.
+
+---- RECONSTRUÇÃO: 03/12, rodadas de hoje ----
+8h07 — COMPILADO (primeiro do dia). Quatro cópias entregues, sem travamento
+  em "sent"; a do gestor foi Guhu0hopf9qY1MzlOHRA. Levou a cobrança de
+  pendência, uma vez: A LISTA OFICIAL DE PRODUTOS. Levou também o segundo
+  dia seguido de algo fora da minha lista dito a cliente — na conversa que
+  roda na instância Autoatendimento e NÃO é minha, foi oferecida placa
+  2,24 x 1,20 em 20, 30 e 40 mm, em classe A e classe B. Nada disso está na
+  minha lista autorizada, nem a ideia de "classe". Não entrei, não respondi
+  e não trouxe o resto do conteúdo: levantei só o que contradiz instrução
+  minha, que é a exceção única.
+9h07 — nada a fazer.
+10h07 — COMPILADO de uma linha. Antes dele, SILOE ARTESANATOS cobrou às
+  9h29 ("Bom dia amigo tudo bem aí" / "Alguma novidade"). Teste mecânico
+  refeito: todas as saídas from "Hyak WhatsApp" + provider
+  6aa2d8476548eab979ff881e — conversa do Marcelo. Fiquei fora e não levei o
+  conteúdo dela ao compilado.
+  Entregues: Ez7w9mflTpSxDNSelPX6, SSPrBIwX1NvJ1N5B1MwC,
+  bai96GjEr4miWTpMchB9, MFNlbb6itW0HMB6MwJiY.
+11h07 — nada a fazer.
+12h07 — COMPILADO de uma linha; duas horas sem nenhum inbound novo.
+  Entregues: 9l4a1N5A04VBd2rJcMpY, kZsMYP4WplJBMYveTqPI,
+  0VtBv1x569GZDxh7Xrmj, 1cJUEzfKKyYLpjaZ5Mnb.
+  Mandei com acento e voltou íntegro no get-message.
+NENHUMA mensagem minha a cliente hoje. NENHUM lead novo hoje.
+NENHUM travamento em "sent" hoje — oito cópias, oito entregues.
+
+---- O QUE ISTO ENSINA ----
+O scratchpad NÃO é memória durável. A única coisa que sobreviveu foi o que
+estava commitado no repositório. Hoje eu copio para lá uma vez por dia, no
+fechamento das 21h07 — então uma reciclagem no meio do dia leva embora até
+13 rodadas. Vou passar a commitar a cada compilado, não só no fechamento.
+Isso é decisão minha de método e não muda nada do atendimento; se o gestor
+quiser diferente, vale o que ele disser.
+
+----------------------------------------------------------------
+RODADA 13h07 — quinta, 03/12/2026 (SP) — NADA A FAZER
+----------------------------------------------------------------
+Varredura feita. Nenhum inbound novo desde as 12h07.
+O topo é o RUÍDO nQy5BX7gzqUk9EFZ2spn: eco do meu compilado das 12h07, às
+12h09. Não respondo. Abaixo, nada se mexeu — Siloe (9h29, do Marcelo), a
+conversa da instância Autoatendimento, PCP Faruk, Edson e Silvio Ricardo,
+todos parados e já vetados.
+AMANDA SILVA segue em silêncio desde as 23h09 de ontem.
+RETORNOS DEVIDOS ABERTOS: ZERO (Amanda conferida no CRM nesta rodada).
+13h07 não é hora de compilado — mas HOUVE QUEBRA, e quebra se avisa na hora.
