@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
     const spNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
     const hora = spNow.getHours(); const diaSem = spNow.getDay();
     const saudacao = hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
-    if (!previa && (hora < H0 || hora >= H1)) return j({ ok: true, gaveta: gav, tratadas: 0, motivo: `fora da janela (${H0}h-${H1}h, agora ${hora}h)` });
+    if (!previa && !S(b.aviso_teste) && (hora < H0 || hora >= H1)) return j({ ok: true, gaveta: gav, tratadas: 0, motivo: `fora da janela (${H0}h-${H1}h, agora ${hora}h)` });
     const podeTocar = diaSem !== 0 && hora >= TH0 && hora < TH1;
 
     const ghl = (m: string, p: string, body?: any, v = "2021-07-28") =>
@@ -215,12 +215,39 @@ Deno.serve(async (req) => {
       const recusa = ms.find((m: any) => /instance is disconnected|does not have WhatsApp|Falha ao enviar/i.test(String(m?.body || "")) && Date.now() - new Date(m?.dateAdded || 0).getTime() < 60000);
       return recusa ? { ok: false, motivo: "provedor recusou: " + String(recusa.body).slice(0, 120) } : { ok: true };
     };
-    const avisarEquipe = async (texto: string) => {
-      for (const f of FONES_AVISO) {
+    // aviso interno de lead pronto. No modo "ghl" sai PELA MESMA INSTANCIA do atendimento: cada numero de aviso
+    // vira um contato interno no CRM (etiquetas aviso-interno + pausa, para a Nina nunca conversar com ele), com o
+    // mesmo dono (o Zaptos escolhe o numero de saida pelo dono), e a mensagem vai na conversa dele.
+    const avisarEquipe = async (texto: string, so?: string[]) => {
+      const fones = so?.length ? so : FONES_AVISO;
+      if (ENVIO !== "emp-enviar") {
+        const out: any[] = [];
+        for (const f of fones) {
+          const tel = "+" + String(f).replace(/\D/g, "").replace(/^(?!55)(\d{10,11})$/, "55$1");
+          try {
+            // upsert sem etiquetas (no upsert elas substituem as que o contato ja tem); etiqueta vai a parte, somando
+            const ru = await ghl("POST", "/contacts/upsert", { locationId: LOC, phone: tel, ...(RESP_ID ? { assignedTo: RESP_ID } : {}) });
+            const du = await ru.json().catch(() => ({} as any));
+            const cid = du?.contact?.id;
+            if (!cid) { out.push({ tel, ok: false, erro: `upsert ${ru.status}` }); continue; }
+            await ghl("POST", `/contacts/${cid}/tags`, { tags: ["aviso-interno", TAGS_PAUSA[0] || "nina-pausa"] }).catch(() => null);
+            const rm = await ghl("POST", "/conversations/messages", { type: "SMS", contactId: cid, message: texto }, "2021-04-15");
+            out.push({ tel, ok: rm.status >= 200 && rm.status < 300, status: rm.status });
+          } catch (e) { out.push({ tel, ok: false, erro: String(e).slice(0, 120) }); }
+        }
+        return out;
+      }
+      for (const f of fones) {
         await fetch(`${BASE}/functions/v1/emp-enviar?empresa=${gav}`, { method: "POST", headers: { Authorization: "Bearer " + SRV, "Content-Type": "application/json" },
           body: JSON.stringify({ empresa: gav, canal: "whatsapp", fone: f, instancia: S(P.aviso_instancia) || C.instancia_entrada || "", texto }) }).catch(() => null);
       }
+      return [];
     };
+    // teste do aviso: {"aviso_teste":"55119..."} manda uma mensagem de teste so para esse numero e sai
+    if (S(b.aviso_teste)) {
+      if (!ATIVO) return j({ ok: false, erro: "Nina desligada - o teste de aviso so roda com copiloto_ativo=sim" });
+      return j({ ok: true, aviso_teste: await avisarEquipe(`Teste do aviso da ${NOME_IA} (${EMPRESA}). Quando um lead da campanha estiver pronto, o aviso chega assim, por este numero.`, [String(b.aviso_teste)]) });
+    }
 
     // ---- manuais ----
     const { data: sk } = await sb.from("copiloto_skills").select("nome,conteudo,tema").eq("ativo", true);
@@ -411,7 +438,7 @@ Deno.serve(async (req) => {
         await ghl("POST", `/contacts/${contactId}/notes`, { body: `[${NOME_IA}] PASSAGEM PARA ${RESP_NOME.toUpperCase()}\n${resumoTxt}`.slice(0, 2000) }).catch(() => null);
         const { data: hd } = await sb.from("handoff").insert({ conversa_id: convId, contact_id: contactId, nome, fone, gatilho: S(dec.motivo)?.slice(0, 60) || "qualificado", resumo: resumoTxt, falta: S(dec.falta), prometido_ate: prazo, responsavel_id: RESP_ID || null, ghl_task_id: taskId }).select("id").maybeSingle();
         await sb.from("conversa_estado").update({ humano_ate: new Date(agora + HUMANO_DIAS * 86400000).toISOString(), humano_motivo: `passado para ${RESP_NOME}` }).eq("conversa_id", convId);
-        if (FONES_AVISO.length) await avisarEquipe(`${RESP_NOME}, lead de ${EMPRESA} pronto para voce.\n\n${nome || "Contato"}${fone ? " - " + fone : ""}\n${CAMPOS.map((k) => `${k}: ${fx[k] || "-"}`).join("\n")}\n\n${S(dec.resumo) || ""}`.slice(0, 1500));
+        if (FONES_AVISO.length) await avisarEquipe(`Lead da campanha pronto para ${RESP_NOME} (${EMPRESA}).\n\n${nome || "Contato"}${fone ? " - " + fone : ""}\n${CAMPOS.map((k) => `${k}: ${fx[k] || "-"}`).join("\n")}\n\n${S(dec.resumo) || ""}\n\nA tarefa ja esta no CRM, com ${RESP_NOME}.`.slice(0, 1500));
         passagem = { id: hd?.id, tarefa: taskId };
       }
       return { ...base, decisao: acao, enviado: true, texto: dec.mensagem, passagem };

@@ -148,4 +148,10 @@ uma instância **"Vendas" desconectada** que já recusou envio da Camila — a c
   que derruba número no WhatsApp. Para mudar ou acrescentar: UPDATE em `mood.copiloto_config`, sem deploy.
 
 Desligar sem deploy: `copiloto_ativo='nao'`, ou etiqueta `nina-pausa` num contato só.
-Ainda em aberto: `handoff_fones` (WhatsApp da Camila para o aviso de lead pronto) está vazio.
+- **Aviso de lead pronto** (`handoff_fones` = 5511970399053, 5511983776720 — gestor e Ricardo): sai **pela
+  própria instância Atendimento Camila**. Cada número vira contato interno no CRM da Mood (etiquetas
+  `aviso-interno` e `nina-pausa`, dono Camila — o dono decide o número de saída) e a mensagem vai na conversa
+  dele. Teste de 04/12 para o gestor: aceito pelo GHL (201). Teste avulso:
+  `POST emp-nina?empresa=mood {"aviso_teste":"55119..."}`.
+- Falta: o número **pessoal** da Camila para ela receber o aviso também (o 96776-8143 é a própria instância;
+  mandar dela para ela mesma não funciona).
