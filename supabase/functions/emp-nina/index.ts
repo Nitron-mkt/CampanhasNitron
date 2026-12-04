@@ -274,11 +274,14 @@ Deno.serve(async (req) => {
     const chamarIA = async (sistema: string, usuario: string) => {
       const ru = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", headers: { "x-api-key": KEY_IA!, "anthropic-version": "2023-06-01", "Content-Type": "application/json" },
-        body: JSON.stringify({ model: MODELO, max_tokens: 1200, system: sistema, messages: [{ role: "user", content: usuario }] }) });
+        body: JSON.stringify({ model: MODELO, max_tokens: 2000, system: sistema, messages: [{ role: "user", content: usuario }] }) });
       const du = await ru.json().catch(() => ({} as any));
       if (!ru.ok) throw new Error(`IA ${ru.status}: ${JSON.stringify(du).slice(0, 200)}`);
-      const raw = String(du?.content?.[0]?.text || "");
-      return JSON.parse((raw.match(/\{[\s\S]*\}/) || [raw])[0]);
+      // o texto nem sempre e o primeiro bloco: junta todos os blocos de texto
+      const raw = (du?.content || []).filter((x: any) => x?.type === "text").map((x: any) => String(x.text || "")).join("\n");
+      const js = raw.match(/\{[\s\S]*\}/)?.[0];
+      if (!js) throw new Error(`IA sem JSON (stop=${du?.stop_reason}, blocos=${(du?.content || []).map((x: any) => x?.type).join("/")}): ${raw.slice(0, 160)}`);
+      return JSON.parse(js);
     };
 
     const regrasSistema = (canalTxt: string, fone: string | null, f: any, nivel: number, humanoNaConversa: boolean, toque: number) =>
@@ -369,7 +372,7 @@ Deno.serve(async (req) => {
       foiIA++;
       let dec: any;
       try { dec = await chamarIA(regrasSistema(CANAL[canal] || "WhatsApp", fone, f, nivel, false, toque), `Contato: ${nome || "sem nome"}\n\nCONVERSA:\n${h.historico}${ctx}\n\nDecida e devolva o JSON.`); }
-      catch (e) { await estado("erro"); return { nome, decisao: "erro", motivo: String(e).slice(0, 200) }; }
+      catch (e) { await estado("erro"); return { nome, decisao: "erro", motivo: String(e).slice(0, 300) }; }
       let acao = String(dec?.acao || "calar");
       const temFicha = CAMPOS.some((k) => S(dec?.ficha?.[k]));
       let crm: any = null;
