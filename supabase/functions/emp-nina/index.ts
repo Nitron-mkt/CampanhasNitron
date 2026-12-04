@@ -47,7 +47,7 @@ const dataBR = (x: any) => { const d = new Date(x || 0); return (!x || isNaN(d.g
 const EXT_AUDIO = /\.(mp3|ogg|oga|m4a|wav|opus|amr|aac|mp4a|weba)(\?|$)/i;
 const SEM_TEXTO = /^(ptt|audio|voice|sticker|image|video|document)$/i;
 const anexoAudio = (m: any) => (Array.isArray(m?.attachments) ? m.attachments : []).find((u: any) => EXT_AUDIO.test(String(u || ""))) || null;
-const norm = (x: any) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const norm = (x: any) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const dorme = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 Deno.serve(async (req) => {
@@ -160,7 +160,7 @@ Deno.serve(async (req) => {
       if (cfs.length) { const r = await ghl("PUT", `/contacts/${contactId}`, { customFields: cfs }); out.campos = r.ok ? cfs.length : `erro ${r.status}`; }
       // oportunidade
       const pipe = S(C[`pipe_${mercado}_id`]); const stage = S(C[`pipe_${mercado}_etapa_${etapa}`]) || S(C[`pipe_${mercado}_etapa_lead`]);
-      let opp = velha?.opp_id || null; let oppErro: string | null = null;
+      let opp = velha?.opp_id || null; let oppErro: string | null = null; let criou = false;
       if (pipe && stage) {
         if (!opp) {
           const rs = await ghl("GET", `/opportunities/search?location_id=${LOC}&contact_id=${contactId}&pipeline_id=${pipe}&limit=5`);
@@ -169,14 +169,19 @@ Deno.serve(async (req) => {
         }
         const titulo = `${nome || fone || "Lead"} - ${[f.volume, f.segmento].filter(Boolean).join(" / ") || "lead campanha"}`.slice(0, 120);
         const corpo: any = { pipelineId: pipe, pipelineStageId: stage, name: titulo, status: "open", ...(RESP_ID ? { assignedTo: RESP_ID } : {}) };
-        const ro = opp ? await ghl("PUT", `/opportunities/${opp}`, corpo)
-          : await ghl("POST", `/opportunities/`, { ...corpo, locationId: LOC, contactId });
-        const dO = await ro.json().catch(() => ({} as any));
-        if (ro.ok) opp = opp || dO?.opportunity?.id || dO?.id || null; else oppErro = `opp ${ro.status}: ${JSON.stringify(dO).slice(0, 200)}`;
+        // oportunidade que ja existe nao muda de etapa nem de dono: quem move o funil e a equipe.
+        // A Nina so cria (na etapa configurada) e, se foi ela quem criou, atualiza o titulo.
+        const minha = !!velha?.opp_da_nina && velha?.opp_id === opp;
+        const ro = !opp ? await ghl("POST", `/opportunities/`, { ...corpo, locationId: LOC, contactId })
+          : minha ? await ghl("PUT", `/opportunities/${opp}`, { name: titulo }) : null;
+        if (ro) {
+          const dO = await ro.json().catch(() => ({} as any));
+          if (ro.ok) { if (!opp) criou = true; opp = opp || dO?.opportunity?.id || dO?.id || null; } else oppErro = `opp ${ro.status}: ${JSON.stringify(dO).slice(0, 200)}`;
+        }
       } else oppErro = `pipeline do mercado "${mercado}" sem id/etapa na config`;
       out.opp = opp; out.opp_erro = oppErro || undefined;
       const nivel = fichaCompleta(f, NIVEL1) ? (fichaCompleta(f, NIVEL2) ? 3 : 2) : 1;
-      await sb.from("lead_ficha").upsert({ contact_id: contactId, conversa_id: convId, nome, fone, ficha: f, mercado, nivel, opp_id: opp, pipeline_id: pipe, stage_id: stage,
+      await sb.from("lead_ficha").upsert({ contact_id: contactId, conversa_id: convId, nome, fone, ficha: f, mercado, nivel, opp_id: opp, opp_da_nina: criou || !!velha?.opp_da_nina, pipeline_id: pipe, stage_id: stage,
         resumo: S(resumo)?.slice(0, 2000) || velha?.resumo || null, crm_gravado_em: new Date().toISOString(), crm_erro: oppErro, atualizado: new Date().toISOString() }, { onConflict: "contact_id" });
       return out;
     };
@@ -190,6 +195,9 @@ Deno.serve(async (req) => {
         return { ok: !!d?.ok, motivo: d?.motivo };
       }
       const tipo = TIPO_ENVIO[String(c.lastMessageType || "")] || "SMS";
+      // o numero de saida do Zaptos e o dono (assignedTo) do contato: sem dono a mensagem nao sai
+      const dono = S(P.dono_envio_id) || RESP_ID;
+      if (dono && !S(c.assignedTo) && (tipo === "SMS" || tipo === "WhatsApp")) { try { await ghl("PUT", `/contacts/${c.contactId}`, { assignedTo: dono }); } catch { /* */ } }
       const r = await ghl("POST", "/conversations/messages", { type: tipo, contactId: c.contactId, message: texto }, "2021-04-15");
       if (!(r.status >= 200 && r.status < 300)) return { ok: false, motivo: `GHL ${r.status}: ${(await r.text()).slice(0, 200)}` };
       if (tipo !== "SMS" && tipo !== "WhatsApp") return { ok: true };
@@ -198,7 +206,7 @@ Deno.serve(async (req) => {
       const rm = await ghl("GET", `/conversations/${c.id}/messages?limit=5`, undefined, "2021-04-15");
       const dm = await rm.json().catch(() => ({} as any));
       const ms = dm?.messages?.messages || dm?.messages || [];
-      const recusa = ms.find((m: any) => /instance is disconnected|Falha ao enviar/i.test(String(m?.body || "")) && Date.now() - new Date(m?.dateAdded || 0).getTime() < 60000);
+      const recusa = ms.find((m: any) => /instance is disconnected|does not have WhatsApp|Falha ao enviar/i.test(String(m?.body || "")) && Date.now() - new Date(m?.dateAdded || 0).getTime() < 60000);
       return recusa ? { ok: false, motivo: "provedor recusou: " + String(recusa.body).slice(0, 120) } : { ok: true };
     };
     const avisarEquipe = async (texto: string) => {
@@ -233,7 +241,11 @@ Deno.serve(async (req) => {
         const quando = m?.dateAdded ? new Date(m.dateAdded).getTime() : 0;
         const doWorkflow = String(m?.source || "").toLowerCase() === "workflow";
         const userNina = !!NINA_USER && String(m?.userId || "") === NINA_USER;
-        const daNina = userNina || (!!ninaEm && !!quando && Math.abs(quando - ninaEm) < 180000) || (!S(m?.userId) && String(m?.source || "") === "api");
+        // no modo "ghl" a Nina posta pela API sem userId: so isso e dela. A janela de 3 min em volta de
+        // assumida_em so vale no modo emp-enviar (o eco do Zaptos volta como "app") - no modo ghl ela confundiria
+        // a Camila respondendo pelo celular logo depois da Nina.
+        const daNina = userNina || (!S(m?.userId) && String(m?.source || "") === "api")
+          || (ENVIO === "emp-enviar" && !!ninaEm && !!quando && Math.abs(quando - ninaEm) < 180000);
         const temUser = !!S(m?.userId) && !userNina;
         const doCelular = !temUser && !!provEntrada && String(m?.conversationProviderId || "") === provEntrada && m?.direction === "outbound" && !daNina;
         const quem = m?.direction !== "outbound" ? "CLIENTE" : doWorkflow ? "AUTOMATICO" : (temUser || doCelular) ? `EQUIPE (${RESP_NOME})` : daNina ? `${NOME_IA.toUpperCase()} (voce)` : `EQUIPE (${RESP_NOME})`;
@@ -325,12 +337,15 @@ Deno.serve(async (req) => {
       const leadNovo = !!nascido && agora - nascido <= LEAD_NOVO_DIAS * 86400000;
       const doTrafego = ehTrafego(c.lastMessageBody);
       const { data: fichaRow } = await sb.from("lead_ficha").select("ficha,nivel").eq("contact_id", contactId).maybeSingle();
-      const deCampanha = etiquetas.some((t: string) => TAGS_CAMP.includes(t)) || pago || doTrafego || leadNovo || !!fichaRow || !!ninaEm;
-      if (!social && SO_CAMPANHA && !deCampanha) { await estado("calar"); return { nome, decisao: "calar", motivo: `fora de campanha - conversa de ${RESP_NOME}` }; }
-      if (leadNovo && !etiquetas.includes("ads") && !previa) { try { await ghl("POST", `/contacts/${contactId}/tags`, { tags: ["ads"] }); } catch { /* */ } }
+      const sinalCampanha = etiquetas.some((t: string) => TAGS_CAMP.includes(t)) || pago || doTrafego || !!fichaRow || !!ninaEm;
+      if (!social && SO_CAMPANHA && !sinalCampanha && !leadNovo) { await estado("calar"); return { nome, decisao: "calar", motivo: `fora de campanha - conversa de ${RESP_NOME}` }; }
 
       const h = await lerHistorico(convId, ninaEm);
       if (!h.historico) return { nome, decisao: "calar", motivo: "sem historico" };
+      // contato novo so conta como lead se ninguem da equipe falou antes: na Mood a prospeccao ativa
+      // cria contato novo todo dia e manda a primeira mensagem pela Camila - isso nao e lead do anuncio
+      if (!social && SO_CAMPANHA && !sinalCampanha && h.ultHumano) { await estado("calar"); return { nome, decisao: "calar", motivo: `contato novo da prospeccao de ${RESP_NOME}, nao do anuncio` }; }
+      if (leadNovo && !h.ultHumano && !etiquetas.includes("ads") && !previa) { try { await ghl("POST", `/contacts/${contactId}/tags`, { tags: ["ads"] }); } catch { /* */ } }
       // O HUMANO MANDA: pessoa da equipe falou depois de a Nina entrar (ou antes dela, em conversa recente)
       if (h.ultHumano && (!ninaEm || h.ultHumano > ninaEm - 60000)) {
         const ate = new Date(agora + HUMANO_DIAS * 86400000).toISOString();
@@ -358,7 +373,7 @@ Deno.serve(async (req) => {
       let acao = String(dec?.acao || "calar");
       const temFicha = CAMPOS.some((k) => S(dec?.ficha?.[k]));
       let crm: any = null;
-      if (contactId && (temFicha || acao === "passar_humano" || deCampanha)) crm = await gravarFicha(contactId, convId, nome, fone, dec?.ficha || {}, acao === "passar_humano" ? "qualificado" : "lead", String(dec?.resumo || ""));
+      if (contactId && (temFicha || acao === "passar_humano" || (acao === "responder" && (sinalCampanha || leadNovo)))) crm = await gravarFicha(contactId, convId, nome, fone, dec?.ficha || {}, acao === "passar_humano" ? "qualificado" : "lead", String(dec?.resumo || ""));
       if (!rascunho && S(dec?.nota) && contactId) await ghl("POST", `/contacts/${contactId}/notes`, { body: `[${NOME_IA}] ${dec.nota}`.slice(0, 2000) }).catch(() => null);
       const base = { nome, fone, nivel, toque: toque || undefined, motivo: String(dec?.motivo || "").slice(0, 200), ficha: crm?.ficha, opp: crm?.opp, opp_erro: crm?.opp_erro };
       if (acao === "calar" || !S(dec?.mensagem)) { await estado("calar"); return { ...base, decisao: "calar" }; }

@@ -107,3 +107,40 @@ cobrar/resumo, fila (1), instância-vigia (10), destrava `processando` (10). Mai
 | 7 | Pipeline e etapas do GHL para o lead | config |
 | 8 | Link do catálogo em PDF, site, Instagram | config |
 | 9 | Token GHL da location (vai em secret, nunca em tabela) | env + `ghl_token_secret` |
+
+---
+
+## 8. Como ficou montada (04/12/2026)
+
+Conta: **MOOD FRUITS BRASIL COMERCIO EXPORTACAO LTDA** (`uhiDA222WYxSm5q0eUuj`), token no secret
+`GHL_TOKEN_MOOD` (nunca em tabela). Motor: **`emp-nina?empresa=mood`** — genérico, todo o texto vem do schema `mood`.
+
+| peça | valor |
+|---|---|
+| Pipeline | "Vendas de Limão (Mercado Interno e Exportação)" `nojmkx6CoCKq2B4lLGVm` — interno e exportação no mesmo pipe |
+| Etapa onde a Nina cria | **Lead identificado** `811bd9da-…` (a primeira). A Nina **só cria**; oportunidade que já existe não muda de etapa nem de dono — quem move o funil é a Camila |
+| Responsável | Camila Costa `0V8Lzu25O2ju1ohiNMAD` (tarefa da passagem e dono do contato sem dono, que é o que faz o Zaptos sair pelo número certo) |
+| Entrada Zaptos | instância **"Atendimento Camila"** (mensagens chegam como `TYPE_SMS`) |
+| Campos do contato | Segmento (comprador) — já existia · criados em 04/12: Volume de compra (limão), Frequência de compra (limão), Região de atuação e compra, Calibre do limão, Mercado (interno ou exportação). Ids em `mood.config.ghl_fid_*` |
+| Frases do anúncio | `trafego_frases`: "voce compra limao taiti pra revenda", "fale com a mood fruits"… → resposta sem espera |
+
+### A armadilha desta conta: a prospecção ativa da Camila
+
+A Mood já faz prospecção ativa **pelo mesmo número**: todo dia contatos novos são criados e recebem
+"Olá, tudo bem? Aqui é a Camila, da Mood Fruits…" pela API, com oportunidade criada. Pela regra antiga
+("contato com menos de 7 dias = lead"), a Nina entraria nessas conversas. Agora contato novo só conta como
+lead do anúncio se **ninguém da equipe falou antes**; e o "ads" só é etiquetado nesse caso. Na primeira
+prévia (04/12), as 24 conversas recentes eram todas prospecção ou fornecedor — a Nina calou nas 24.
+
+Também na amostra: respostas automáticas de supermercado ("agradece seu contato! No que podemos ajudar?") e
+uma instância **"Vendas" desconectada** que já recusou envio da Camila — a checagem de 12 s do envio pega isso.
+
+### Para ligar
+
+1. Teste: alguém manda do próprio celular para (11) 96776-8143 a frase do anúncio; rodar
+   `emp-nina?empresa=mood&previa=1` com `{"conversa_id": "<id>"}` e ler o rascunho.
+2. `update mood.copiloto_config set valor='sim' where chave='copiloto_ativo'`.
+3. Crons: `emp-nina?empresa=mood` a cada 3 min; destrava `processando` a cada 10 min.
+4. Opcional: `handoff_fones` (WhatsApp da Camila para o aviso de lead pronto).
+
+Desligar sem deploy: `copiloto_ativo='nao'`, ou etiqueta `nina-pausa` num contato só.
