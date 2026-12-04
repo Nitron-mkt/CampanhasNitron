@@ -120,7 +120,7 @@ Conta: **MOOD FRUITS BRASIL COMERCIO EXPORTACAO LTDA** (`uhiDA222WYxSm5q0eUuj`),
 | Pipeline | "Vendas de Limão (Mercado Interno e Exportação)" `nojmkx6CoCKq2B4lLGVm` — interno e exportação no mesmo pipe |
 | Etapa onde a Nina cria | **Lead identificado** `811bd9da-…` (a primeira). A Nina **só cria**; oportunidade que já existe não muda de etapa nem de dono — quem move o funil é a Camila |
 | Responsável | Camila Costa `0V8Lzu25O2ju1ohiNMAD` (tarefa da passagem e dono do contato sem dono, que é o que faz o Zaptos sair pelo número certo) |
-| Entrada Zaptos | instância **"Atendimento Camila"** (mensagens chegam como `TYPE_SMS`) |
+| Instância Zaptos | **"Atendimento Camila" = 55 11 96776-8143**, a mesma do anúncio (confirmado pelo gestor em 04/12, status connected). Entrada e saída por ela; mensagens chegam como `TYPE_SMS`. Registrada em `mood.instancia_ghl` |
 | Campos do contato | Segmento (comprador) — já existia · criados em 04/12: Volume de compra (limão), Frequência de compra (limão), Região de atuação e compra, Calibre do limão, Mercado (interno ou exportação). Ids em `mood.config.ghl_fid_*` |
 | Frases do anúncio | `trafego_frases`: "voce compra limao taiti pra revenda", "fale com a mood fruits"… → resposta sem espera |
 
