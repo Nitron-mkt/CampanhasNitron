@@ -135,12 +135,17 @@ prévia (04/12), as 24 conversas recentes eram todas prospecção ou fornecedor 
 Também na amostra: respostas automáticas de supermercado ("agradece seu contato! No que podemos ajudar?") e
 uma instância **"Vendas" desconectada** que já recusou envio da Camila — a checagem de 12 s do envio pega isso.
 
-### Para ligar
+### Ligada em 04/12/2026
 
-1. Teste: alguém manda do próprio celular para (11) 96776-8143 a frase do anúncio; rodar
-   `emp-nina?empresa=mood&previa=1` com `{"conversa_id": "<id>"}` e ler o rascunho.
-2. `update mood.copiloto_config set valor='sim' where chave='copiloto_ativo'`.
-3. Crons: `emp-nina?empresa=mood` a cada 3 min; destrava `processando` a cada 10 min.
-4. Opcional: `handoff_fones` (WhatsApp da Camila para o aviso de lead pronto).
+- `copiloto_ativo = sim`; cron **`mood-nina-3min`** (`*/3 * * * *`) chama `emp-nina?empresa=mood`. Horário 6h–22h.
+  Primeira volta automática: 24 conversas, 24 caladas (todas prospecção), nada enviado.
+- **Só entra lead do Meta** (`entrada_so_anuncio = sim`): o cliente tem de ter mandado a frase do botão
+  do anúncio — "Olá, quero saber mais como posso comprar limões!" (`trafego_frases`, comparado sem acento
+  e sem pontuação, em qualquer mensagem do cliente, não só na última) — ou o GHL ter marcado atribuição
+  paga. Etiqueta e "contato novo" não bastam. Depois que a Nina entrou, ela segue a conversa até a Camila assumir.
+- **Abertura variada:** `aberturas` tem 6 ideias de primeira frase (separadas por `|`); cada conversa nova
+  sorteia uma e a IA reescreve também a redação das três perguntas. Texto repetido para muitos leads é o
+  que derruba número no WhatsApp. Para mudar ou acrescentar: UPDATE em `mood.copiloto_config`, sem deploy.
 
 Desligar sem deploy: `copiloto_ativo='nao'`, ou etiqueta `nina-pausa` num contato só.
+Ainda em aberto: `handoff_fones` (WhatsApp da Camila para o aviso de lead pronto) está vazio.

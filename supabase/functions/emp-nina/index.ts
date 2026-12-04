@@ -104,6 +104,12 @@ Deno.serve(async (req) => {
     const CTX_DIAS = Math.max(1, Number(P.contexto_externo_dias ?? 30));
     const FRASES_TRAFEGO = lista(P.trafego_frases, "|").map(norm).filter((x) => x.length >= 8);
     const ehTrafego = (t: any) => { const n = norm(t); return !!n && FRASES_TRAFEGO.some((f) => n.includes(f)); };
+    // entrada_so_anuncio=sim: a Nina so ENTRA numa conversa se o cliente mandou a frase do anuncio (ou o GHL
+    // marcou atribuicao paga). Etiqueta e "contato novo" nao bastam - na Mood a prospeccao ativa cria contato
+    // novo todo dia. Depois que ela entrou (ficha ou assumida_em), segue a conversa normalmente.
+    const SO_ANUNCIO = S(P.entrada_so_anuncio) === "sim";
+    // aberturas: ideias de primeira frase separadas por "|"; cada conversa sorteia uma, para o texto nao se repetir
+    const ABERTURAS = lista(P.aberturas, "|");
 
     const spNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
     const hora = spNow.getHours(); const diaSem = spNow.getDay();
@@ -230,7 +236,7 @@ Deno.serve(async (req) => {
       const ms = (dm?.messages?.messages || dm?.messages || []).slice().reverse();
       const provEntrada = String((ms.find((x: any) => x?.direction !== "outbound" && x?.conversationProviderId) || {})?.conversationProviderId || "");
       const idsAudio = new Set<string>(ms.filter((m: any) => m?.direction !== "outbound" && anexoAudio(m) && S(m?.id)).slice(-STT_MAX).map((m: any) => String(m.id)));
-      const linhas: string[] = []; let ultHumano = 0, ultCliente = 0, ultNina = 0;
+      const linhas: string[] = []; let ultHumano = 0, ultCliente = 0, ultNina = 0, frase = false;
       for (const m of ms) {
         const tipo = String(m?.messageType || "");
         if (tipo.startsWith("TYPE_ACTIVITY")) continue;
@@ -249,14 +255,14 @@ Deno.serve(async (req) => {
         const temUser = !!S(m?.userId) && !userNina;
         const doCelular = !temUser && !!provEntrada && String(m?.conversationProviderId || "") === provEntrada && m?.direction === "outbound" && !daNina;
         const quem = m?.direction !== "outbound" ? "CLIENTE" : doWorkflow ? "AUTOMATICO" : (temUser || doCelular) ? `EQUIPE (${RESP_NOME})` : daNina ? `${NOME_IA.toUpperCase()} (voce)` : `EQUIPE (${RESP_NOME})`;
-        if (m?.direction !== "outbound") ultCliente = Math.max(ultCliente, quando);
+        if (m?.direction !== "outbound") { ultCliente = Math.max(ultCliente, quando); if (t && ehTrafego(t)) frase = true; }
         else if (quem.startsWith("EQUIPE") && t) ultHumano = Math.max(ultHumano, quando);
         else if (quem.endsWith("(voce)")) ultNina = Math.max(ultNina, quando);
         if (!t && idsAudio.has(String(m?.id || ""))) { const d = await transcricaoDe(String(m.id), String(anexoAudio(m))); if (d) t = `(AUDIO transcrito) ${d}`; }
         if (!t) t = tipo === "TYPE_CALL" ? "(LIGACAO registrada no CRM)" : "(arquivo/imagem/audio sem texto - o conteudo NAO chegou ate voce)";
         linhas.push(`[${dataBR(quando)} ${CANAL[tipo] || ""}] ${quem}: ${t.slice(0, 2200)}`);
       }
-      return { historico: linhas.join("\n"), ultHumano, ultCliente, ultNina };
+      return { historico: linhas.join("\n"), ultHumano, ultCliente, ultNina, frase };
     };
 
     const foraDoChat = async (contactId: string) => {
@@ -340,15 +346,21 @@ Deno.serve(async (req) => {
       const leadNovo = !!nascido && agora - nascido <= LEAD_NOVO_DIAS * 86400000;
       const doTrafego = ehTrafego(c.lastMessageBody);
       const { data: fichaRow } = await sb.from("lead_ficha").select("ficha,nivel").eq("contact_id", contactId).maybeSingle();
-      const sinalCampanha = etiquetas.some((t: string) => TAGS_CAMP.includes(t)) || pago || doTrafego || !!fichaRow || !!ninaEm;
-      if (!social && SO_CAMPANHA && !sinalCampanha && !leadNovo) { await estado("calar"); return { nome, decisao: "calar", motivo: `fora de campanha - conversa de ${RESP_NOME}` }; }
+      const jaDentro = !!fichaRow || !!ninaEm;
+      let sinalCampanha = jaDentro || pago || doTrafego || (!SO_ANUNCIO && etiquetas.some((t: string) => TAGS_CAMP.includes(t)));
+      if (!social && SO_CAMPANHA && !sinalCampanha && (SO_ANUNCIO || !leadNovo)) {
+        // a frase pode nao ser a ULTIMA mensagem (o lead manda a frase e depois "bom dia"): so entao le o historico
+        if (!(SO_ANUNCIO && leadNovo)) { await estado("calar"); return { nome, decisao: "calar", motivo: `fora de campanha - conversa de ${RESP_NOME}` }; }
+      }
 
       const h = await lerHistorico(convId, ninaEm);
       if (!h.historico) return { nome, decisao: "calar", motivo: "sem historico" };
+      if (h.frase) sinalCampanha = true;
+      if (!social && SO_CAMPANHA && SO_ANUNCIO && !sinalCampanha) { await estado("calar"); return { nome, decisao: "calar", motivo: "nao veio do anuncio (sem a frase do Meta)" }; }
       // contato novo so conta como lead se ninguem da equipe falou antes: na Mood a prospeccao ativa
       // cria contato novo todo dia e manda a primeira mensagem pela Camila - isso nao e lead do anuncio
       if (!social && SO_CAMPANHA && !sinalCampanha && h.ultHumano) { await estado("calar"); return { nome, decisao: "calar", motivo: `contato novo da prospeccao de ${RESP_NOME}, nao do anuncio` }; }
-      if (leadNovo && !h.ultHumano && !etiquetas.includes("ads") && !previa) { try { await ghl("POST", `/contacts/${contactId}/tags`, { tags: ["ads"] }); } catch { /* */ } }
+      if ((leadNovo || h.frase || pago) && !h.ultHumano && !etiquetas.includes("ads") && !previa) { try { await ghl("POST", `/contacts/${contactId}/tags`, { tags: ["ads"] }); } catch { /* */ } }
       // O HUMANO MANDA: pessoa da equipe falou depois de a Nina entrar (ou antes dela, em conversa recente)
       if (h.ultHumano && (!ninaEm || h.ultHumano > ninaEm - 60000)) {
         const ate = new Date(agora + HUMANO_DIAS * 86400000).toISOString();
@@ -365,18 +377,20 @@ Deno.serve(async (req) => {
       const anuncio = (ficha?.customFields || []).map((x: any) => String(x?.value || "")).filter((v: string) => v.length > 40).slice(0, 2).join(" | ").slice(0, 500);
       const ctx = `\n\nFORA DO CHAT (ultimos ${CTX_DIAS} dias):\n${fora.length ? fora.join("\n") : "nada registrado (isso nao prova que ninguem falou com ele)"}`
         + `\nETIQUETAS: ${etiquetas.join(", ") || "nenhuma"}`
-        + (doTrafego || pago ? `\nLEAD DO ANUNCIO: chegou agora pela campanha. Siga o manual da campanha.` : "")
+        + (doTrafego || pago || h.frase ? `\nLEAD DO ANUNCIO: chegou agora pela campanha. Siga o manual da campanha.` : "")
         + (anuncio ? `\nANUNCIO/FORMULARIO: ${anuncio}` : "");
 
       if (!previa) await estado("processando");
       foiIA++;
       let dec: any;
-      try { dec = await chamarIA(regrasSistema(CANAL[canal] || "WhatsApp", fone, f, nivel, false, toque), `Contato: ${nome || "sem nome"}\n\nCONVERSA:\n${h.historico}${ctx}\n\nDecida e devolva o JSON.`); }
+      const abertura = !h.ultNina && ABERTURAS.length ? ABERTURAS[Math.floor(Math.random() * ABERTURAS.length)] : "";
+      const variar = abertura ? `\n\nVARIACAO DESTA CONVERSA: abra na linha de "${abertura}" (com suas palavras) e reescreva as perguntas do nivel 1 com outra redacao, mantendo o sentido e a lista com "•". Nao copie o modelo do manual palavra por palavra.` : "";
+      try { dec = await chamarIA(regrasSistema(CANAL[canal] || "WhatsApp", fone, f, nivel, false, toque), `Contato: ${nome || "sem nome"}\n\nCONVERSA:\n${h.historico}${ctx}${variar}\n\nDecida e devolva o JSON.`); }
       catch (e) { await estado("erro"); return { nome, decisao: "erro", motivo: String(e).slice(0, 300) }; }
       let acao = String(dec?.acao || "calar");
       const temFicha = CAMPOS.some((k) => S(dec?.ficha?.[k]));
       let crm: any = null;
-      if (contactId && (temFicha || acao === "passar_humano" || (acao === "responder" && (sinalCampanha || leadNovo)))) crm = await gravarFicha(contactId, convId, nome, fone, dec?.ficha || {}, acao === "passar_humano" ? "qualificado" : "lead", String(dec?.resumo || ""));
+      if (contactId && (temFicha || acao === "passar_humano" || (acao === "responder" && (sinalCampanha || (!SO_ANUNCIO && leadNovo))))) crm = await gravarFicha(contactId, convId, nome, fone, dec?.ficha || {}, acao === "passar_humano" ? "qualificado" : "lead", String(dec?.resumo || ""));
       if (!rascunho && S(dec?.nota) && contactId) await ghl("POST", `/contacts/${contactId}/notes`, { body: `[${NOME_IA}] ${dec.nota}`.slice(0, 2000) }).catch(() => null);
       const base = { nome, fone, nivel, toque: toque || undefined, motivo: String(dec?.motivo || "").slice(0, 200), ficha: crm?.ficha, opp: crm?.opp, opp_erro: crm?.opp_erro };
       if (acao === "calar" || !S(dec?.mensagem)) { await estado("calar"); return { ...base, decisao: "calar" }; }
