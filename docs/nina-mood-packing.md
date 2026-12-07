@@ -155,3 +155,24 @@ Desligar sem deploy: `copiloto_ativo='nao'`, ou etiqueta `nina-pausa` num contat
   `POST emp-nina?empresa=mood {"aviso_teste":"55119..."}`.
 - Falta: o número **pessoal** da Camila para ela receber o aviso também (o 96776-8143 é a própria instância;
   mandar dela para ela mesma não funciona).
+
+### 07/12/2026 — passa a atender todo contato novo, não só o do anúncio
+
+Pedido do gestor: "todos contatos novos que chegar, seja de campanha ou não, mande o mesmo contexto das
+perguntas". Os contatos novos que respondem vêm da prospecção (raspagem + disparo automático por mensagem
+e e-mail), não da campanha. O que mudou:
+
+- `entrada_todos = sim` e `entrada_so_anuncio = nao`. A Nina entra em **qualquer conversa onde nenhuma
+  pessoa da equipe falou** — só mensagem automática ou nada. Quem já conversou com a Camila continua com ela.
+- `textos_automaticos` (separados por `|`): trechos do disparo automático ("aqui é a Camila da Mood Fruits
+  packing house de limão", "uma proposta direta: podemos combinar uma amostra do nosso limão"). Mensagem de
+  saída com um deles conta como AUTOMÁTICO, não como "a Camila falou" — senão o próprio disparo calaria a
+  Nina por 30 dias. Se o texto da prospecção mudar, **atualize essa chave**, ou a Nina passa a calar nesses contatos.
+- Áudio/arquivo enviado pela Camila (mensagem sem texto) agora também conta como ela falando.
+- `pipes_fora = cXRjliG8IGvKpZluaaZD` (Captação de Produtores): contato com oportunidade aberta ali é
+  fornecedor, a Nina não entra.
+- No contexto, a IA sabe se o lead veio do anúncio ou de outra origem; a skill `conducao-limao` tem a seção
+  "OUTRAS ORIGENS": agradece o retorno e faz as mesmas perguntas de nível 1; robô de atendimento de empresa
+  → calar; produtor oferecendo fruta → passar para a Camila (a Mood também compra); "vou te passar o
+  contato" → pergunta quem cuida das compras.
+- A etiqueta `ads` só vai para quem veio do anúncio (frase ou atribuição paga), não para todo contato novo.
