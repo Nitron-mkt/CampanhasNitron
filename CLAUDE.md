@@ -3146,3 +3146,47 @@ caracteres do `contato` funcionando.
 estao com validade vencida** (24 a 30/11). Sao os que a janela de `forca_link_janela_h` (36h) cala —
 o mesmo vao que a janela existe para evitar (disparo frio de uma vez so). Destravar significa
 reabrir 22 pedidos e mandar 22 mensagens para quem parou de falar ha tres semanas.
+
+### O terceiro sinal de falha do Zaptos: `This number does not have WhatsApp` (16/12)
+
+Entregue a leva dos 22, fui conferir UMA entrega na conversa e o fio puxou um defeito que vale mais
+do que a leva. O link do **Rogerio Passos (lead 646)** saiu `status: sent`, com ack, sem linha de
+desconexao — e para o numero **`+55 55 11992-9251`**, que nao existe: e a **mascara da LP** cortando
+quem digita o 55 na frente (o defeito ja registrado de 06/11, que o Replit consertou depois). Ele
+tem DOIS leads com o mesmo CNPJ: o 646 com o numero torto e o **647 com o numero real**
+(11992925133).
+
+**O `campanhas-enviar` so conhece DUAS respostas ruins do ZaptosWPP:** `The instance is
+disconnected.` e `The specified instance does not exist.` A terceira — `[System]: <inst> - This
+number does not have WhatsApp.` — **nao e lida por nada**, embora o CRM ate marque o contato com a
+tag `non-whatsapp-number`. Resultado: `forca_link_em` gravado, card movido para "Link entregue",
+e o lojista sem nada.
+
+**Medido, e o estrago e pequeno — mas o numero mente:** **103 contatos** da location tem a tag
+`non-whatsapp-number`; cruzando com os 305 que constam como "link entregue", sao **4**:
+
+| lead | o que era | desfecho |
+|---|---|---|
+| 646 Rogerio Passos | numero torto da LP | link do pedido 1733906 redirecionado ao lead 647, `delivered` 17h40 |
+| 985 Cristiane Grisolia | numero sem WhatsApp | pedido refeito (1733907) no lead 449, `delivered` 17h45 |
+| 1479 Alexandre Florencio | numero sem WhatsApp | ja resolvido pelo lead 1480 no destravamento do mesmo dia |
+| 919 Clesiane dos Santos | numero sem WhatsApp, link vencido em 04/12 | **sem saida automatica** — nao ha outro contato, so o e-mail |
+
+**Como redirecionar um link para o contato certo** (foi o que funcionou nos dois): copiar
+`forca_pedido`, `forca_protocolo`, `forca_link` e `forca_validade` do lead torto para o lead do
+numero real, zerar `forca_link_em`/`forca_link_erro` e marcar `forca_pedir_em = now()` — a rodada
+seguinte entrega. **Se a validade ja venceu, nao copie o link:** zere tambem `forca_pedido`,
+`forca_protocolo`, `forca_link` e `forca_validade`, que a `forca-cadastro` abre um pedido novo de 7
+dias (foi o caso da Cristiane, cujo 1719590 vencera em 06/12). E copie o que faltar para a API
+aceitar — no lead 449 faltavam `email` e `numero`, que estavam so no lead da LP.
+
+**O conserto durável e simbolico ao de 02/10:** o `campanhas-enviar` ler tambem
+`This number does not have WhatsApp` como recusa, em vez de deixar passar como entrega. Enquanto
+nao existe, o atalho de auditoria e barato e esta provado: buscar os contatos com a tag
+`non-whatsapp-number` (`POST /contacts/search`, filtro `tags contains`) e cruzar com
+`forca_link_em is not null`.
+
+**E a licao de metodo, que e a mesma de 26/08 numa roupa nova: "aceito pelo GHL" nao e "entregue", e
+"entregue" tambem nao e "entregue a pessoa certa".** O `delivered` do Rogerio era verdadeiro — a
+mensagem foi entregue ao numero que pedimos. O numero e que estava errado, e nenhuma camada daqui
+olhava para isso.
