@@ -3099,3 +3099,50 @@ improvisa em cima de um estado que nao existe. Conserto mexe no `copiloto-lead`.
 
 **O caso dela nao anda sozinho** — o pedido 1712245 esta vencido e quem reabre orcamento e o lado
 do Forca. Decisao do gestor, e ela ja esta em aberto ha tres dias.
+
+## Os 12 links parados: destravados em 16/12, e tres coisas que so apareceram ao mexer
+
+Autorizado pelo gestor ("SIM"). O `forca_link_erro` tinha **12** leads, nao 8 — quatro entraram no
+mesmo dia. Tres causas, e cada uma pede conserto diferente:
+
+| causa | leads | o que e |
+|---|---|---|
+| `troca de instancia nao confirmada` | 1300, 893, 1444, 1480, 1032, 1503 | o ack `[System]: Contact Instance Updated!` nao voltou a tempo — tecnico, basta reenviar |
+| `bind nao aceito` | 1333, 1188 | o SMS de bind foi recusado — tecnico |
+| `o contato e da Mara no CRM` | 1185, 1438, 1530, 1548 | dono divergente: o `campanhas-enviar` recusa sair pela Nina |
+
+**Resultado: 10 links entregues** (1548, 1530, 1503, 1480, 1444, 1438, 1300, 1188, 1084, 1032),
+entrega confirmada na conversa (`status: delivered` + ack, e o card movido para "Link entregue").
+O **IBIZA (1084)** abriu pedido pela primeira vez — pedido **1733818** —, que e o corte de 40
+caracteres do `contato` funcionando.
+
+- **"O contato e da Mara" NAO e um grupo homogeneo, e ler a conversa mudou a decisao em 1 dos 4.**
+  O **1185 (Jose Vicente)** ja nao era da Mara: o dono de hoje e a **Monica**, e a ultima mensagem e
+  um **audio dela**, `lastOutboundMessageAction: manual`. Um humano assumiu — contato nao tocado, e
+  o unico que segue com `forca_link_erro`. Os outros tres eram robo puro (o 1530 e contato de
+  ago/2025 com as tags `sdr flow 2`/`sdr 5d`, o fluxo da Isadora que o CLAUDE.md ja descreve), e so
+  nesses o `assignedTo` foi passado para a Nina (`zEMc7K35JO8eUGghqHMN`). **A coluna do dono conta o
+  cadastro, nao quem esta falando** — e o erro gravado pode ser de dez dias atras.
+- **O Felipe (1438) estava reclamando da demora** e a Nina pedindo desculpas em loop: a promessa
+  dela dependia de um envio que o dono do contato bloqueava. Esse e o custo real da trava.
+- **REFAZER O PEDIDO SO RENOVA A VALIDADE SE O ORCAMENTO ANTIGO JA EXPIROU.** Limpando
+  `forca_pedido`/`forca_protocolo`/`forca_link`/`forca_validade`, a API do Forca **devolveu o mesmo
+  numero** nos que ainda valiam (893 → 1728145, 1333 → 1727682, 1188 → 1728853) e abriu **pedido
+  novo de 7 dias** so no vencido (1300: 1727078 → **1733801**). Nao ha endpoint de renovacao.
+- **Por isso o Anuar (893) e o Merinaldo (1333) foram SEGURADOS**, com o motivo escrito no proprio
+  `forca_link_erro` (`SEGURADO em 16/12 ...`): o orcamento deles vencia **naquele dia**, e mandar um
+  acesso que morre em horas fabrica o caso Vania — link que nao abre, com a Nina prometendo reenvio
+  que nao existe. Reabrir em 17/12 (lembrete agendado) rende os 7 dias cheios.
+- **A rodada das 19:15 UTC deu `IDLE_TIMEOUT` (504) e NAO perdeu nada.** Com 5 pedidos a abrir mais
+  3 links na mesma passada, os 150s estouraram — mas cada lead e gravado logo depois do proprio
+  envio, entao a rodada seguinte continuou de onde parou. E a mesma licao do lote de 12 da
+  reativacao e do lote 3 do pos-link: **o corte de 150s manda no tamanho do lote**.
+- **Quem entrega o link e a acao PADRAO, nao um cron proprio.** Nao existe cron de
+  `?acao=enviar_links`: o `forca-cadastro-5min` (258) chama `?limite=3` e a funcao entrega os links
+  no fim da mesma rodada ("Abriu pedido? Entao entrega o link na mesma rodada"). Quem for procurar
+  "o cron do link" nao acha, e conclui errado que nada entrega.
+
+**Fica em aberto, e e decisao do gestor: 22 leads tem link pronto que NUNCA foi entregue, e os 22
+estao com validade vencida** (24 a 30/11). Sao os que a janela de `forca_link_janela_h` (36h) cala —
+o mesmo vao que a janela existe para evitar (disparo frio de uma vez so). Destravar significa
+reabrir 22 pedidos e mandar 22 mensagens para quem parou de falar ha tres semanas.
