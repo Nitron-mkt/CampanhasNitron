@@ -63,11 +63,6 @@
 // costuma ser o escritorio do contador. E, quando o ERP recusa o cadastro por outro motivo que
 // nao representante/Clube, abre TAREFA: sem ela o lead ficava num vao, com a Nina prometendo um
 // acesso que nunca chegaria.
-//
-// O QUE AINDA NAO VAI: o objeto `entrega`. A API aceita cep + numero + complemento, e a landing
-// ainda nao coleta numero nem complemento (pedido ao Replit em 17/11). Sem o numero o endereco
-// nao se sustenta e o pedido nasce no endereco da Receita — que no lojista costuma ser o fiscal,
-// nao o deposito. Melhor isso, e dito em voz alta no resumo, do que endereco pela metade.
 
 const j = (o: unknown, s = 200) =>
   new Response(JSON.stringify(o, null, 2), { status: s, headers: { "Content-Type": "application/json" } });
@@ -329,11 +324,25 @@ async function tratar(L: Lead): Promise<Record<string, unknown>> {
   // Receita, que no lojista costuma ser o escritorio do contador e nao o deposito — e foi por isso
   // que a LP passou a pedir numero e complemento. Mandar `entrega` com o CEP sozinho nao resolve
   // nada e ainda arrisca o outro lado recusar por endereco incompleto: ou vai inteiro, ou nao vai.
-  const corpo: Record<string, unknown> = { cnpj: digits(L.cnpj), contato: L.nome.slice(0, 100), email, whatsapp: digits(L.fone) };
+  // OS LIMITES SAO DO ERP, E CORTAR AQUI E MAIS BARATO QUE DESCOBRIR DEPOIS (16/12).
+  // Dois cadastros morreram por campo grande demais, e os dois cortes daqui estavam largos:
+  //   - IBIZA (lead 1084): "Propriedade 'Contato.NOMECONTATO' com largura acima do limite: (62 > 40)"
+  //     — a gente cortava em 100 e o Sankhya aceita 40.
+  //   - Geraldo (lead 1510): "Propriedade 'ComplementoParc.NUMENTREGA' com largura acima do limite:
+  //     (7 > 6)" — o numero era "161casa", porque no formulario da LP o lojista escreve numero e
+  //     complemento no mesmo campo. Cortavamos em 10 e o Sankhya aceita 6.
+  // O numero nao e so truncado: a parte numerica vai para `numero` e o RESTO vai para o
+  // complemento, senao "161casa" viraria "161cas" e o dado do lojista se perderia calado.
+  const corpo: Record<string, unknown> = { cnpj: digits(L.cnpj), contato: L.nome.slice(0, 40), email, whatsapp: digits(L.fone) };
   const cepEnt = digits(L.cep);
-  const numEnt = String(L.numero || "").trim().slice(0, 10);
+  const numRaw = String(L.numero || "").trim();
+  const mNum = numRaw.match(/\d{1,6}/);   // o primeiro grupo de digitos, esteja onde estiver ("casa 10")
+  const numEnt = mNum ? mNum[0] : numRaw.slice(0, 6);
+  const sobra = mNum
+    ? (numRaw.slice(0, mNum.index) + " " + numRaw.slice((mNum.index || 0) + mNum[0].length)).replace(/\s+/g, " ").trim()
+    : "";
   if (cepEnt.length === 8 && numEnt) {
-    const cplEnt = String(L.complemento || "").trim().slice(0, 30);
+    const cplEnt = [String(L.complemento || "").trim(), sobra].filter(Boolean).join(" ").trim().slice(0, 30);
     corpo.entrega = { cep: cepEnt, numero: numEnt, ...(cplEnt ? { complemento: cplEnt } : {}) };
   }
   const r = await fetch(`${FORCA_BASE}/api/crm/orcamento`, {
