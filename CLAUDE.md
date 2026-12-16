@@ -2609,6 +2609,41 @@ no minuto cheio. Previa no minuto errado nao prova rodada nenhuma. **Quando houv
 `pg_net`, leia a resposta REAL em `net._http_response` em vez de reproduzir a rodada** — ela esta
 gravada, e e de graca.
 
+### Os dois cortes de campo do `forca-cadastro` estavam LARGOS, e cada um matou um cadastro (16/12)
+
+Corrigido e publicado (v14). O corpo que vai para a API carregava dois limites nossos maiores do
+que os do ERP, entao o campo passava daqui e era recusado la:
+
+| campo | cortavamos em | o Sankhya aceita | quem morreu |
+|---|---|---|---|
+| `contato` | 100 | **40** | IBIZA (lead 1084): `Propriedade 'Contato.NOMECONTATO' com largura acima do limite: (52 > 40)` |
+| `entrega.numero` | 10 | **6** | Geraldo (lead 1510): `ComplementoParc.NUMENTREGA ... (7 > 6)` |
+
+**O numero nao e so truncado, e isso importa.** No formulario da LP numero e complemento cabem no
+mesmo campo — o Geraldo digitou `161casa` e a Maiara `31 31 AVEN`. Cortar em 6 faria `161cas`, um
+endereco errado entregue calado. Hoje a parte numerica vai para `numero` e o resto se junta ao
+`complemento` (`161casa` -> numero `161` + complemento `casa`). Sem digito nenhum (`S/N`) o campo
+vai como esta, cortado em 6.
+
+**Medido antes de mexer:** 108 leads com numero preenchido e **1** passando de 6; 5 nomes acima de
+40, 3 deles ainda sem tentativa. Ou seja, e defeito raro e caro — nao aparece em volume, aparece
+num lojista de cada vez.
+
+**Nao confundir com o nome do lead:** o 1509 tem nome de 42 caracteres e passou. O limite so morde
+quando o ERP precisa CRIAR o contato; em cadastro que ja existe (`cadastro: "aproveita"`) ele nem e
+avaliado.
+
+**O repositorio estava com um paragrafo de cabecalho FALSO que o publicado nao tinha** — dizia que
+o objeto `entrega` ainda nao era enviado, mentira desde a v5. Alinhado ao publicado antes do deploy.
+E a mesma armadilha de 18/11, invertida: ali o publicado era mais velho; aqui era o fonte.
+
+**O erro da Maiara (lead 934) NAO era esse, e so apareceu ao reabrir.** O `forca_erro_detalhe` dela
+era a URL opaca do receitaws (o caso do lead 837); refeito o pedido em 16/12, a API respondeu
+**`CNPJ_INATIVO: Este CNPJ nao esta ativo na Receita Federal`**. Ela foi avisada em 27/11 com o
+texto generico de `nosso` ("e do nosso lado") — e nao e: o CNPJ dela esta baixado e so ela resolve.
+**Reabrir pedido recusado e tambem um instrumento de diagnostico:** a recusa opaca de ontem pode
+voltar legivel hoje.
+
 ### O detalhe OPACO derrota o classificador, e o lojista ouve "e do nosso lado" quando nao e (26/11)
 
 Lead **837 (Cicero Ryan Silva Sousa**, CNPJ 70.237.098/0001-80). O `forca_erro_detalhe` que o Forca
