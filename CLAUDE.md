@@ -3322,3 +3322,40 @@ nao** — e a decoracao de Natal da loja de que o cliente pode levar uma peca pa
 - **`<br />` no titulo quebra mal no celular.** "Monte o Natal da sua loja<br />em cima dela" punha
   "loja" sozinha numa linha a 380px. Virou uma frase so, que o navegador quebra onde couber.
 - Altura: **2.289px** a 380px sem `<style>`; os quatro cenarios passam, 6 imagens, todas 200.
+
+### Anuar e Merinaldo entregues, e o que a conferencia revelou de pior (17/12)
+
+Os dois segurados em 16/12 (orcamento vencendo no proprio dia) foram reabertos as 12h10 de 17/12.
+A API abriu **pedido novo** nos dois, porque desta vez o antigo ja tinha expirado — **1734254**
+(Anuar) e **1734253** (Merinaldo), validade **24/12**. Entrega confirmada na conversa nos dois:
+ack `[System]: Contact Instance Updated!`, link `status: delivered`, sem linha de desconexao e sem
+`This number does not have WhatsApp`. Confirma a regra de 16/12: **refazer o pedido so renova a
+validade se o orcamento antigo ja expirou.**
+
+**A CUTUCADA E A REABORDAGEM PERGUNTAM POR UM LINK QUE NUNCA CHEGOU.** Na conversa do Anuar, em
+10/12, antes de ele ter recebido coisa alguma:
+
+| hora | o que saiu |
+|---|---|
+| 19h45 | *"conseguiu abrir aquele link que te mandei pra montar o pedido?"* (`forca-cutucar`) |
+| 20h07 | *"Te mandei o acesso pra montar o pedido e fiquei sem retorno (...) Voce chegou a fechar?"* (`forca-perguntar`) |
+
+O link dele estava em `forca_link_erro` desde o dia 9 e **so saiu hoje**. As duas funcoes leem
+`forca_link_em` — que e gravado **ANTES** do envio, de proposito — e **nenhuma le
+`forca_link_erro`**. Para elas, lead com envio recusado e indistinguivel de lead que recebeu.
+
+**Medido, nao e caso isolado:** dos 10 leads com `forca_link_erro` hoje, **4 ja foram perguntados**
+(919, 985, 1185, 1479) e **2 desses tambem cutucados** (919 e 985). Com o Anuar, sao **5** lojistas
+que ouviram "voce chegou a fechar?" sem nunca ter recebido o acesso. E a mesma familia do caso
+Vania: a maquina fala de um estado que nao existe.
+
+**O conserto e barato e e uma linha em cada:** `and forca_link_erro is null` na audiencia da
+`forca-cutucar` e da `forca-perguntar`. As duas sao funcoes pequenas, nenhuma e o `copiloto-lead`.
+Decisao do gestor.
+
+**E dois leads NOVOS travaram no mesmo dia, os dois por causa tecnica e com pedido VALIDO:**
+1511 (Cicero, pedido 1734257, vale ate 24/12) e 1556 (Leticia, 1734047, ate 23/12). Nesses o
+link antigo ainda serve — destravar e so limpar `forca_link_em`/`forca_link_erro` e marcar
+`forca_pedir_em = now()`, sem refazer pedido. **O `forca_link_erro` volta a encher sozinho a cada
+poucos dias**, entao ou alguem olha a coluna de tempos em tempos, ou a recusa tecnica deveria
+voltar para a fila sozinha (com teto, como o `forca_perg_tent`).
