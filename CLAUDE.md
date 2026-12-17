@@ -3190,3 +3190,72 @@ nao existe, o atalho de auditoria e barato e esta provado: buscar os contatos co
 "entregue" tambem nao e "entregue a pessoa certa".** O `delivered` do Rogerio era verdadeiro — a
 mensagem foi entregue ao numero que pedimos. O numero e que estava errado, e nenhuma camada daqui
 olhava para isso.
+
+## A cadencia Nitron-Mob: o registro pulou o 6o e o 7o, e o Natal entra pelo 26 (17/12)
+
+**Este arquivo documentava a sequencia so ate o 5o e-mail, e existem SETE no disco.** O
+`app/nitronmob-email6.html` ("Na caixa ela nao vende", 03/12) e o `app/nitronmob-email7.html`
+("Quanto sobra em cada peca", 10/12) foram escritos e commitados sem nunca entrar aqui. E a mesma
+licao de 24/11 por outra porta: **antes de citar o conteudo de um e-mail deste repositorio, abra o
+arquivo** — e, agora, antes de dizer qual e o proximo da serie, conte os arquivos.
+
+| arquivo | angulo |
+|---|---|
+| `nitronmob-email6.html` | **monte uma do fardo e deixe no salao**; a conta do Organizador G (fardo R$ 408,92 → 3 revendas R$ 599,97 → sobra R$ 191,05) e onde deixar cada peca na loja |
+| `nitronmob-email7.html` | **a margem peca por peca**: as 13 refs com custo, revenda sugerida e sobra |
+
+### Os precos sao a Tabela Gestor 194, e isso foi reconferido AO VIVO em 17/12
+
+Os 13 "custos" do 7o e-mail batem **ao centavo** com a `CODTAB 194` (NUTAB 663, vigente desde
+02/09), lida em `AD_VW_COM_PRECOS`. A view certa e essa: **`TGFEXC` e `TGFPRO` nao estao liberadas**
+no perfil do MCP Sankhya, e tentar por elas custa uma rodada perdida. Cuidado com a **CODTAB 204
+("TABELA CIF EDSON INTERIOR")**, que devolve exatamente os mesmos 13 valores: ela empata com a 194
+e nao e a 194 — filtre por `CODTAB = 194` em vez de reconhecer os numeros.
+
+Contas derivadas, todas conferidas: **fardo = 4 pecas**, e em **13 de 13** refs tres revendas
+passam do custo do fardo (fator revenda/custo de 1,896 a 2,011).
+
+### O 8o e o 9o: o Natal e GANCHO, janeiro e a venda
+
+Pedido do gestor em 17/12: *"faca a sequencia agora dos emails falando algo da linha Mob com
+natal"*. **Hoje e dia 17 e o Natal e em 8 dias** — o lojista ja montou o estoque de Natal ha
+semanas, e o que ele pedir agora nao chega para o dia 25. Um e-mail "compre Mob para o Natal" seria
+promessa que ninguem cumpre, o erro de 16/09 em escala de campanha.
+
+Por isso o angulo nao e a data, e **a semana depois dela**:
+
+- **`app/nitronmob-email8.html` — "O Natal e o dia 25. A sua semana comeca no 26."** Abre dizendo
+  com todas as letras que *nao* e sobre o Natal. Tres motivos concretos do dia 26 (presente sem
+  lugar, enfeite para guardar, casa arrumada antes da virada), a peca montada no salao (liga com o
+  6o) e a conta do fardo que o 6o ja publicou. Fala aos **dois publicos**: quem ja tem a linha
+  monta uma hoje; quem nao tem, o bloco amarelo manda para **janeiro**, sem prometer entrega.
+- **`app/nitronmob-email9.html` — "Em janeiro, tres procuras diferentes param na mesma
+  prateleira."** Casa reorganizada, volta as aulas e mudanca; qual peca para cada motivo (liga com
+  o 4o, sem repetir a tabela); e o custo do fardo + etiqueta de quatro refs.
+
+**O que NAO entrou, e o motivo de cada:**
+- **nenhum prazo de entrega.** Quem confirma prazo e o representante — o CTA e o rodape dizem isso.
+- **nenhum total de grade fechada.** As quatro refs do 9o somam ~R$ 1.486 em fardo, **abaixo do
+  minimo de R$ 3.500**: publicar uma grade que nao fecha o minimo e mandar o lojista bater numa
+  trava que a gente mesmo pos.
+- **nenhuma contagem de e-mail e nenhum "ultimo da serie"** (ordem de 19/11). O fecho do 8o diz
+  "Boas festas — e na semana que vem tem mais", que e cadencia, nao pauta.
+- **nenhum numero novo.** Todo valor sai da 194 reconferida ou das revendas que o 1o, o 3o e o 7o
+  ja publicaram.
+
+**As conferencias, todas feitas:** descadastro aparece **uma vez e dentro do `href`**; maior
+palavra visivel 14 ("eletrodomestico", com 15, foi trocado por "air fryer" — a palavra longa e o
+que estoura o celular); todo preco com `R$&nbsp;`; as 5 imagens respondem **200**; e os **quatro
+cenarios de render** passam nos dois arquivos, sem estouro horizontal e sem imagem quebrada — com
+`<style>` a 640 e 555px, e **sem o bloco `<style>`** a 555 e 380px (1.931 a 2.668px de altura,
+contra 2.976 do 4o).
+
+**A tabela de 3 colunas gruda numero com numero a 380px, e so a captura mostra.** No 9o o
+cabecalho saiu `FARDO C/ 4ETIQUETA` e os valores `R$ 416,24R$ 199,99`: celula alinhada a direita
+sem respiro a esquerda. Conserto e `padding-left:12px` em cada `align="right"`. **O teste
+automatico nao pega isso** — ele mede estouro horizontal, e aqui nao havia estouro, havia texto
+ilegivel. Toda tabela de tres colunas em e-mail precisa ser OLHADA a 380px.
+
+**Para disparar faltam tres coisas em cada um**, nenhuma feita: assunto, a arte em `nitronmob_arte`
+e o caminho (campanha do CRM, como o 3o e o 4o, que e o unico com relatorio de abertura e clique —
+ordem de 12/11). **Nao existe `nitronmob-disparar` 3 a 9**: do 3o em diante a serie saiu pelo CRM.
