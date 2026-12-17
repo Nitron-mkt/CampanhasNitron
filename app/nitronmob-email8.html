@@ -9,7 +9,7 @@
   <meta name="x-apple-disable-message-reformatting">
   <meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
   <meta name="color-scheme" content="light">
-  <title>Nitron-Mob | A semana depois do Natal</title>
+  <title>Nitron-Mob | A sua semana comeca no 26</title>
   <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
   <style>
     body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100% }
@@ -17,15 +17,13 @@
     img { border:0; outline:0; text-decoration:none; -ms-interpolation-mode:bicubic }
     a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important }
 
-    /* A ESTRUTURA NAO DEPENDE DAQUI. O container nasce fluido (width:100% + max-width) e as
-       colunas sao inline-block com max-width, que quebram sozinhas. Se o editor do CRM remover
-       o bloco <style>, o e-mail continua inteiro &mdash; testado a 640, 555 e 380px. */
+    /* A ESTRUTURA NAO DEPENDE DAQUI. Container fluido (width:100% + max-width) e colunas que
+       quebram sozinhas. Se o editor do CRM remover o <style>, o e-mail continua inteiro
+       &mdash; testado a 640, 555 e 380px. */
     @media screen and (max-width:640px) {
       .pad { padding-left:18px !important; padding-right:18px !important }
-      .stack { display:block !important; width:100% !important; max-width:100% !important }
-      .thumb { max-width:210px !important; margin:0 auto !important }
-      .thumbwrap { text-align:center !important; padding:14px 0 0 !important }
-      .h1 { font-size:26px !important; line-height:32px !important }
+      .h1 { font-size:27px !important; line-height:33px !important }
+      .num { font-size:26px !important }
     }
   </style>
 </head>
@@ -34,7 +32,7 @@
 
   <!-- Preheader: nao repete o assunto. -->
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">
-    No dia 26 a casa do seu cliente est&aacute; cheia de coisa sem lugar. &Eacute; a sua semana.
+    Presente sem lugar, enfeite para guardar, casa para arrumar. Tudo na mesma semana.
   </div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
@@ -47,114 +45,55 @@
 
           <!-- TOPO -->
           <tr>
-            <td align="center" bgcolor="#00a8b5" style="background-color:#00a8b5;padding:18px 20px;">
+            <td align="center" bgcolor="#00a8b5" style="background-color:#00a8b5;padding:16px 20px;">
               <img src="https://assets.cdn.filesafe.space/rZ8y7lzqV7fzxsartaX2/media/6ad684763b8fa9783e7421bb.png"
-                alt="Nitron. Toda casa tem." width="350"
-                style="display:block;width:100%;max-width:350px;height:auto;border:0;margin:0 auto;" />
+                alt="Nitron. Toda casa tem." width="300"
+                style="display:block;width:100%;max-width:300px;height:auto;border:0;margin:0 auto;" />
             </td>
           </tr>
-
-          <!-- ABERTURA -->
           <tr>
-            <td class="pad" style="padding:30px 24px 8px;font-family:Arial,Helvetica,sans-serif;">
-              <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#0b9299;">
-                NITRON-MOB &nbsp;/&nbsp; A VIRADA DO ANO
+            <td bgcolor="#FFD500" style="background-color:#FFD500;height:5px;line-height:5px;font-size:0;">&nbsp;</td>
+          </tr>
+
+          <!-- HERO ESCURO -->
+          <tr>
+            <td align="center" bgcolor="#113c46" class="pad"
+              style="background-color:#113c46;padding:30px 24px 32px;font-family:Arial,Helvetica,sans-serif;">
+              <div
+                style="display:inline-block;background-color:#FFD500;color:#113c46;font-size:11px;letter-spacing:2px;font-weight:800;padding:7px 14px;">
+                26 A 31 DE DEZEMBRO
               </div>
               <div class="h1"
-                style="padding-top:12px;font-size:31px;line-height:38px;font-weight:800;color:#183843;">
-                O Natal &eacute; o dia 25.<br />A sua semana come&ccedil;a no 26.
+                style="padding-top:16px;font-size:33px;line-height:39px;font-weight:800;color:#ffffff;">
+                O Natal &eacute; o dia 25.<br />A sua semana &eacute; a seguinte.
+              </div>
+              <div style="padding-top:12px;font-size:15px;line-height:23px;color:#a8d4da;">
+                A loja esvazia de presente e enche de gente querendo arrumar a casa.
+                Para quem vende organiza&ccedil;&atilde;o, s&atilde;o os dez melhores dias do ano.
               </div>
             </td>
           </tr>
 
+          <!-- IMAGEM DE DESTAQUE.
+               TROQUE A URL por uma arte do media drive quando ela existir, e nesse caso suba o
+               max-width para 640px (arte horizontal ocupa a largura toda sem desperdicar altura).
+               Ate la sai a foto do produto, em 300px porque ela e quadrada: a 640 ela sozinha
+               comia 380px de altura no celular. Placeholder quebrado em milhares de caixas nao
+               tem desfazimento, entao o padrao e sempre uma imagem de verdade. -->
           <tr>
-            <td class="pad"
-              style="padding:14px 24px 4px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#37474f;">
-              O estoque de Natal da sua loja voc&ecirc; j&aacute; montou h&aacute; semanas, e est&aacute; certo.
-              Este e-mail n&atilde;o &eacute; sobre o Natal.
-              <div style="padding-top:12px;">
-                &Eacute; sobre a semana seguinte &mdash; aquela em que a loja esvazia de presente e
-                <strong>enche de gente querendo arrumar a casa</strong>. Para quem vende
-                organiza&ccedil;&atilde;o, os dez dias entre o Natal e o Ano Novo s&atilde;o o melhor
-                per&iacute;odo do ano. E quase ningu&eacute;m prepara a loja para eles.
-              </div>
+            <td align="center" bgcolor="#f2f7f7" style="background-color:#f2f7f7;padding:10px 24px;">
+              <img src="https://produto.nitron.com.br/857_004_N03-01.jpg"
+                alt="Prateleira Multiuso G da linha Nitron-Mob, montada" width="300"
+                style="display:block;width:100%;max-width:300px;height:auto;border:0;margin:0 auto;" />
             </td>
           </tr>
 
-          <!-- 01 O DIA 26 -->
+          <!-- OS TRES MOTIVOS, EM CARDS -->
           <tr>
-            <td class="pad" style="padding:28px 24px 0;font-family:Arial,Helvetica,sans-serif;">
-              <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#0b9299;">01 / O QUE ACONTECE NO DIA 26</div>
-              <div style="padding-top:8px;font-size:21px;line-height:28px;font-weight:800;color:#183843;">
+            <td class="pad" style="padding:28px 24px 4px;font-family:Arial,Helvetica,sans-serif;">
+              <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#0b9299;">O QUE ACONTECE NO DIA 26</div>
+              <div style="padding-top:7px;font-size:22px;line-height:29px;font-weight:800;color:#183843;">
                 Tr&ecirc;s motivos, e todos chegam juntos
-              </div>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="pad" style="padding:14px 24px 0;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;color:#37474f;">
-                <tr>
-                  <td align="center" valign="top"
-                    style="width:34px;padding:0 12px 14px 0;font-size:19px;font-weight:800;color:#0b9299;border-bottom:1px solid #eef3f3;">1</td>
-                  <td valign="top" style="padding:0 0 14px;border-bottom:1px solid #eef3f3;">
-                    <strong style="color:#183843;">O presente chegou e n&atilde;o tem onde p&ocirc;r.</strong>
-                    Panela nova, jogo de toalha, brinquedo grande, air fryer. A casa
-                    n&atilde;o cresceu no dia 25 &mdash; o que entrou nela, sim.
-                  </td>
-                </tr>
-                <tr>
-                  <td align="center" valign="top"
-                    style="width:34px;padding:0 12px 14px 0;font-size:19px;font-weight:800;color:#0b9299;border-bottom:1px solid #eef3f3;">2</td>
-                  <td valign="top" style="padding:0 0 14px;border-bottom:1px solid #eef3f3;">
-                    <strong style="color:#183843;">A &aacute;rvore e os enfeites precisam voltar para algum lugar.</strong>
-                    Todo ano a mesma cena, e todo ano a mesma falta de prateleira no dep&oacute;sito,
-                    na garagem ou na &aacute;rea de servi&ccedil;o.
-                  </td>
-                </tr>
-                <tr>
-                  <td align="center" valign="top"
-                    style="width:34px;padding:0 12px 14px 0;font-size:19px;font-weight:800;color:#0b9299;">3</td>
-                  <td valign="top" style="padding:0 0 14px;">
-                    <strong style="color:#183843;">A casa vai ser arrumada antes da virada.</strong>
-                    &Eacute; costume e &eacute; data: ningu&eacute;m quer come&ccedil;ar o ano com a casa
-                    bagun&ccedil;ada. A semana inteira &eacute; de faxina e de compra por impulso.
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- 02 O SALAO -->
-          <tr>
-            <td class="pad" style="padding:26px 24px 0;font-family:Arial,Helvetica,sans-serif;">
-              <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#0b9299;">02 / O QUE FAZER AGORA</div>
-              <div style="padding-top:8px;font-size:21px;line-height:28px;font-weight:800;color:#183843;">
-                Se a linha j&aacute; est&aacute; na sua loja, monte uma hoje
-              </div>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="pad"
-              style="padding:10px 24px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#37474f;">
-              No fardo ela n&atilde;o vende. Montada e no sal&atilde;o, ela resolve os tr&ecirc;s motivos
-              acima sem ningu&eacute;m precisar explicar nada. Quem entra na loja no dia 26 com um
-              presente sem lugar em casa olha a prateleira montada e entende na hora.
-              <div style="padding-top:12px;">
-                E nos dez dias seguintes ela trabalha sozinha, enquanto a sua equipe atende a troca
-                de presente, que &eacute; o movimento da semana de qualquer jeito.
-              </div>
-            </td>
-          </tr>
-
-          <!-- 03 A CONTA -->
-          <tr>
-            <td class="pad" style="padding:28px 24px 0;font-family:Arial,Helvetica,sans-serif;">
-              <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#0b9299;">03 / A CONTA DE UM FARDO</div>
-              <div style="padding-top:8px;font-size:21px;line-height:28px;font-weight:800;color:#183843;">
-                Tr&ecirc;s vendas cobrem o fardo inteiro
               </div>
             </td>
           </tr>
@@ -162,38 +101,90 @@
           <tr>
             <td class="pad" style="padding:16px 24px 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                style="border:1px solid #e3ebeb;">
+                style="font-family:Arial,Helvetica,sans-serif;">
                 <tr>
-                  <td class="pad" style="padding:20px 20px 18px;font-family:Arial,Helvetica,sans-serif;">
-                    <img src="https://produto.nitron.com.br/852_004_N03-01.jpg"
-                      alt="Organizador Multiuso G da linha Nitron-Mob, montado" width="190"
-                      style="display:block;width:100%;max-width:190px;height:auto;border:0;margin:0 auto 6px;" />
-                    <div style="font-size:13px;font-weight:800;color:#183843;">
-                      Exemplo com o Organizador Multiuso G
-                    </div>
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                      style="padding-top:10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:26px;color:#37474f;">
+                  <td bgcolor="#f2f7f7" style="background-color:#f2f7f7;padding:14px 16px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                       <tr>
-                        <td style="padding:0;">O fardo com 4 pe&ccedil;as</td>
-                        <td align="right" style="padding:0;font-weight:700;white-space:nowrap;">R$&nbsp;408,92</td>
-                      </tr>
-                      <tr>
-                        <td style="padding:0;">Voc&ecirc; monta 1 e vende 3</td>
-                        <td align="right" style="padding:0;font-weight:700;white-space:nowrap;">R$&nbsp;599,97</td>
-                      </tr>
-                      <tr>
-                        <td style="padding:8px 0 0;border-top:1px solid #e3ebeb;font-weight:800;color:#183843;">
-                          Sobra no caixa
-                        </td>
-                        <td align="right"
-                          style="padding:8px 0 0;border-top:1px solid #e3ebeb;font-weight:800;color:#0b9299;white-space:nowrap;">
-                          R$&nbsp;191,05
+                        <td class="num" valign="middle"
+                          style="width:40px;font-size:30px;line-height:30px;font-weight:800;color:#00a8b5;">1</td>
+                        <td valign="middle" style="font-size:14px;line-height:21px;color:#37474f;">
+                          <strong style="color:#183843;">O presente chegou e n&atilde;o tem onde p&ocirc;r.</strong>
+                          A casa n&atilde;o cresceu no dia 25 &mdash; o que entrou nela, sim.
                         </td>
                       </tr>
                     </table>
-                    <div style="padding-top:12px;font-size:14px;line-height:22px;color:#37474f;">
-                      Cada uma sai a R$&nbsp;199,99 na etiqueta sugerida, e a quarta continua montada no
-                      sal&atilde;o. Vale para qualquer refer&ecirc;ncia da linha: em todas as treze,
+                  </td>
+                </tr>
+                <tr><td style="height:8px;line-height:8px;font-size:0;">&nbsp;</td></tr>
+                <tr>
+                  <td bgcolor="#f2f7f7" style="background-color:#f2f7f7;padding:14px 16px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="num" valign="middle"
+                          style="width:40px;font-size:30px;line-height:30px;font-weight:800;color:#00a8b5;">2</td>
+                        <td valign="middle" style="font-size:14px;line-height:21px;color:#37474f;">
+                          <strong style="color:#183843;">A &aacute;rvore e os enfeites t&ecirc;m que voltar para algum lugar.</strong>
+                          Todo ano a mesma cena, e a mesma falta de prateleira.
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr><td style="height:8px;line-height:8px;font-size:0;">&nbsp;</td></tr>
+                <tr>
+                  <td bgcolor="#f2f7f7" style="background-color:#f2f7f7;padding:14px 16px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="num" valign="middle"
+                          style="width:40px;font-size:30px;line-height:30px;font-weight:800;color:#00a8b5;">3</td>
+                        <td valign="middle" style="font-size:14px;line-height:21px;color:#37474f;">
+                          <strong style="color:#183843;">A casa vai ser arrumada antes da virada.</strong>
+                          Ningu&eacute;m quer come&ccedil;ar o ano com a casa bagun&ccedil;ada.
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- A CONTA -->
+          <tr>
+            <td class="pad" style="padding:26px 24px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="font-family:Arial,Helvetica,sans-serif;">
+                <tr>
+                  <td bgcolor="#087e88" style="background-color:#087e88;padding:12px 18px;">
+                    <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#8fd3d9;">A CONTA DE UM FARDO</div>
+                    <div style="padding-top:3px;font-size:17px;line-height:23px;font-weight:800;color:#ffffff;">
+                      Monte 1, venda 3, e o fardo j&aacute; se pagou
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="border:1px solid #d9e5e6;border-top:0;padding:16px 18px 18px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                      style="font-size:14px;line-height:25px;color:#37474f;">
+                      <tr>
+                        <td style="padding:0;">Fardo com 4 pe&ccedil;as</td>
+                        <td align="right" style="padding:0 0 0 12px;font-weight:700;white-space:nowrap;">R$&nbsp;408,92</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:0;">Voc&ecirc; monta 1 e vende 3</td>
+                        <td align="right" style="padding:0 0 0 12px;font-weight:700;white-space:nowrap;">R$&nbsp;599,97</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:7px 0 0;border-top:2px solid #FFD500;font-weight:800;color:#183843;">Sobra no caixa</td>
+                        <td align="right"
+                          style="padding:7px 0 0 12px;border-top:2px solid #FFD500;font-weight:800;font-size:17px;color:#0b9299;white-space:nowrap;">
+                          R$&nbsp;191,05</td>
+                      </tr>
+                    </table>
+                    <div style="padding-top:11px;font-size:13px;line-height:20px;color:#60737a;">
+                      Exemplo com o Organizador Multiuso G, a R$&nbsp;199,99 na etiqueta sugerida.
+                      A quarta pe&ccedil;a fica montada no sal&atilde;o. Vale para as treze: em todas,
                       tr&ecirc;s revendas passam do custo do fardo.
                     </div>
                   </td>
@@ -204,19 +195,15 @@
 
           <!-- JANEIRO -->
           <tr>
-            <td class="pad" style="padding:26px 24px 0;">
+            <td class="pad" style="padding:20px 24px 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td bgcolor="#fff8dc" class="pad"
-                    style="background-color:#fff8dc;padding:19px 24px;font-family:Arial,Helvetica,sans-serif;">
-                    <div style="font-size:13px;font-weight:800;color:#183843;">E se a linha ainda n&atilde;o
-                      est&aacute; na sua loja?</div>
-                    <div style="padding-top:7px;font-size:14px;line-height:22px;color:#37474f;">
-                      Ent&atilde;o a conversa n&atilde;o &eacute; sobre esta semana &mdash; &eacute; sobre
-                      <strong>janeiro</strong>, que vem logo atr&aacute;s com volta &agrave;s aulas,
-                      mudan&ccedil;a e casa reorganizada. Quem define o que vai ter na prateleira em janeiro
-                      decide agora, n&atilde;o no dia 2.
-                    </div>
+                  <td bgcolor="#fff8dc"
+                    style="background-color:#fff8dc;border-left:4px solid #FFD500;padding:15px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#37474f;">
+                    <strong style="color:#183843;">A linha ainda n&atilde;o est&aacute; na sua loja?</strong>
+                    Ent&atilde;o a conversa &eacute; sobre <strong>janeiro</strong> &mdash; volta &agrave;s
+                    aulas, mudan&ccedil;a e casa reorganizada. Quem define a prateleira de janeiro decide
+                    agora, n&atilde;o no dia 2.
                   </td>
                 </tr>
               </table>
@@ -225,40 +212,38 @@
 
           <!-- CTA -->
           <tr>
-            <td align="center" bgcolor="#087e88" class="pad"
-              style="background-color:#087e88;padding:30px 24px 34px;font-family:Arial,Helvetica,sans-serif;">
+            <td align="center" bgcolor="#113c46" class="pad"
+              style="background-color:#113c46;padding:28px 24px 30px;font-family:Arial,Helvetica,sans-serif;">
               <div style="font-size:19px;line-height:26px;font-weight:800;color:#ffffff;">
                 Quer montar a sua grade?
               </div>
-              <div style="padding:8px 0 18px;font-size:14px;line-height:22px;color:#cdeaed;">
-                Converse com o nosso comercial, escolha as refer&ecirc;ncias e confirme prazo e
-                condi&ccedil;&otilde;es do seu pedido.
+              <div style="padding:7px 0 16px;font-size:14px;line-height:21px;color:#a8d4da;">
+                Fale com o nosso comercial e confirme prazo e condi&ccedil;&otilde;es do seu pedido.
               </div>
               <a href="https://wa.me/5511960390203?text=Ol%C3%A1%21%20Quero%20montar%20a%20minha%20grade%20da%20linha%20Nitron-Mob%20para%20o%20in%C3%ADcio%20do%20ano." target="_blank"
-                style="display:inline-block;background:#FFD500;color:#173b44;text-decoration:none;font-size:14px;font-weight:800;padding:16px 23px;">CONVERSAR COM O COMERCIAL &rarr;</a>
+                style="display:inline-block;background:#FFD500;color:#113c46;text-decoration:none;font-size:14px;font-weight:800;padding:16px 24px;">CONVERSAR COM O COMERCIAL &rarr;</a>
             </td>
           </tr>
 
           <!-- A CADENCIA CONTINUA. Nao promete o conteudo da proxima, so que ela existe. -->
           <tr>
             <td align="center" bgcolor="#f7fafa" class="pad"
-              style="background-color:#f7fafa;padding:15px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#60737a;">
-              Toda semana a gente manda uma coisa pr&aacute;tica da linha. Boas festas &mdash; e na semana
-              que vem tem mais.
+              style="background-color:#f7fafa;padding:13px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#60737a;">
+              Toda semana a gente manda uma coisa pr&aacute;tica da linha. Boas festas.
             </td>
           </tr>
 
           <tr>
-            <td align="center" bgcolor="#00a8b5" style="background-color:#00a8b5;padding:18px 20px;">
+            <td align="center" bgcolor="#00a8b5" style="background-color:#00a8b5;padding:14px 20px;">
               <img src="https://assets.cdn.filesafe.space/rZ8y7lzqV7fzxsartaX2/media/6ad684763b8fa9783e7421bb.png"
-                alt="Nitron. Toda casa tem." width="350"
-                style="display:block;width:100%;max-width:350px;height:auto;border:0;margin:0 auto;" />
+                alt="Nitron. Toda casa tem." width="240"
+                style="display:block;width:100%;max-width:240px;height:auto;border:0;margin:0 auto;" />
             </td>
           </tr>
 
           <tr>
             <td align="center" bgcolor="#f7f9f9"
-              style="background-color:#f7f9f9;padding:20px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:18px;color:#7a888d;word-break:break-word;overflow-wrap:break-word;">
+              style="background-color:#f7f9f9;padding:16px 24px 20px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:18px;color:#7a888d;word-break:break-word;overflow-wrap:break-word;">
               Comunica&ccedil;&atilde;o comercial Nitron. Valores e condi&ccedil;&otilde;es sujeitos &agrave;
               confirma&ccedil;&atilde;o com o representante. Para deixar de receber essas mensagens,
               <a href="{{email.unsubscribe_link}}" style="color:#7a888d;text-decoration:underline;">clique aqui</a>.

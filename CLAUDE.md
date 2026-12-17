@@ -3246,9 +3246,7 @@ Por isso o angulo nao e a data, e **a semana depois dela**:
 **As conferencias, todas feitas:** descadastro aparece **uma vez e dentro do `href`**; maior
 palavra visivel 14 ("eletrodomestico", com 15, foi trocado por "air fryer" — a palavra longa e o
 que estoura o celular); todo preco com `R$&nbsp;`; as 5 imagens respondem **200**; e os **quatro
-cenarios de render** passam nos dois arquivos, sem estouro horizontal e sem imagem quebrada — com
-`<style>` a 640 e 555px, e **sem o bloco `<style>`** a 555 e 380px (1.931 a 2.668px de altura,
-contra 2.976 do 4o).
+cenarios de render** passam nos dois arquivos, sem estouro horizontal e sem imagem quebrada.
 
 **A tabela de 3 colunas gruda numero com numero a 380px, e so a captura mostra.** No 9o o
 cabecalho saiu `FARDO C/ 4ETIQUETA` e os valores `R$ 416,24R$ 199,99`: celula alinhada a direita
@@ -3259,3 +3257,37 @@ ilegivel. Toda tabela de tres colunas em e-mail precisa ser OLHADA a 380px.
 **Para disparar faltam tres coisas em cada um**, nenhuma feita: assunto, a arte em `nitronmob_arte`
 e o caminho (campanha do CRM, como o 3o e o 4o, que e o unico com relatorio de abertura e clique —
 ordem de 12/11). **Nao existe `nitronmob-disparar` 3 a 9**: do 3o em diante a serie saiu pelo CRM.
+
+### Reescritos em 17/12: "ta enorme, e enfeite um pouco mais"
+
+Ordem do gestor na mesma tarde, com a abertura para arte propria (*"qualquer coisa eu subo a
+imagem no nosso midia drive"*). Os dois foram refeitos **mais curtos e mais visuais**, sem perder
+nenhum numero:
+
+| | antes | depois |
+|---|---|---|
+| 8o, altura no celular (380px, sem `<style>`) | 2.542px | **1.990px** |
+| 9o | 2.668px | **2.033px** |
+| palavras no corpo | ~470 e ~430 | **270 e 252** |
+
+**O que encurtou foi TEXTO, nao conteudo.** Os tres motivos viraram card de uma frase cada; os
+paragrafos de ligacao sairam; no 9o o bloco de "qual peca" e a tabela deixaram de repetir um ao
+outro. Os 12 valores publicados continuam os mesmos, e continuam saindo da 194 reconferida e das
+revendas ja publicadas.
+
+**O que enfeitou, e cada peca tem motivo de sobreviver ao editor do CRM** (tudo com `bgcolor` +
+`style`, nada que dependa do bloco `<style>`): faixa amarela de 5px sob o logo, **hero escuro**
+(`#113c46`) com selo amarelo de data ("26 A 31 DE DEZEMBRO", "JANEIRO") e titulo branco, cards
+cinza-claro com numeral grande ciano, cabecalho escuro na caixa de preco, filete amarelo acima do
+total, **tabela zebrada** com miniatura do produto em cada linha, e caixa de recado com borda
+amarela a esquerda.
+
+**O slot da arte esta pronto e nao e um placeholder.** Logo abaixo do hero ha uma imagem com
+comentario dizendo o que fazer: trocar a URL pela arte do media drive e subir o `max-width` para
+640px. **Ate la sai foto de produto de verdade** — a licao do `raspagem_assinatura_fone` vale aqui
+igual: imagem quebrada chegando em 4.800 caixas nao tem desfazimento.
+
+**A foto quadrada custa 380px de altura no celular se for a 640 de largura.** As fotos de
+`produto.nitron.com.br` sao 1080x1080 com fundo branco: em largura total elas sozinhas valiam
+quase um quinto do e-mail. Por isso o padrao e `max-width:300px` centralizado — **arte horizontal
+pode ir a 640, foto de produto nao deve**.
