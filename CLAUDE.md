@@ -3291,3 +3291,34 @@ igual: imagem quebrada chegando em 4.800 caixas nao tem desfazimento.
 `produto.nitron.com.br` sao 1080x1080 com fundo branco: em largura total elas sozinhas valiam
 quase um quinto do e-mail. Por isso o padrao e `max-width:300px` centralizado — **arte horizontal
 pode ir a 640, foto de produto nao deve**.
+
+### O 8o virou DECORACAO DE NATAL, e saiu todo preco dele (17/12)
+
+Terceira volta no mesmo e-mail, e a ordem do gestor foi curta: *"Nao to vendo muito natal nesse
+email, nao precisa ficar falando de valores sempre... Talvez como posicionar na loja para
+decoracao de natal"*. Ele estava certo: o texto anterior falava de **dezembro** (o movimento do
+dia 26), nao de **Natal**. A data aparecia como calendario, nunca como vitrine.
+
+**O angulo novo e o duplo papel da peca**: ela EXPOE a decoracao de Natal e ela mesma esta a
+venda. Tres usos, um por peca, cada um com a foto:
+- **na vitrine**, a Prateleira P — estreita, tres alturas no espaco de uma, pisca-pisca passando
+  entre as ripas;
+- **na ponta de gondola**, o Kit Suporte — coluna de pegada pequena com tampo inteiro, que vira a
+  mesa de cesta e panetone;
+- **no corredor**, a Arara — pijama de familia, avental, jogo de toalha.
+
+O fecho e o argumento que so existe nesta linha: **o enfeite vai para a caixa em janeiro e ela
+nao** — e a decoracao de Natal da loja de que o cliente pode levar uma peca para casa.
+
+- **ZERO valores no 8o**, conferido por varredura: nao ha um `R$` no corpo. A tabela do fardo saiu
+  inteira. **O 9o manteve a dele de proposito** — ele e o e-mail de montar a grade de janeiro, e
+  alternar faz a cadencia nao virar lista de preco semanal.
+- **Olhei a foto do Kit Suporte antes de escrever** (`853_004_N03-02.jpg`): o tampo e madeira
+  **inteira**, nao ripada como as prateleiras — e e isso que sustenta cesta e panetone. Detalhe que
+  nao estava escrito em lugar nenhum do projeto, e que so a imagem da.
+- **Troquei a foto da 863 pela 862 porque o TEXTO dizia "tres alturas".** A 863 e de quatro niveis
+  e eu nao a tinha aberto; a 862 eu ja tinha conferido. **Nao descreva peca que voce nao viu** — e
+  quando o numero estiver na copia, a foto tem de bater com ele.
+- **`<br />` no titulo quebra mal no celular.** "Monte o Natal da sua loja<br />em cima dela" punha
+  "loja" sozinha numa linha a 380px. Virou uma frase so, que o navegador quebra onde couber.
+- Altura: **2.289px** a 380px sem `<style>`; os quatro cenarios passam, 6 imagens, todas 200.
