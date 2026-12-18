@@ -3792,3 +3792,43 @@ ATIVA, CNAE 4759-8/99) e depois dele proprio.
 15:46 e gravado com `nome_confirmado=true`. "Neto Salviano" e o nome da LOJA. E a mesma familia do
 caso Beli/Roberta de hoje de manha, por outra porta: o campo `nome` do lead nasceu com o nome do
 negocio. A Nina ja o trata por Antonio.
+
+### "Ja e cliente, solta o link" — e ser cliente e exatamente o que BARRA (18/12)
+
+Lead **1568, Margarete Baldo / BONA GENTE COMERCIAL LTDA**, CNPJ 01.150.822/0001-11,
+Joinville/SC. Ela escreveu em 17/12 pedindo orcamento de caixa plastica para revenda em pregoes.
+O gestor mandou soltar o link ("ja e cliente nitron"), eu reportei a trava, ele reafirmou, e o
+disparo foi feito.
+
+**A API recusou, como previsto:** `CLIENTE_COM_REPRESENTANTE`, protocolo `ORC-F4XSGBHW`, **nenhum
+pedido aberto e nenhum link**. Terceiro caso registrado desse codigo (os outros: 670 POLYPUS,
+16 LUISA MESQUITA).
+
+| | |
+|---|---|
+| codparc | **107124**, ativo, nao bloqueado |
+| **representante** | **CODVEND 58, ROBERTO** (contato em `snap_rep`) |
+| tabela | **172** — Especial CIF Regiao Sul (**nao** e Clube: 153/155/159) |
+| historico | **uma** compra, 03/07/2026, **R$ 16.811,32** |
+| hoje | **168 dias sem comprar**, situacao PERDIDO |
+
+**A inversao que vale guardar: "ja e cliente" nao facilita o link — e o que o impede.** A trava
+existe para nao tirar o cliente do representante dele, e ela nao tem chave do nosso lado: a conta
+e do Forca. Nao ha como "montar o link" daqui enquanto o CODVEND estiver no cadastro.
+
+**O que dava para fazer, e foi feito: impedir que a recusa virasse a mensagem CONTRARIA.** A
+categoria `casa` estava em `forca_aviso_tipos`, entao a recusa faria a Nina dizer a ela que o
+atendimento dela e por representante — o oposto do que o gestor pediu. Tirei `casa` da lista
+antes de disparar, **devolvi a chave logo depois** e marquei `forca_aviso_em` so no 1568, que
+segura o aviso naquele lead sem mexer em mais ninguem. Conferido na conversa: **nada saiu depois
+do disparo** (ultimo outbound 18:46, disparo 19:17).
+
+**E a Nina ja tinha resolvido isso sozinha, bem, as 18h00** — antes do disparo: *"esse CNPJ ja e
+cadastrado com a gente (...) Ja acionei o time responsavel por esse cadastro pra retomar com
+voce."* Ela respondeu "Ok certo". E a licao 443 funcionando. **Entao a lojista nao esta no escuro:
+ela esta esperando o time, nao o link.**
+
+**O unico caminho que resta e HUMANO e e no Sankhya:** tirar o CODVEND 58 do cadastro 107124 (ou
+passar para AUTO ATEND. 67). O MCP daqui e somente leitura. Feito isso, reabrir e um
+`forca-detalhe?lead=1568` e o link sai na rodada seguinte. **Aguardando decisao do gestor** —
+porque isso tira uma cliente de R$ 16,8 mil de ticket do representante dela.
