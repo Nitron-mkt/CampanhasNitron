@@ -31,6 +31,12 @@
 //     escrito depois de um envio de 12s cruza com a rodada seguinte e manda duas vezes.
 //   - 9h as 20h de Sao Paulo, sem domingo. A cutuca e iniciativa NOSSA.
 //
+// O NOME: nunca sai da RAZAO SOCIAL. Em MEI a razao social e o numero do CNPJ mais o nome do
+// TITULAR ("52.397.359 ROBERTA DE ALMEIDA FRANCO"), e quem conversa quase nunca e essa pessoa.
+// Ate 18/12 o prompt mandava `Lojista: <nome> (<empresa>)` e o modelo escolhia o nome da razao:
+// a Beli Variedades (lead 654) foi chamada de "Roberta" tres vezes. Hoje o campo e `Trate por:`
+// e a razao social vai rotulada como dado de cadastro.
+//
 // Uso: ?dry=1 (previa, com o texto pronto) | ?lead=N (um so) | ?limite=N
 
 const j = (o: unknown, s = 200) =>
@@ -219,10 +225,12 @@ Deno.serve(async (req) => {
         "- NAO repita o link, NAO cite preco, percentual de desconto, prazo, frete nem pedido minimo.\n" +
         "- NAO diga que voce viu que ele abriu, nem fale de sistema, pagina, cadastro ou ERP.\n" +
         "- NAO comece com 'Oi, tudo bem?' se a conversa ja estava quente; va direto, com leveza.\n" +
-        "- Ofereça ajuda concreta (montar junto, tirar duvida), sem cobrar.\n" +
+        "- Ofereca ajuda concreta (montar junto, tirar duvida), sem cobrar.\n" +
+        "- O nome para tratar e o do campo 'Trate por'. A RAZAO SOCIAL NAO E NOME DE PESSOA: em MEI ela e o numero do CNPJ mais o nome do TITULAR, que quase nunca e quem esta conversando. Nunca chame o lojista por ela.\n" +
         "Responda SO com o texto da mensagem, sem aspas e sem comentario." + lic;
-      const usuario = `Lojista: ${L.nome}${L.empresa ? " (" + L.empresa + ")" : ""}` +
+      const usuario = `Trate por: ${L.nome}` +
         `${L.cidade ? " — " + L.cidade + "/" + (L.uf || "") : ""}\n` +
+        `${L.empresa ? "Razao social do CNPJ (dado de cadastro, NAO e o nome de quem fala): " + L.empresa + "\n" : ""}` +
         `${L.interesse ? "Interesse dito por ele: " + String(L.interesse).slice(0, 300) + "\n" : ""}` +
         `Ultimas mensagens da conversa:\n${hist || "(sem historico legivel)"}`;
 

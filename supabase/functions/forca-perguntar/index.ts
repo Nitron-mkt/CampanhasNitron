@@ -25,6 +25,12 @@
 // O VENDEDOR E OFERTA, NAO PROMESSA DE HORA. Quem aceitar cai na `passar_comercial` da Nina
 // (licoes 474 e 475), que abre tarefa no CRM com dono. Aqui nao se marca hora nem se promete ligacao.
 //
+// O NOME NUNCA SAI DA RAZAO SOCIAL (18/12). Em MEI a razao social e o numero do CNPJ mais o nome
+// do TITULAR ("52.397.359 ROBERTA DE ALMEIDA FRANCO"), e quem conversa quase nunca e essa pessoa.
+// Ate 18/12 o prompt mandava `Lojista: <nome> (<empresa>)` e o modelo escolhia o nome da razao:
+// a Beli Variedades (lead 654) virou "Roberta". Hoje o campo e `Trate por:` e a razao social vai
+// rotulada como dado de cadastro. Vale para firma individual tambem, onde o numero nem aparece.
+//
 // TRAVAS (cada uma com motivo medido):
 //   - `forca_perg_ativo` e o cron sao DUAS coisas: a licao de 16/09 vale aqui igual.
 //   - `forca_perg_espera_h` (24h): quem recebeu o link hoje de manha esta sendo cutucado pela
@@ -400,9 +406,11 @@ async function perguntar(c: Record<string, string>, dry: boolean, soLead: number
       "- Desconto: a UNICA coisa que voce pode dizer, se couber, e que a partir de R$ 5.000 entram 10% sozinhos. Nenhum outro numero.\n" +
       "- NAO marque hora nem prometa ligacao: o vendedor e uma OFERTA, e ele precisa aceitar.\n" +
       "- Nada de 'estamos aguardando seu retorno', 'ultima chance' ou pressao.\n" +
+      "- O nome para tratar e o do campo 'Trate por'. A RAZAO SOCIAL NAO E NOME DE PESSOA: em MEI ela e o numero do CNPJ mais o nome do TITULAR, que quase nunca e quem esta conversando. Nunca chame o lojista por ela.\n" +
       "Responda SO com o texto da mensagem, sem aspas e sem comentario." + lic;
-    const usuario = `Lojista: ${L.nome}${L.empresa ? " (" + L.empresa + ")" : ""}` +
+    const usuario = `Trate por: ${L.nome}` +
       `${L.cidade ? " — " + L.cidade + "/" + (L.uf || "") : ""}\n` +
+      `${L.empresa ? "Razao social do CNPJ (dado de cadastro, NAO e o nome de quem fala): " + L.empresa + "\n" : ""}` +
       `${L.interesse ? "Interesse dito por ele: " + String(L.interesse).slice(0, 300) + "\n" : ""}` +
       `Ultimas mensagens da conversa:\n${hist || "(ele nunca escreveu — so saiu mensagem nossa)"}`;
 

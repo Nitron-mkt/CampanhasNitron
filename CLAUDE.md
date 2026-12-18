@@ -3359,3 +3359,59 @@ link antigo ainda serve — destravar e so limpar `forca_link_em`/`forca_link_er
 `forca_pedir_em = now()`, sem refazer pedido. **O `forca_link_erro` volta a encher sozinho a cada
 poucos dias**, entao ou alguem olha a coluna de tempos em tempos, ou a recusa tecnica deveria
 voltar para a fila sozinha (com teto, como o `forca_perg_tent`).
+
+## A Nina chamou a lojista pelo nome da DONA DO CNPJ (18/12)
+
+O gestor viu a Nina tratando o contato **11 91511-2506** por "Roberta" e mandou corrigir: *"O nome
+nao e Roberta precisa corrigir"*. Nem o lead nem o contato do CRM dizem Roberta — os dois dizem
+**Beli Variedades** (lead 654, CNPJ 52.397.359/0001-48, S. Bernardo do Campo/SP, veio da landing).
+
+**A origem e a RAZAO SOCIAL, e o defeito estava no PROMPT.** O CNPJ e de MEI, e em MEI a razao
+social e o numero do CNPJ seguido do nome do TITULAR: `52.397.359 ROBERTA DE ALMEIDA FRANCO`.
+A `forca-cutucar` e a `forca-perguntar` montavam o contexto do modelo assim:
+
+```
+Lojista: Beli Variedades (52.397.359 ROBERTA DE ALMEIDA FRANCO)
+```
+
+Dois nomes lado a lado, um deles de gente, nenhum rotulado. O modelo escolheu o de gente.
+Ate 16/12 ela acertava ("Prontinho, Beli!" — esse texto e escrito em CODIGO, com `nome`); o
+"Roberta" comeca em **17/12 20h31**, na cutucada, e se repete as 21h49 na reabordagem.
+
+**E o erro se AUTO-PROPAGA, que e a parte que assusta.** Em 18/12 as 11h12 quem escreveu
+"Bom dia, Roberta!" foi o **`copiloto-lead`**, que nao recebe `empresa` sem rotulo — ele leu
+"Roberta" nas duas mensagens anteriores da propria Nina e seguiu. Mesma mecanica da terceira voz
+de 27/11: **o que entra na conversa vira instrucao para quem le a conversa depois.**
+
+**Alcance medido:** 52 leads tem razao social no padrao MEI, 44 ja passaram pela cutucada ou pela
+reabordagem. Cruzando com `forca_perg_texto` (a reabordagem grava o texto; a cutucada nao),
+**3 saidas confirmadas** usaram o nome da razao — e so UMA e erro: no 660 (Vitrine Ultidades) e no
+1332 (DM Materiais) a razao social **e** a pessoa que conversa, entao "Douglas" e "Merinaldo"
+estavam certos. **Chamar pela razao social acerta por acaso** — e e por isso que nao se faz.
+
+**O filtro do padrao MEI SUBESTIMA o problema**, e a propria previa mostrou: o lead 1510 e
+"Geraldo Pereira" com empresa `LILIAN CRISTINA DA SILVA PEREIRA ARMARINHOS` — firma individual sem
+o numero na frente, mesmo risco, fora da contagem.
+
+### O conserto, em duas camadas
+
+1. **Licao 587** (entra no prompt sem deploy, e por isso foi a primeira coisa feita): nunca tratar
+   a pessoa pelo nome da razao social; sem o nome que a PROPRIA PESSOA escreveu, usar o nome da
+   loja ou nome nenhum. Vale para as tres funcoes de uma vez, inclusive o `copiloto-lead`, que e
+   quem estava atendendo a Beli naquela manha.
+2. **Trava no contexto** — `forca-cutucar` **v10** e `forca-perguntar` **v11**. O campo virou
+   `Trate por: <nome>` e a razao social foi para uma linha propria, rotulada
+   `Razao social do CNPJ (dado de cadastro, NAO e o nome de quem fala)`, mais uma regra dura no
+   bloco de REGRAS. **O rotulo e o conserto de verdade**; a licao e o reforco.
+
+Ritual cumprido nos dois: crons 260 e 274 fechados, publicado, previa pelo `pg_net` (HTTP 200, as
+duas funcoes sobem e decidem certo), crons reabertos.
+
+**Alinhar o fonte ao publicado, de novo** (a armadilha de 18/11): o `forca-cutucar` no ar tinha
+`Ofereca` e o repositorio tinha `Ofereça`. Um caractere, sem efeito nenhum, e md5 diferente sem
+erro de transcricao. O publicado e a verdade.
+
+**O que NAO foi consertado, e e decisao do gestor:** a conversa da Beli ja tem "Roberta" escrito
+tres vezes, e a Nina continua lendo aquele historico. A licao 587 deve segurar, mas o unico
+conserto limpo e gravar o nome certo em `copiloto_lead.nome` — **e nos nao sabemos qual e**: ela
+nunca escreveu o nome dela nesta conversa, so "Olá, bom dia! Muito obrigada pelo envio".
