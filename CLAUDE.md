@@ -3506,3 +3506,20 @@ marca antes de reenviar) — decisão do gestor.
 sempre, com texto escrito e revisado, e nunca disparou uma vez. Ninguém notou porque a ausência não
 aparece em lugar nenhum — o lead travado parece atendido. Vale conferir, para toda categoria de
 classificador, se ela já casou alguma vez na vida.
+
+### Destravado em 18/12, e a sequência que funcionou
+
+Autorizado pelo gestor ("SIM"). CEP corrigido para `71820603` (cidade/UF ajustadas junto, que
+estavam `BRASILIA`/`DF` vindas do endereço da Receita), **mais `forca_pedir_em = now()`** — sem
+isso a janela de `forca_link_janela_h` (36h) calaria o lead, que foi criado em 16/12. Depois
+`forca-detalhe?lead=1519`, que dispensa a comparação de dados e limpou `forca_erro` e
+`forca_protocolo`.
+
+Daí a cadeia andou sozinha, em duas rodadas do cron 258: a primeira gravou o protocolo novo
+`ORC-MF6PYXYQ` **sem pedido** (é o `status: processando`, não erro — o POST responde 202 nos dois
+casos), e a seguinte, cujo GET empurrou o processamento, fechou o **pedido 1735075**, validade
+**25/12**. Link entregue 12h27 UTC, `status: delivered` conferido na conversa, com ack e sem linha
+de desconexão.
+
+**O lead ficou 2 dias parado por um dígito, e 9 minutos para destravar depois que se soube qual.**
+
