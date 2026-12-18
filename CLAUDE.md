@@ -3447,3 +3447,62 @@ Comercio, Distribuidora, Variedades, Utilidades, Loja, Home Center). **Filtro es
 proposito** — marcar todos os 136 como nao confirmados custaria uma pergunta a mais em 100% dos
 cadastros da landing para consertar 3%, e cada pergunta a mais ja foi medida em pontos de
 conversao perdidos.
+
+## O CEP com um dígito trocado derruba o pedido, e o lojista ouve "a culpa é nossa" (18/12)
+
+O gestor perguntou por que o **Jackson Emídio de Lima Lima** (lead 1519, TH COMERCIO DE ULITIDADES
+PARA O LAR LTDA, CNPJ 57.169.597/0001-10, Brasília/DF) não recebeu o link. O pedido foi recusado
+pelo ERP com um `forca_erro_detalhe` que diz exatamente o que houve:
+
+```
+Erro ao obter dados do CEP: Não foi possivel resolver o CEP 72820603
+```
+
+**Ele digitou `72820-603` na landing; o CEP da loja é `71820-603`** — um 2 no lugar do 1. E a prova
+não é dedução: a Receita traz o endereço do CNPJ como *QS 6 CONJUNTO 3 LOTE 41 LOJA*, e o ViaCEP
+devolve para 71820-603 exatamente *QS 6 Conjunto 3, Riacho Fundo I, Brasília/DF*. Mesmo endereço.
+O 72820-603 não existe em lugar nenhum (72820 é faixa de Luziânia/GO).
+
+**A categoria certa EXISTE na `forca-avisar` e o regex não a alcança.** `RE_CEP` é
+`/CEP_NAO_ENCONTRADO/i` — o **código** da API —, e o ERP devolveu a **frase**. Sem casar, caiu em
+`nosso`, e às 09h00 de 16/12 (SP) o lojista recebeu:
+
+> *"o nosso sistema nao conseguiu concluir o cadastro. Isso e do nosso lado, **nao do que voce me
+> mandou**."*
+
+A mensagem da categoria `cep`, que já está escrita e nunca foi usada, dizia o certo: *"o CEP que
+voce me passou nao esta na nossa base (...) me confirma o CEP da loja"*. **É o mesmo estrago do
+lead 837 (26/11) por outra porta:** lá o detalhe era opaco; aqui o detalhe diz tudo e o
+classificador é que está estreito.
+
+### O lojista TENTOU responder quatro vezes, e tudo era áudio
+
+Depois do aviso ele mandou **1 vídeo e 3 áudios** em 20 minutos (12h03, 12h21, 12h21 UTC). A Nina
+respondeu duas vezes que não abre áudio e pediu texto. **Ele parou ali** — silêncio desde 16/12.
+É a falta de transcrição (já registrada) custando um lead que estava respondendo na hora.
+
+### Não é um caso: 7 lojistas ouviram "é do nosso lado" quando o dado era deles
+
+Varridos os 31 leads com `forca_erro`:
+
+| o que o detalhe diz | leads | classificado como |
+|---|---|---|
+| CEP que não resolve | 1519, 1219 | **`nosso`** (errado) |
+| só a URL do receitaws | 837, 993, 1253, 1372 | **`nosso`** (errado) |
+| e-mail inválido (`ribeirocomercialracing@.com.br`) | 1053 | **`nosso`** (errado) |
+| cadastro inativo na Nitron · erro técnico do Sankhya | 1220, 1272 | `nosso` (certo) |
+| IE · endereço · CNPJ DV · CNPJ inativo · casa | 18 | reconhecidos |
+
+A **Erika (1219)**, Ponta Grossa/PR, é gêmea do Jackson: digitou `84071-540` e a loja é
+`84070-540` — um dígito. Avisada em 05/12 com "a falha é nossa", parada há 13 dias.
+
+**O conserto é alargar dois regexes**, e os dois textos de resposta já existem:
+`RE_CEP` casar também `obter dados do CEP|resolver o CEP`, e `RE_CNPJ_NAO` casar `receitaws`.
+Um terceiro, `/E-?Mail .* n.o . um endere.o v.lido/`, resolveria o 1053. Mexe em função que fala
+com lojista, e o reenvio contradiria a primeira mensagem na mesma conversa (regra de 23/11: ler a
+marca antes de reenviar) — decisão do gestor.
+
+**E a lição de método é nova: categoria morta é pior que categoria ausente.** A `cep` existia desde
+sempre, com texto escrito e revisado, e nunca disparou uma vez. Ninguém notou porque a ausência não
+aparece em lugar nenhum — o lead travado parece atendido. Vale conferir, para toda categoria de
+classificador, se ela já casou alguma vez na vida.
