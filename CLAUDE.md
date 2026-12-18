@@ -3664,3 +3664,59 @@ custa os mesmos segundos em TODO envio bem-sucedido e a `forca-cadastro` ja morr
 com lote 3; o ajuste barato e passar `checar_ms` maior so na entrega do link, que e mensagem unica
 e cara. **Decisao do gestor, e ainda nao foi feita.**
 (No Israel o erro foi transitorio: a mensagem apareceu entregue logo depois e ele respondeu.)
+
+### "Nao recebeu o link" que RECEBEU: o caso Arline, e a reabordagem prometendo o que nao existe (18/12)
+
+Lead **1540, ARLINE NATALY BARROSO LEAO / PRICE SOLUTIONS LTDA**, CNPJ 56.099.142/0001-02, Sao
+Paulo/SP, 11 91308-7474. O gestor mandou verificar porque ela "nao recebeu o link". **Recebeu** —
+16/12 14:16:10, `status: delivered`, com ack antes e nenhuma das quatro linhas de falha depois. O
+pedido 1733515 vale ate **23/12** e o link continua bom.
+
+**O que ela nao recebeu foi o ORCAMENTO, e ele foi prometido por DUAS vozes.** A linha do tempo
+explica melhor que qualquer diagnostico:
+
+| 16/12 | o que |
+|---|---|
+| 14:09 | cadastro na landing Nitron Direto (veio do **Google**: `gclid` + `gad_campaignid`) |
+| 14:16 | **o link sai sozinho**, 6 min depois do cadastro, antes de ela ter escrito uma linha |
+| 14:19 | a primeira coisa que ela escreve: **"Preciso falar com um vendedor"** |
+| 14:20 | **a Roberta assume** (`source: "app"`) e atende a mao o dia inteiro |
+| 19:31 | ela da as quantidades: **43 gaveteiros de 4 gavetas + 51 pasta maleta** |
+| 19:32 | a Roberta pede os dados; ela manda razao social, CNPJ, **IE**, e-mail e endereco completos |
+| 19:33 | *"so um momento ta"* — **e o orcamento nunca saiu** |
+
+**O lead que vem da landing ja chega com o link entregue — e isso nem sempre e o que ele quer.** Ela
+nao queria catalogo: queria dois itens. O envio automatico chegou certo, no numero certo, e mesmo
+assim a conversa comecou com "preciso falar com um vendedor". **Link entregue nao e demanda
+atendida**, e o card em "Link entregue" escondia exatamente isso.
+
+### A `forca-perguntar` prometeu entregar o mix, e ela NAO TEM COMO
+
+Em 17/12 19:47 a reabordagem escreveu:
+
+> *"Com o CNPJ da Price Solutions ja estou montando o mix certo pra sua loja, com os itens que voce
+> pediu (gaveteiro 4 gavetas e pasta maleta) — ja volto com isso em instantes"*
+
+**Essa funcao roda SEM FERRAMENTA, de proposito**: ela produz uma frase, nao uma rodada de
+qualificacao. Nao existe nada atras daquela promessa — e o lead ja tinha `forca_link_em` gravado
+desde 16/12, entao nenhuma maquina reenvia nada. O modelo leu a conversa, viu a Roberta prometendo
+orcamento, e **adotou a promessa em vez de fazer a pergunta que e o trabalho dele**. E a terceira
+voz de 27/11 de novo, agora contaminando uma funcao minha: o prompt le a conversa inteira, entao o
+que um humano escreve ali vira instrucao para a IA que passa depois.
+
+**O controle antes de chamar de epidemia:** varridos os 322 leads com `forca_perg_texto`, cinco
+casam com palavras de promessa e **quatro sao falso positivo** — "voce ainda esta montando o
+pedido?" e justamente a pergunta certa. **E 1 em 322**, nao 5. Numero pequeno conferido na fonte
+continua valendo mais do que numero grande suposto.
+
+**A conta que ela esta esperando** (SP capital, **frete CIF 0%**, preco de tela = 194 / 0,90):
+
+| item | ref | 194 | tela |
+|---|---|---|---|
+| GAVETEIRO COM 4 GAVETAS (004/4, branca/preta/rosa) | 004.006.002/003/012 | R$ 27,60 | **R$ 30,67** |
+| MALETA ORGANIZA TUDO C/ DIVISORIAS MOVEIS (164) | 164.006.001 | R$ 34,62 | **R$ 38,47** |
+
+**O multiplo de venda e 6 nos dois, e 43 e 51 nao sao multiplos** — e o mesmo detalhe que pegou o
+gaveteiro do Danilo. Arredondando para baixo (42 + 48) da **R$ 3.134,70, abaixo do minimo de
+R$ 3.500**; para cima (48 + 54) da **R$ 3.549,54**, que passa o minimo e nao chega aos R$ 5.000 do
+desconto. Estoque cobre: gaveteiros com milhares disponiveis, maleta com 153.
