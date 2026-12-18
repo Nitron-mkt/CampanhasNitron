@@ -3606,3 +3606,45 @@ Autorizado pelo gestor no mesmo dia em que o quarto apareceu. A funcao esta no a
   acha, e nasceu um contato com a Nina como dona. Apagado em seguida (`delete-contact`). **`lookup`
   nao e leitura** — ele garante o contato. Para so conferir, use numero que ja existe, ou
   `lookup-contact` do GHL.
+
+### O link preso NAO e silencio: ele vira a Nina prometendo e o lojista cobrando (18/12)
+
+O lead **1511 (Cicero Ferreira da Silva**, 88 9381-9027, Vianopolis/GO) e o caso completo do defeito
+que em 17/12 estava registrado so em tese. O link dele existia desde **17/12 12:20** e nunca saiu:
+o ack `[System]: Contact Instance Updated!` nao voltou na janela e o `campanhas-enviar` recusou o
+texto para nao sair pela instancia antiga — **a protecao funcionou**, e foi exatamente ela que
+ninguem leu depois.
+
+O que aconteceu nas 26 horas seguintes, na ordem:
+
+| quando | o que |
+|---|---|
+| 17/12 12:12 | a Nina promete: *"ja estou montando o mix (...) ja te volto com isso aqui mesmo"* |
+| 17/12 12:20 | o envio do link e RECUSADO (`forca_link_erro`) |
+| **17/12 13:17** | o `camp-pipeline` move o card para **"Link entregue"** |
+| 18/12 12:28 | a `forca-perguntar` pergunta *"o que pesou pra ainda nao ter fechado o pedido?"* |
+| 18/12 12:37 | ele responde **"O orcamento nao veio"** |
+| 18/12 12:39 | *"Mande as fotos das coisas e o preco"* |
+| 18/12 13:06 | a **Roberta** entra a mao: *"ja estou verificando o que esta travando"* |
+| 18/12 13:12 | ele: **"Eu so posso comprar vendo o preco"** |
+| 18/12 13:15 | a Nina: *"a Roberta ja ta cuidando (...) assim que liberar, volto com o link"* |
+
+**Tres camadas mentiram ao mesmo tempo, e cada uma por ler `forca_link_em` em vez de
+`forca_link_erro`:** o pipeline marcou "Link entregue", a reabordagem cobrou um pedido que nao
+podia existir, e a Nina prometeu um link que ja estava pronto e preso. **A marca e gravada ANTES do
+envio de proposito** (licao do `toques`) — entao ela prova TENTATIVA, nunca entrega. Quem quiser
+saber se o lojista recebeu tem de ler `forca_link_erro` junto, e so a conversa prova de verdade.
+
+**O conserto continua sendo uma linha em cada uma** (`and forca_link_erro is null` na audiencia da
+`forca-cutucar` e da `forca-perguntar`, e a mesma leitura no `camp-pipeline`) — proposto em 17/12,
+e agora com dano medido: o lojista cobrou, um humano teve de entrar, e o lead passou por
+`status='frio'` sem nunca ter recebido nada.
+
+**Destravar e barato quando o pedido ainda vale:** limpar `forca_link_em` e `forca_link_erro` e
+marcar `forca_pedir_em = now()` (sem este ultimo a janela de 36h cala o lead). Entregue as 14:20 de
+18/12, `delivered` com ack conferido na conversa. **Nao refazer o pedido** — o 1734257 valia ate
+24/12, e refazer so renova validade depois de expirado.
+
+**A fila nao se esvazia sozinha:** `forca_link_erro` volta a encher a cada poucos dias. Em 18/12
+sobravam tres com pedido VALIDO e erro puramente tecnico — 1535 (Monica, 1734338), 1549 (Israel,
+1734277, **ja cutucado sem ter recebido**) e 1556 (Leticia, 1734047).
