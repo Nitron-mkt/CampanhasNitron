@@ -3765,3 +3765,30 @@ existe, e existir nao prova que e o certo).
 muito alto, a PlasUtil 2.000 pelo site 3.000 pelo o representante com a entrega!"* (18/12 13h12
 UTC). Regis e Pauluck foram as duas primeiras. A Nina respondeu certo — *"e minimo de fabrica, nao
 da pra baixar"* — e emendou os 10% acima de R$ 5.000, que e o que ela pode dizer.
+
+### O lead 1545 entregue — e o meu update foi REDUNDANTE (18/12)
+
+Pedido **1735257**, protocolo `ORC-3E48DTFQ`, validade **25/12**, link entregue 15:55:54 UTC com
+ack `[System]: Contact Instance Updated!` antes, `status: delivered` e nenhuma das quatro linhas de
+falha depois. A cadeia inteira levou **5min28s** do `forca_pedir_em` ao link na mao dele.
+
+**Mas eu gravei o CNPJ as 15:50:02 e ele ja o tinha mandado as 15:45:11** — `63.111.229 0001-13`,
+com o mesmo digito 13 que eu havia calculado. O `cnpjDoTexto()` pega isso sozinho, e pegou: as
+15:51 a Nina ja estava pedindo so o e-mail. Ou seja, **a conta do DV estava certa e o update nao
+era necessario** — o unico efeito util dele foi o `forca_pedir_em`, que a janela de 36h exige.
+
+**A licao e de metodo, e e barata: antes de completar um dado a mao, releia a conversa.** Entre o
+diagnostico e a autorizacao do gestor passaram minutos, e nesse intervalo o lojista respondeu. Eu
+reportei "ele ainda nao respondeu" com base numa leitura que ja tinha envelhecido. Nao houve dano
+(o valor era o mesmo), mas podia ter havido: se ele tivesse mandado outro numero, o meu palpite
+teria sobrescrito o dado dele.
+
+**De brinde, a prova independente do DV:** o 13 que a conta local deu e exatamente o que ele
+digitou. Isso **nao** generaliza — DV correto continua provando so que o numero e bem formado, nao
+que e o dele (licao do lead 837). Aqui a confirmacao veio da Receita (fantasia CASAS NETO SALVIANO,
+ATIVA, CNAE 4759-8/99) e depois dele proprio.
+
+**E o nome dele nao e "Neto Salviano Filho"** — e **Antonio Salviano da Silva**, dito por ele as
+15:46 e gravado com `nome_confirmado=true`. "Neto Salviano" e o nome da LOJA. E a mesma familia do
+caso Beli/Roberta de hoje de manha, por outra porta: o campo `nome` do lead nasceu com o nome do
+negocio. A Nina ja o trata por Antonio.
