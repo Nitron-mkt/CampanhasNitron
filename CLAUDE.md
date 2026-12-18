@@ -3832,3 +3832,24 @@ ela esta esperando o time, nao o link.**
 passar para AUTO ATEND. 67). O MCP daqui e somente leitura. Feito isso, reabrir e um
 `forca-detalhe?lead=1568` e o link sai na rodada seguinte. **Aguardando decisao do gestor** —
 porque isso tira uma cliente de R$ 16,8 mil de ticket do representante dela.
+
+### E o caminho humano funcionou no mesmo dia — link entregue (18/12)
+
+O gestor trocou o vendedor no Sankhya (codparc 107124 passou para **CODVEND 67, AUTO ATEND.**) e
+mandou soltar. Conferi o cadastro ANTES de reabrir — custa uma consulta e evita gastar uma
+tentativa do teto `forca_retomar_max` numa trava que ainda estivesse de pe.
+
+`forca-detalhe?lead=1568` limpou `forca_erro` e `forca_protocolo` (`forca_retomadas: 1`,
+`mudou: ["(manual)"]`), e dai a cadeia andou sozinha em duas rodadas do cron 258: a primeira
+gravou o protocolo novo `ORC-Y7NVRAM7` **sem pedido** (o `status: processando`, nao erro), e a
+seguinte fechou o **pedido 1735504**, validade **25/12**. Link entregue 20:11:30 UTC, conferido
+na conversa: ack `[System]: Contact Instance Updated!` as 20:11:08, `status: delivered`, nenhuma
+das quatro linhas de falha. **Do "cadastro alterado" ao link na mao dela: 13 minutos.**
+
+- **`forca_aviso_em` que eu tinha marcado para segurar o aviso foi LIMPO depois.** Ela e marca de
+  supressao, nao de historico: deixada preenchida, caloria o aviso do PROXIMO erro desse lead.
+  Quem silencia um aviso a mao e dono de desfazer o silencio quando o motivo acaba.
+- **O segredo da chave de servico no vault chama-se `supabase_service_role`, nao `SRV_JWT`.**
+  Chamei o `pg_net` com o nome errado e o `'Bearer ' || null` virou NULL — o `jsonb_build_object`
+  manda o header vazio e a funcao responde `401 UNAUTHORIZED_NO_AUTH_HEADER`. Nao e a funcao: e o
+  header que nao existiu. `select name from vault.decrypted_secrets` antes de montar a chamada.
