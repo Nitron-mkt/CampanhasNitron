@@ -3569,3 +3569,40 @@ DEPOIS de a função ter desistido de olhar.**
 
 **O Jackson foi reconferido no mesmo minuto** e está limpo: `delivered`, sem linha de erro 20
 minutos depois do envio.
+
+### O `campanhas-enviar` passou a ler os QUATRO sinais (v36, 18/12)
+
+Autorizado pelo gestor no mesmo dia em que o quarto apareceu. A funcao esta no ar como **version
+61**, e o fonte daqui voltou a bater com ela byte a byte.
+
+| sinal do ZaptosWPP | desde | o que a v36 devolve | retenta? |
+|---|---|---|---|
+| `The instance is disconnected.` | 26/08 | `instancia_caiu` | pausa a instancia |
+| `The specified instance does not exist.` | 03/11 | (nome errado no cadastro) | nao |
+| `This number does not have WhatsApp.` | 16/12 | **`numero_sem_whatsapp`** | **nao** — numero errado nao melhora sozinho |
+| `Network error while sending the message.` | 18/12 | **`erro_rede` + `pode_retentar`** | **sim** — provado passageiro |
+
+- **O REPOSITORIO ESTAVA NA v30 E O PUBLICADO NA v35** — a armadilha de 18/11 ao contrario, e ela
+  quase custou quatro versoes. Partir do fonte daqui teria apagado a v31 (queda que le o NOME da
+  instancia), a v32/v33 (modo aviso) e a v34 (anexo de e-mail). **Antes de publicar, compare o
+  cabecalho dos dois**: o fonte pode ser mais velho que o ar, e o deploy nao avisa.
+- **`outra` continua carregando SO queda, de proposito.** E o campo que o `fila-processar` le para
+  PAUSAR a instancia nomeada. Numero sem WhatsApp e erro de rede de outra instancia vao em
+  `outro_sinal`, informativo — numero errado e problema do DESTINATARIO, nao da sessao, e pausar por
+  isso calaria uma assistente inteira, que foi o estrago de 03/09 com outras palavras.
+- **O LIMITE QUE FICA: a janela e de 12s e o erro de rede da Erika chegou aos 29s.** Dentro da
+  janela a v36 pega; fora, nao. Subir `ENTREGA_CHECK_MS` custa os mesmos segundos em **todo** envio
+  bem-sucedido, e a `forca-cadastro` ja morre em `IDLE_TIMEOUT` com lote 3 — entao quem manda
+  mensagem unica e cara (o link do Forca, um aviso) pede mais com `checar_ms` na propria chamada.
+  Mudar o padrao e decisao do gestor, e **nao foi feita**.
+- **Como conferir qual versao esta no ar, sem mandar nada:** `{"diag":true}`. A v36 devolve
+  `versao`, `recursos` e, novo, `sinais_lidos` com as tres frases.
+- **Sem `deno` nesta sessao, o `tsc` serve de controle de transcricao.** `tsc --noEmit --skipLibCheck
+  --target es2022 --lib es2022,dom,dom.iterable` acusa erro de sintaxe e de tipo; o unico ruido e
+  `Cannot find name 'Deno'` e o `req` implicitamente any, que o runtime Deno tipa. Depois disso,
+  conferir os IDs fixos (LOC, RENATO, FID_*) com grep antes de publicar.
+- **EU CRIEI UM CONTATO DE TESTE SEM QUERER, e a licao ja estava escrita aqui.** Chamei `lookup` com
+  um numero inventado para validar o caminho do contato; o `garantirPorFone` **cria** quando nao
+  acha, e nasceu um contato com a Nina como dona. Apagado em seguida (`delete-contact`). **`lookup`
+  nao e leitura** — ele garante o contato. Para so conferir, use numero que ja existe, ou
+  `lookup-contact` do GHL.
