@@ -3523,3 +3523,49 @@ de desconexão.
 
 **O lead ficou 2 dias parado por um dígito, e 9 minutos para destravar depois que se soube qual.**
 
+
+### A Erika entregue — e no caminho apareceu o QUARTO sinal de falha do Zaptos (18/12)
+
+Mesma receita do Jackson, autorizada pelo gestor ("SIM"): CEP `84071540` → **`84070540`** (o
+endereço do CNPJ na Receita é Rua Octaviano Macedo Ribas 125, e o ViaCEP confirma esse CEP para
+essa rua), `forca_pedir_em = now()` e `forca-detalhe?lead=1219`. Pedido **1735084**, validade
+25/12.
+
+**Mas o primeiro envio do link NÃO chegou, e o sistema achou que tinha chegado.** Às 12h45:29 o
+link saiu `status: sent`, com o ack `[System]: Contact Instance Updated!` antes — e **29 segundos
+depois** apareceu na conversa:
+
+```
+[System]: Nina - Network error while sending the message.
+```
+
+**É um sinal novo, o quarto, e nenhuma camada daqui o lê:**
+
+| sinal | desde | lido por |
+|---|---|---|
+| `The instance is disconnected.` | 26/08 | `campanhas-enviar` |
+| `The specified instance does not exist.` | 03/11 | `campanhas-enviar` |
+| `This number does not have WhatsApp.` | 16/12 | **ninguém** |
+| **`Network error while sending the message.`** | **18/12** | **ninguém** |
+
+O estrago é idêntico ao do Rogerio: `forca_link_em` gravado, `forca_link_erro` nulo, card em "Link
+entregue", lojista sem nada. **A checagem de 12s do `ENTREGA_CHECK_MS` não alcança este caso** —
+o erro veio aos 29s, com a janela já fechada.
+
+**Reenvio resolveu, e isso diz que a falha é transitória:** limpando `forca_link_em` e marcando
+`forca_pedir_em = now()` (sem refazer o pedido, que estava válido), a rodada seguinte entregou às
+12h50:29 com `status: delivered` e nenhuma linha de erro depois. **Mesmo número, mesma instância,
+5 minutos de diferença.**
+
+**O conserto é a mesma linha que o de 16/12 pede**, agora com dois textos: o `campanhas-enviar`
+tratar `This number does not have WhatsApp` **e** `Network error while sending the message` como
+recusa. O segundo pede também **nova tentativa**, porque é transitório — o primeiro não (número
+errado não melhora sozinho).
+
+**E a lição de método: eu só vi isto porque fui conferir a entrega na conversa.** O banco dizia
+entregue, o pipeline dizia entregue, e os dois estavam errados. **"Aceito pelo GHL" não é
+"entregue", "entregue" não é "entregue à pessoa certa" — e agora: o sinal de falha pode chegar
+DEPOIS de a função ter desistido de olhar.**
+
+**O Jackson foi reconferido no mesmo minuto** e está limpo: `delivered`, sem linha de erro 20
+minutos depois do envio.
