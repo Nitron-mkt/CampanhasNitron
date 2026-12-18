@@ -3415,3 +3415,35 @@ erro de transcricao. O publicado e a verdade.
 tres vezes, e a Nina continua lendo aquele historico. A licao 587 deve segurar, mas o unico
 conserto limpo e gravar o nome certo em `copiloto_lead.nome` — **e nos nao sabemos qual e**: ela
 nunca escreveu o nome dela nesta conversa, so "Olá, bom dia! Muito obrigada pelo envio".
+
+### E o nome CERTO ninguem sabe — porque a landing marca nome de LOJA como confirmado
+
+O gestor respondeu *"Nao sei o nome"*, e a lojista nunca o escreveu. Procurando por que a Nina nao
+tinha perguntado, apareceu a causa: a **`lp-lead` grava `nome_confirmado: true`** com o que vier no
+campo nome do formulario, **sem passar pelo `nomePlausivel()`** — e o formulario pede "nome e
+sobrenome", mas o lojista digita o nome da loja.
+
+Com `nome_confirmado=true` o prompt do `copiloto-lead` diz *"NOME JA CONFIRMADO por ele: Beli
+Variedades. Use esse e NAO pergunte de novo."* — ou seja, **a regra de 22/09 (perguntar nome e
+sobrenome, de leve e uma vez) fica desarmada exatamente nos leads em que ela mais faz falta.**
+
+**E caso raro, e o numero importa para nao consertar demais: 4 em 136** leads da landing com nome
+confirmado (3%) — 654 Beli Variedades, 988 "Central da construção Home Center LtDA", 1096 "DAVÓ
+UTILIDADES" e 1297 "Cupertino Distribuidora". Os quatro ja receberam link. Nenhum tem nome de uma
+palavra so.
+
+**Conserto aplicado, sem deploy:** `nome_confirmado = false` nos quatro. Isso nao dispara nada — so
+devolve a pergunta ao roteiro, para a Nina colher o nome na proxima vez que ela JA for responder.
+O `nome` nao corre risco de ser trocado: o upsert regrava com o `nomeCrm`, que e o mesmo texto.
+
+**O `nomePlausivel()` NAO resolveria isto, e e bom saber:** ele exige duas palavras, sem numero e
+sem emoji — e "Beli Variedades" passa. Nome de loja com duas palavras e indistinguivel de nome de
+pessoa por essa regra.
+
+**O conserto durável, e e decisao do gestor** porque mexe na ponte que recebe os cadastros ao vivo
+(quebrar a `lp-lead` faz o lead morrer no Postgres do Replit, como em 05/11): na `lp-lead`, nao
+marcar `nome_confirmado` quando o nome traz marcador claro de empresa (LTDA, ME, MEI, `&`,
+Comercio, Distribuidora, Variedades, Utilidades, Loja, Home Center). **Filtro estreito de
+proposito** — marcar todos os 136 como nao confirmados custaria uma pergunta a mais em 100% dos
+cadastros da landing para consertar 3%, e cada pergunta a mais ja foi medida em pontos de
+conversao perdidos.
