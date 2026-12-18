@@ -1,4 +1,41 @@
-// campanhas-enviar (v30) — email com ARTE + {{...}}. Garante contato. WhatsApp via SMS+#contact_instance. Recusa WhatsApp para telefone FIXO (10 digitos). ?diag mostra rate-limit.
+// campanhas-enviar (v36) — email com ARTE + {{...}}. Garante contato. WhatsApp via SMS+#contact_instance. Recusa WhatsApp para telefone FIXO (10 digitos). ?diag mostra rate-limit.
+//
+// v36: O ZAPTOSWPP TEM QUATRO JEITOS DE DIZER QUE NAO ENTREGOU, E NOS SO LIAMOS DOIS (18/12/2026).
+//      Ate aqui a pos-checagem da v29/v31 procurava uma frase so, "The instance is disconnected.".
+//      Dois outros sinais existiam na conversa, cada um ja tendo custado um lojista, e NENHUMA
+//      camada do projeto os lia — a linha gravava "enviado", o card andava no funil, e so o
+//      aparelho de quem nao recebeu sabia da verdade:
+//        - "[System]: <inst> - This number does not have WhatsApp."
+//          16/12, lead 646 (Rogerio Passos): o numero vinha torto da mascara da LP e nao existe no
+//          app. NAO melhora sozinho — numero errado continua errado na proxima tentativa. O CRM ate
+//          marca o contato com a tag non-whatsapp-number; nos e que nao olhavamos.
+//        - "[System]: <inst> - Network error while sending the message."
+//          18/12, lead 1219 (Erika): falha PASSAGEIRA da sessao. Mesmo numero, mesma instancia,
+//          cinco minutos depois: entregue. Vale retentar, e so por isso ela devolve pode_retentar.
+//      As tres regras de leitura continuam as mesmas da v31, e o motivo delas tambem: a linha
+//      NOMEIA a instancia de que fala, e condenar uma mensagem por linha que nomeia OUTRA foi o
+//      erro de 03/09 (174 mensagens presas, quatro instancias sadias pausadas pela fila).
+//      Por isso `outra` — o campo que o fila-processar usa para PAUSAR — continua carregando so
+//      queda de instancia. Numero sem WhatsApp e erro de rede de outra instancia vao em
+//      `outro_sinal`, que e informativo e nao pausa nada: numero errado e problema do
+//      DESTINATARIO, nao da sessao, e pausar a instancia por isso calaria uma assistente inteira.
+//      LIMITE CONHECIDO, e vale saber antes de confiar: a janela e ENTREGA_CHECK_MS (12s), e o
+//      erro de rede da Erika chegou aos 29s — fora dela. Quem manda mensagem unica e cara (o link
+//      do Forca, um aviso) pode pedir mais com `checar_ms`; subir o padrao custaria os mesmos
+//      segundos em TODO envio bem-sucedido, e a forca-cadastro ja morre em IDLE_TIMEOUT com lote 3.
+// v35: PEDIU IMAGEM, TEM DE IR IMAGEM — e agora a funcao CONFERE (12/11/2026).
+//      Ordem do gestor depois de receber a 2a comunicacao do Conecta sem a arte: "quando formos
+//      enviar qualquer campanha que tenha uma imagem anexada tem que ir a imagem".
+//      O furo nao era so o bug: era o SILENCIO. Em 26/10 uma versao sem suporte a `attachments`
+//      foi publicada por cima, e por duas semanas `imagens` no Zaptos nao fez nada — a linha
+//      gravava "enviado" igual, e so o aparelho de quem recebia mostrava a falta. Nenhum alarme.
+//      Agora, quando o pedido traz `imagens`, depois de enviar a funcao LE a mensagem gravada na
+//      conversa e confere o campo `attachments`. Se a mensagem saiu SEM anexo, a linha vira ERRO
+//      (`anexo_faltou`), nao "enviado" — melhor uma linha para reenviar do que um convite
+//      registrado como entregue sem a arte. E a mesma logica da v29 (o GHL aceitar nao e o cliente
+//      receber), aplicada ao anexo.
+//      Custa quase nada: a checagem de entrega ja leu a conversa por 12s, entao a mensagem ja esta
+//      indexada e a confirmacao sai na primeira leitura. `conferir_anexo: false` desliga.
 // v22: TRAVA DE INSTANCIA. Antes, sem instancia ele mandava o texto SEM amarrar — a mensagem saia pela ultima instancia
 //      a que aquele contato ficou preso (de outro assunto, de outro mes), e o cliente recebia algo desconexo.
 //      Agora WhatsApp sem instancia e RECUSADO, e o token e conferido contra o cadastro instancia_ghl (cache de 5 min).
@@ -54,9 +91,54 @@
 //      com "reconectar e reenviar" como acao.
 //      Custa 12s por mensagem. A 2 por minuto isso nao aperta a vazao, e o preco de nao ter era um
 //      lote inteiro marcado como entregue sem ter saido.
-// v30: ANEXO NO E-MAIL (26/10). Opcional, por `anexos` no corpo — uma lista de URLs publicas. Entrou
-//      para o pedido do lojista sair com a planilha junto (ordem do gestor). Campanha que nao manda
-//      `anexos` continua montando exatamente o mesmo corpo de antes.
+// v30: IMAGEM NO ZAPTOS. `imagens` (URLs publicas) vai como `attachments` no POST do TEXTO — uma
+//      mensagem so, imagem com legenda, sem dobrar o consumo do teto de 2/min por instancia.
+//      O anexo NAO vai no bind (`#contact_instance:<x>`), que e linha de servico.
+//      SO no WhatsApp: o e-mail ja recebe as imagens como <img> montado pelo fila-processar, e
+//      duplicar aqui faria a imagem aparecer duas vezes no corpo.
+//      AVISO que vale para sempre: o GHL aceitar `attachments` nao significa que o ZaptosWPP
+//      entregue a imagem — e a mesma armadilha do `status: sent` da v29. Por isso a v35 confere.
+// v31: A QUEDA DE INSTANCIA PASSOU A OLHAR O NOME. A linha do ZaptosWPP vem como
+//      "[System]: <instancia> - The instance is disconnected." e o nome e a informacao inteira: ela
+//      diz QUAL instancia caiu, que nem sempre e a que esta mandando. A v29 so procurava a frase.
+//      Em 03/09 quatro conversas receberam essa linha nomeando a NINA enquanto o envio saia pela
+//      Isadora, Juliete, Monica e Valeria — e a funcao condenou as quatro linhas e a fila pausou as
+//      quatro instancias, todas sadias. A Nina, que era a caida de verdade, seguiu trabalhando; 174
+//      mensagens ficaram presas de 03 a 15/09 e o gestor viu as assistentes mandando normalmente
+//      enquanto o painel as dava por fora do ar.
+//      Em 27/08, quando a queda foi real, a linha nomeava a propria instancia remetente ("Juliete"
+//      mandando pela Juliete, "Campanhas Nitron" pela Campanhas Nitron) — esse e o unico caso em que
+//      se pode concluir que ESTA instancia caiu, e agora e o unico que marca a linha como erro.
+//      Nomeando outra, a mensagem segue valida e a funcao devolve `queda_outra` com o nome lido: a
+//      instancia que caiu e a NOMEADA, e e ela que o fila-processar pausa.
+// v32: MODO AVISO (`alerta: true`). O aviso de "a instancia X caiu" precisa sair mesmo quando a
+//      instancia caida e justamente a DONA do contato de quem vai ser avisado — e o numero de saida
+//      e o dono, entao sem isso o aviso morria exatamente no caso que mais importa (a Nina cair).
+//      O gestor autorizou em 15/09: "pode usar qualquer instancia para me avisar". Avisar por outra
+//      exige trocar o assignedTo, e e por isso que a regra de nunca mexer nesse campo ganha aqui uma
+//      excecao — estreita de proposito: so vale para o telefone gravado em fila_config.alerta_fone,
+//      conferido no momento do envio. Qualquer outro numero com `alerta: true` e ignorado e segue a
+//      trava normal de divergencia de dono.
+// v33: O MODO AVISO SO TROCA O DONO QUANDO PRECISA. A v32 trocava sempre que o dono era diferente
+//      da instancia pedida — e isso custou caro em 15-17/09: um teste do aviso deixou o contato do
+//      gestor com a Camyla, e como o aviso de lead novo sai pela NINA (copiloto_config.lead_inst),
+//      a trava de dono passou a recusar todo aviso de lead por Zaptos. Ele so recebia por e-mail e
+//      levou dois dias para perceber que tinha parado de chegar no celular.
+//      Agora, no modo aviso: se o dono atual for uma instancia VIVA (ativa e nao pausada), a
+//      mensagem sai por ELE e o contato nao e tocado. So troca quando o dono nao consegue mandar —
+//      que e justamente o caso da instancia que acabou de cair. E a consulta ao estado da instancia
+//      e FEITA NA HORA, sem passar pelo cache de 5 min: a fila pausa a caida e avisa em seguida, e
+//      com cache quente a caida ainda pareceria viva e o aviso sairia pelo numero que morreu.
+// v34: TRES COISAS, e a primeira e uma CORRECAO DE REGRESSAO (09/11).
+//   (a) O PUBLICADO ESTAVA NA v30 DE OUTRA LINHA. Em 26/10 outra sessao partiu da v29 e acrescentou
+//       anexo de e-mail, publicando por cima — entao v31 (queda que le o NOME da instancia), v32/v33
+//       (modo aviso) e a imagem no Zaptos sumiram da producao. Esta versao e a MESCLA.
+//   (b) ANEXO NO E-MAIL (de 26/10, preservado): `anexos` = lista de URLs publicas, opcional.
+//   (c) #switch:<instancia> (`forcar_switch: true`) — TESTADO E DESCARTADO EM 09/11. O comando NAO
+//       troca a instancia de saida neste caminho de envio: com 41s e com 100s de espera, a mensagem
+//       saiu pela DONA do contato nas duas vezes. Coerente com o resto do arquivo — o numero de
+//       saida e o `assignedTo`, o `fromNumber` nao funciona e o `#contact_instance` governa so a
+//       entrada. Fica opt-in e desligado, documentando o que foi testado. NAO USE.
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, content-type, apikey", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const j = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -68,8 +150,6 @@ const FID_CODPARC = "HaDWHgnJSjDDdPF7XFDH";
 // gravar no contato) E a merge tag (para preencher na arte). Eram duas listas separadas e isso e
 // pedir para divergirem: bastava o template usar {{contact.voucher_validade}} e o preencher() nao
 // conhecer a tag para o e-mail sair com o percentual em branco — que era exatamente o caso.
-// Os tres primeiros ja existiam (da positivacao) e sao alimentados tambem por outro processo, no
-// contato da empresa; aqui a gente preenche no contato que recebe. O de validade foi criado em 26/08.
 const CAMPO: Record<string, { fid: string; tag: string }> = {
   voucher_pct: { fid: "II773kLNc7R4Pw278zcf", tag: "contact.voucher_positivacao" },   // PERC_VOUCHER
   voucher_adic: { fid: "h6yFBPOnoe4af0BDWNIB", tag: "contact.adicional_positivacao" }, // PERC_ADIC
@@ -99,6 +179,8 @@ const BIND_POLL_MS = numEnv("BIND_POLL_MS", 1500);
 const BIND_MARGEM_MS = numEnv("BIND_MARGEM_MS", 20000);
 // janela de pos-checagem: quanto tempo esperar a queda da instancia aparecer na conversa
 const ENTREGA_CHECK_MS = numEnv("ENTREGA_CHECK_MS", 12000);
+// margem do #switch (ver v34c — nao use)
+const SWITCH_MARGEM_MS = numEnv("SWITCH_MARGEM_MS", 80000);
 function ghl(method: string, path: string, body: any, version = "2021-07-28") {
   return fetch(API + path, { method, headers: { "Authorization": "Bearer " + Deno.env.get("GHL_TOKEN"), "Version": version, "Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA }, body: body ? JSON.stringify(body) : undefined });
 }
@@ -136,6 +218,32 @@ async function donoDoContato(contactId: string): Promise<string | null> {
     return c.porUsuario[uid] || "";
   } catch { return null; }
 }
+// Numero autorizado a ter o dono trocado (o do aviso de queda). Le do banco no momento do envio.
+async function foneDeAlerta(): Promise<string> {
+  try {
+    const base = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, ""); const k = srvKey();
+    if (!base || !k) return "";
+    const r = await fetch(`${base}/rest/v1/fila_config?id=eq.1&select=alerta_fone`, { headers: { apikey: k, Authorization: "Bearer " + k } });
+    if (!r.ok) return "";
+    const rows = await r.json();
+    return Array.isArray(rows) && rows[0] ? String(rows[0].alerta_fone || "") : "";
+  } catch { return ""; }
+}
+// Estado da instancia AGORA, sem cache. O cadastro() guarda 5 min, e no aviso de queda esses 5 min
+// sao exatamente a janela em que a instancia caida ainda parece viva.
+async function instanciaViva(nome: string): Promise<boolean> {
+  try {
+    const base = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, ""); const k = srvKey();
+    if (!base || !k || !nome) return false;
+    const r = await fetch(`${base}/rest/v1/instancia_ghl?instancia=eq.${encodeURIComponent(nome)}&select=ativa,pausada_em`, { headers: { apikey: k, Authorization: "Bearer " + k } });
+    if (!r.ok) return false;
+    const rows = await r.json();
+    const x = Array.isArray(rows) && rows[0] ? rows[0] : null;
+    return !!x && x.ativa === true && !x.pausada_em;
+  } catch { return false; }
+}
+// compara telefone por digito, sem o 55: "11970399053" e "+5511970399053" sao o mesmo numero
+const soDigitos = (v: string) => String(v || "").replace(/\D/g, "").replace(/^55/, "");
 const formaOk = (s: string) => /^[\p{L}\p{N} ._-]{2,40}$/u.test(s);
 function foneVariants(fone: string): string[] {
   const d = String(fone || "").replace(/\D/g, ""); const out = new Set<string>();
@@ -160,15 +268,9 @@ function preencher(str: string, nome?: string, texto?: string, merge?: any, camp
     "saldo": String(m.saldo || ""), "validade": String(m.validade || ""), "valor": String(m.valor || m.saldo || ""), "dias": String(m.dias || ""), "lista": String(m.lista || ""),
     "rep": String(m.rep || ""), "representante": String(m.rep || ""), "assistente": String(m.instancia || m.assistente || ""),
   };
-  // As tags dos campos personalizados. Quem renderiza a arte aqui somos nos, nao o GHL: a gente baixa
-  // o HTML do template e troca as {{...}} — entao tag que o mapa nao conhece sai VAZIA. Sem estas
-  // quatro linhas o e-mail do voucher saia com percentual e validade em branco, mesmo com o campo
-  // gravado no contato. O valor vem de `campos` (o mesmo que foi escrito no CRM), com o merge como
-  // reserva, para prévia, e-mail e campo do contato dizerem sempre a mesma coisa.
   const cp = campos && typeof campos === "object" ? campos : {};
   const reserva: Record<string, unknown> = { voucher_total: m.saldo, voucher_validade: m.validade };
-  // o template imprime o "%" ele mesmo ({{contact.total_pontos}} %), entao o valor vai sem sinal —
-  // senao sai "6% %". Na validade nao se mexe: e texto ("31/08/2026").
+  // o template imprime o "%" ele mesmo ({{contact.total_pontos}} %), entao o valor vai sem sinal.
   const so = (v: string, chave: string) => chave === "voucher_validade" ? v : v.replace(/\s*%\s*$/, "").trim();
   for (const [chave, def] of Object.entries(CAMPO)) {
     const v = cp[chave] !== undefined && cp[chave] !== null && String(cp[chave]) !== "" ? cp[chave] : reserva[chave];
@@ -207,15 +309,34 @@ async function arteHtml(templateId: string): Promise<string | null> {
     const html = await h.text(); return html && html.length > 50 ? html : null;
   } catch { return null; }
 }
-async function sms(contactId: string, message: string, toNumber?: string) {
+async function sms(contactId: string, message: string, toNumber?: string, anexos?: string[]) {
   const payload: any = { type: "SMS", contactId, message }; if (toNumber) payload.toNumber = toNumber;
+  // `attachments` = array de URLs publicas (documentado pelo GHL). So entra quando ha anexo: mandar
+  // array vazio muda o payload sem motivo, e payload que muda sem motivo e como bug nasce.
+  if (anexos && anexos.length) payload.attachments = anexos;
   const r = await ghl("POST", "/conversations/messages", payload, "2021-04-15");
   return { status: r.status, body: (await r.text()).slice(0, 400) };
 }
 // ---- confirmacao da troca de instancia ----
 const ehAck = (m: any) => /contact\s+instance\s+updated/i.test(String(m?.body || ""));
-// ---- aviso de queda da instancia, escrito pelo ZaptosWPP na propria conversa ----
-const ehQueda = (m: any) => /instance\s+is\s+disconnected|instancia\s+desconectada/i.test(String(m?.body || ""));
+// ---- os sinais de falha que o ZaptosWPP escreve na propria conversa ----
+// Todos tem a mesma forma: "[System]: <instancia> - <mensagem>", e o NOME e a informacao inteira —
+// ele diz de qual instancia a linha fala. A alternativa em portugues nao existe: "instancia
+// desconectada" e texto NOSSO (o motivo que gravamos em fila_envio.resultado), nunca do app.
+const RE_QUEDA = /(?:\[\s*system\s*\]\s*:?\s*)?([^\[\]\n:]{1,60}?)\s*[-–]\s*the\s+instance\s+is\s+disconnected/i;
+// v36 (18/12): os dois que faltavam. Cada um ja custou um lojista, e nenhuma camada os lia.
+const RE_SEM_WPP = /(?:\[\s*system\s*\]\s*:?\s*)?([^\[\]\n:]{1,60}?)\s*[-–]\s*this\s+number\s+does\s+not\s+have\s+whatsapp/i;
+const RE_REDE = /(?:\[\s*system\s*\]\s*:?\s*)?([^\[\]\n:]{1,60}?)\s*[-–]\s*network\s+error\s+while\s+sending/i;
+type Falha = { tipo: "queda" | "sem_whatsapp" | "rede"; nome: string };
+function falhaDaLinha(m: any): Falha | null {
+  const t = String(m?.body || "");
+  let g = RE_QUEDA.exec(t); if (g) return { tipo: "queda", nome: String(g[1] || "").trim() };
+  g = RE_SEM_WPP.exec(t); if (g) return { tipo: "sem_whatsapp", nome: String(g[1] || "").trim() };
+  g = RE_REDE.exec(t); if (g) return { tipo: "rede", nome: String(g[1] || "").trim() };
+  return null;
+}
+// compara sem acento e sem caixa: o cadastro tem "Monica" com circunflexo e a linha pode vir sem
+const chaveInst = (s: string) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
 async function lerConversa(cid: string): Promise<{ http: number; msgs: any[] }> {
   const r = await ghl("GET", `/conversations/${cid}/messages?limit=20`, null, "2021-04-15");
   if (!r.ok) return { http: r.status, msgs: [] };
@@ -224,7 +345,6 @@ async function lerConversa(cid: string): Promise<{ http: number; msgs: any[] }> 
   return { http: 200, msgs: Array.isArray(arr) ? arr : [] };
 }
 // Espera o ZaptosWPP gravar a confirmacao na conversa, com dateAdded >= o dateAdded do proprio bind.
-// Os dois horarios vem do GHL, entao nao ha risco de desencontro de relogio com o isolate.
 async function esperarTroca(cid: string, bindId: string, janelaMs: number) {
   const t0 = Date.now(); let bindAt = 0; let http = 200;
   while (Date.now() - t0 < janelaMs) {
@@ -240,35 +360,65 @@ async function esperarTroca(cid: string, bindId: string, janelaMs: number) {
   }
   return { confirmado: false, ms: Date.now() - t0, http, motivo: "o app nao confirmou a troca em " + Math.round(janelaMs / 1000) + "s" };
 }
-// Espera a linha de queda aparecer. Nao ha como perguntar ao app se a instancia esta de pe: o unico
-// sinal observavel e essa mensagem de sistema na conversa, depois da tentativa.
-async function esperarQueda(cid: string, desdeMs: number, janelaMs: number) {
+// Espera uma linha de falha aparecer — e ela vale so para a instancia que NOMEIA. `falhou` significa
+// "o envio que acabou de sair nao chegou"; a linha que nomeia outra instancia vem de lado.
+// `outra` carrega SO queda, porque e o campo que o fila-processar usa para PAUSAR a instancia
+// nomeada. Numero sem WhatsApp e erro de rede de outra instancia vao em `outro_sinal`, informativo:
+// numero errado e problema do DESTINATARIO, nao da sessao, e pausar por isso calaria uma assistente
+// inteira — que foi, com outras palavras, o estrago de 03/09.
+async function esperarFalha(cid: string, desdeMs: number, janelaMs: number, instancia?: string) {
+  const eu = chaveInst(instancia || "");
   const t0 = Date.now();
+  let outra: any = null;
+  let outroSinal: any = null;
   while (Date.now() - t0 < janelaMs) {
     await sleep(BIND_POLL_MS);
     const lida = await lerConversa(cid);
     if (lida.http !== 200) continue;
-    const q = lida.msgs.find((m: any) => ehQueda(m) && m?.dateAdded && new Date(m.dateAdded).getTime() >= desdeMs);
-    if (q) return { caiu: true, em: q.dateAdded, texto: String(q.body || "").replace(/\s+/g, " ").slice(0, 160) };
+    for (const m of lida.msgs) {
+      if (!m?.dateAdded || new Date(m.dateAdded).getTime() < desdeMs) continue;
+      const f = falhaDaLinha(m); if (!f || !f.nome) continue;
+      const reg = { em: m.dateAdded, nome: f.nome, tipo: f.tipo, texto: String(m.body || "").replace(/\s+/g, " ").slice(0, 160) };
+      if (eu && chaveInst(f.nome) === eu) return { falhou: true, ...reg };
+      if (f.tipo === "queda") outra = reg; else outroSinal = reg;
+    }
   }
-  return { caiu: false };
+  return { falhou: false, outra: outra || undefined, outro_sinal: outroSinal || undefined };
+}
+// CONFERE SE A IMAGEM FOI JUNTO (v35). Pedir `imagens` nunca garantiu que a mensagem saisse com
+// anexo — e o caso de 26/10 a 11/11 provou que a falha e MUDA: a linha grava "enviado" e so o
+// aparelho de quem recebe mostra que faltou a arte. Aqui a gente le a propria mensagem gravada na
+// conversa e olha o `attachments`. E o unico sinal observavel, como a linha de queda e para a
+// instancia caida.
+async function conferirAnexo(cid: string, msgId: string, janelaMs: number) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < janelaMs) {
+    const lida = await lerConversa(cid);
+    if (lida.http === 200) {
+      const m = lida.msgs.find((x: any) => String(x?.id || "") === msgId);
+      if (m) return { achou: true, anexos: Array.isArray(m.attachments) ? m.attachments.length : 0 };
+    }
+    await sleep(BIND_POLL_MS);
+  }
+  return { achou: false, anexos: 0 };   // nao deu para ler: nao condena a linha
 }
 async function enviarMsg(contactId: string, canal: string, texto: string, assunto?: string, templateId?: string, instancia?: string, fone?: string, nome?: string, merge?: any, opts?: any) {
+  // so URL http(s): o GHL busca o arquivo de fora, entao caminho relativo ou data: URI nao chegaria
+  const anexos: string[] = (Array.isArray(opts?.imagens) ? opts.imagens : [])
+    .map((u: any) => String(u || "").trim()).filter((u: string) => /^https?:\/\//i.test(u));
   if (canal === "email") {
     let html: string | null = null; let arte_ok = false;
     if (templateId) { const raw = await arteHtml(templateId); if (raw) { html = preencher(raw, nome, texto, merge, opts?.campos); arte_ok = true; } }
     if (!html) html = "<div>" + String(texto).replace(/\n/g, "<br>") + "</div>";
     const subj = preencher(assunto || "Nitron", nome, texto, merge, opts?.campos);
-    // ANEXO (26/10): o GHL aceita `attachments` como lista de URLs publicas no envio de e-mail.
-    // Entrou para o pedido sair com a planilha junto; e opcional e nenhuma campanha antiga manda
-    // isso, entao o corpo da chamada continua identico para todas elas.
-    const anexos = Array.isArray(opts?.anexos)
+    // ANEXO (26/10, preservado da outra linha de desenvolvimento): lista de URLs publicas.
+    const anexosMail = Array.isArray(opts?.anexos)
       ? opts.anexos.map((x: any) => String(x || "").trim()).filter((x: string) => /^https?:\/\//i.test(x)).slice(0, 10)
       : [];
     const corpo: any = { type: "Email", contactId, subject: subj, html };
-    if (anexos.length) corpo.attachments = anexos;
+    if (anexosMail.length) corpo.attachments = anexosMail;
     const r = await ghl("POST", "/conversations/messages", corpo, "2021-04-15");
-    return { status: r.status, body: (await r.text()).slice(0, 400), bind: null as any, arte_ok, anexos: anexos.length || undefined };
+    return { status: r.status, body: (await r.text()).slice(0, 400), bind: null as any, arte_ok, anexos: anexosMail.length || undefined };
   }
   const to = fone ? e164(fone) : undefined;
   const janela = Number(opts?.espera_ms) > 0 ? Number(opts.espera_ms) : BIND_ESPERA_MS;
@@ -279,28 +429,69 @@ async function enviarMsg(contactId: string, canal: string, texto: string, assunt
   if (!(bind.status >= 200 && bind.status < 300)) return { status: 0, body: "", bind, troca: { confirmado: false, motivo: "o GHL recusou o proprio bind" }, recusado: "bind nao aceito — texto nao enviado" };
   let cid = ""; let bindId = "";
   try { const d = JSON.parse(bind.body); cid = String(d?.conversationId || ""); bindId = String(d?.messageId || ""); } catch { /* corpo inesperado */ }
+  // 1b) #switch — ver v34c. Opt-in e desligado: nao troca a instancia de saida neste caminho.
+  let sw: any = null;
+  if (opts?.switch_inst === true && instancia) {
+    const r0 = await sms(contactId, `#switch:${instancia}`, to);
+    const esperaSw = Number(opts?.switch_margem_ms) >= 0 ? Number(opts.switch_margem_ms) : SWITCH_MARGEM_MS;
+    sw = { status: r0.status, aceito: r0.status >= 200 && r0.status < 300, margem_ms: esperaSw };
+    if (sw.aceito) await sleep(esperaSw);
+  }
   // 2) espera o app confirmar a troca na conversa
   let troca: any;
   if (cid && bindId) troca = await esperarTroca(cid, bindId, janela);
   else troca = { confirmado: null, motivo: "o bind nao devolveu conversationId/messageId" };
   if (troca.confirmado === false && exigir) return { status: 0, body: "", bind, troca, recusado: "troca de instancia nao confirmada — texto nao enviado para nao sair pela instancia antiga" };
-  // 3) margem de acomodacao: a confirmacao diz que o app processou, nao que a sessao de envio ja pegou a troca
+  // 3) margem de acomodacao: a confirmacao diz que o app processou, nao que a sessao ja pegou a troca
   const esperaTotal = troca.confirmado === true ? margem : Math.max(margem, janela - (troca.ms || 0));
   await sleep(esperaTotal);
+  if (opts?.switch_duplo === true && opts?.switch_inst === true && instancia) {
+    await sms(contactId, `#switch:${instancia}`, to);
+    await sleep(margem);
+  }
   const enviadoAs = Date.now();
-  const res = await sms(contactId, texto, to);
-  // 4) o GHL aceitar nao e o cliente receber. Se o ZaptosWPP disser na conversa que a instancia caiu,
-  //    esta linha e ERRO — melhor uma linha para reenviar do que um lote marcado como entregue.
-  //    A margem de 3s para tras cobre desencontro de relogio entre o isolate e o GHL.
+  // o anexo vai SO aqui, no texto — nunca no bind nem no #switch, que sao linhas de servico
+  const res = await sms(contactId, texto, to, anexos);
+  // 4) o GHL aceitar nao e o cliente receber. Se o ZaptosWPP disser na conversa que nao deu, esta
+  //    linha e ERRO. A margem de 3s para tras cobre desencontro de relogio.
   if (res.status >= 200 && res.status < 300 && cid && opts?.checar_entrega !== false) {
-    const q = await esperarQueda(cid, enviadoAs - 3000, Number(opts?.checar_ms) > 0 ? Number(opts.checar_ms) : ENTREGA_CHECK_MS);
-    if (q.caiu) {
-      return { ...res, status: 0, bind, troca: { ...troca, margem_ms: esperaTotal },
+    const q: any = await esperarFalha(cid, enviadoAs - 3000, Number(opts?.checar_ms) > 0 ? Number(opts.checar_ms) : ENTREGA_CHECK_MS, instancia);
+    if (q.falhou) {
+      const base = { ...res, status: 0, bind, troca: { ...troca, margem_ms: esperaTotal }, queda: q };
+      // numero que nao existe no WhatsApp: nao e a sessao, e o DESTINATARIO. Nao retentar, e nao
+      // pausar instancia nenhuma — o numero errado continua errado na proxima.
+      if (q.tipo === "sem_whatsapp") return { ...base,
+        recusado: "o numero nao tem WhatsApp — o GHL aceitou mas o ZaptosWPP nao entregou: " + q.texto,
+        numero_sem_whatsapp: true };
+      // erro de rede: passageiro. Medido em 18/12 — mesmo numero, mesma instancia, 5 min depois,
+      // entregue. Marca falha e diz que vale tentar de novo; quem decide retentar e quem chamou.
+      if (q.tipo === "rede") return { ...base,
+        recusado: "erro de rede no envio — o GHL aceitou mas o ZaptosWPP nao entregou: " + q.texto,
+        erro_rede: true, pode_retentar: true };
+      return { ...base,
         recusado: "instancia desconectada — o GHL aceitou mas o ZaptosWPP nao entregou: " + q.texto,
-        instancia_caiu: true, queda: q };
+        instancia_caiu: true };
+    }
+    // A linha nomeou OUTRA instancia: esta mensagem continua valida — condenar por ela foi o erro de
+    // 03/09. Mas se foi QUEDA, a nomeada caiu de verdade, e quem cuida da fila precisa saber.
+    if (q.outra) return { ...res, bind, troca: { ...troca, margem_ms: esperaTotal }, queda_outra: q.outra };
+    if (q.outro_sinal) return { ...res, bind, troca: { ...troca, margem_ms: esperaTotal }, sinal_outra: q.outro_sinal };
+  }
+  // 5) PEDIU IMAGEM? Entao a mensagem gravada tem de ter anexo. Sem isso a falha e muda.
+  let anexosOk: number | undefined;
+  if (anexos.length && res.status >= 200 && res.status < 300 && cid && opts?.conferir_anexo !== false) {
+    let msgId = ""; try { msgId = String(JSON.parse(res.body)?.messageId || ""); } catch { /* corpo inesperado */ }
+    if (msgId) {
+      const a = await conferirAnexo(cid, msgId, 8000);
+      if (a.achou && a.anexos === 0) {
+        return { ...res, status: 0, bind, troca: { ...troca, margem_ms: esperaTotal },
+          recusado: "a imagem foi pedida mas a mensagem saiu SEM anexo — nao contar como entregue",
+          anexo_faltou: true, anexos_pedidos: anexos.length };
+      }
+      if (a.achou) anexosOk = a.anexos;
     }
   }
-  return { ...res, bind, troca: { ...troca, margem_ms: esperaTotal } };
+  return { ...res, bind, troca: { ...troca, margem_ms: esperaTotal }, switch: sw || undefined, anexos_confirmados: anexosOk };
 }
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -312,22 +503,24 @@ Deno.serve(async (req) => {
       for (const kk of ["x-ratelimit-limit-daily", "x-ratelimit-daily-remaining", "x-ratelimit-interval-milliseconds", "x-ratelimit-max", "x-ratelimit-remaining", "retry-after"]) { const v = r.headers.get(kk); if (v != null) hdr[kk] = v; }
       const body = (await r.text()).slice(0, 200);
       const set = await instanciasValidas();
-      return j({ diag: true, status: r.status, headers: hdr, body, instancias_cadastradas: set ? [...set] : null, bind: { espera_ms: BIND_ESPERA_MS, poll_ms: BIND_POLL_MS, margem_ms: BIND_MARGEM_MS }, entrega_check_ms: ENTREGA_CHECK_MS });
+      // VERSAO E RECURSOS no diag (v35). A regressao de 26/10 ficou duas semanas em producao
+      // porque nao havia como perguntar "esta versao manda imagem no Zaptos?" — so o aparelho de
+      // quem recebia respondia. Agora o diag responde, e da para conferir ANTES de um lote.
+      return j({ diag: true, versao: "v36",
+        recursos: ["imagem_zaptos", "confere_anexo", "queda_por_nome", "modo_aviso", "anexo_email", "sem_whatsapp", "erro_rede"],
+        sinais_lidos: ["the instance is disconnected", "this number does not have whatsapp", "network error while sending"],
+        status: r.status, headers: hdr, body, instancias_cadastradas: set ? [...set] : null, bind: { espera_ms: BIND_ESPERA_MS, poll_ms: BIND_POLL_MS, margem_ms: BIND_MARGEM_MS }, entrega_check_ms: ENTREGA_CHECK_MS });
     }
     const canal = b.canal || "whatsapp";
     const texto = b.texto || "";
     const instancia = String(b.instancia || "").trim();
 
     // ---- PREVIA: devolve a arte JA preenchida, sem tocar em contato nem mandar nada ----
-    // Passa pelo mesmo arteHtml() + preencher() do envio de verdade, de proposito: previa que usa
-    // outro caminho mente. Se a tag do template nao estiver no de-para, ela sai vazia aqui tambem —
-    // e e isso que a tela precisa mostrar, para a pessoa ver o buraco ANTES de disparar.
     if (b.previa === true) {
       const raw = b.templateId ? await arteHtml(b.templateId) : null;
       if (b.templateId && !raw) return j({ ok: false, previa: true, motivo: "nao consegui baixar o HTML desta arte no GHL", template_id: b.templateId });
       const base = raw || ("<div style=\"font:15px/1.5 system-ui,sans-serif;padding:18px\">" + String(texto).replace(/\n/g, "<br>") + "</div>");
       const html = preencher(base, b.nome, texto, b.merge, b.campos);
-      // que tags o template pede e quais delas ficaram sem valor — o aviso mais util da tela
       const tags = [...new Set([...String(base).matchAll(/\{\{\s*([a-zA-Z0-9_.]+)\s*\}\}/g)].map((x) => String(x[1])))];
       const vazias = tags.filter((t) => !String(preencher("{{" + t + "}}", b.nome, texto, b.merge, b.campos)).trim());
       return j({ ok: true, previa: true, arte: !!raw, template_id: b.templateId || null, assunto: preencher(b.assunto || "", b.nome, texto, b.merge, b.campos), html, tags, tags_vazias: vazias });
@@ -351,20 +544,31 @@ Deno.serve(async (req) => {
     else if (canal === "email") { if (!b.email) return j({ ok: false, motivo: "sem email" }); const a = await garantirPorEmail(b.email, b.nome, b.codparc, donoNovo); contactId = a.id; via = a.via; criado = a.criado; }
     else { if (!b.fone) return j({ ok: false, motivo: "sem telefone" }); if (foneFixo(b.fone)) return j({ ok: false, motivo: "telefone fixo (sem WhatsApp)", fixo: true, fone: b.fone }); const a = await garantirPorFone(b.fone, b.nome, b.codparc, donoNovo); contactId = a.id; via = a.via; criado = a.criado; }
     // ---- TRAVA DO PROPRIETARIO (so WhatsApp): o numero de saida e o do dono do contato ----
-    // Vem antes do lookup de proposito: com lookup=true a tela consegue perguntar "por quem isso
-    // sairia?" sem mandar nada.
-    // usar_dono=true: em vez de recusar, manda PELA dona do contato (e o [ASSISTENTE] do texto passa
-    // a ser ela tambem, senao a mensagem sai coerente no numero e incoerente no texto). E o que a
-    // fila usa nas campanhas de cliente. Nas de representante a divergencia e recusada de proposito:
-    // ali ela significa que o CRM esta desalinhado do organograma e a gestao precisa ver.
     let dono: string | null = null;
     let instUsada = instancia;
     if (contactId && canal !== "email" && b.ignorar_dono !== true) dono = await donoDoContato(contactId);
     if (b.lookup) return j({ ok: !!contactId, contactId, via, criado, instancia: instancia || null, dono_crm: dono, dono_divergente: !!(dono && dono !== instancia) });
     if (!texto && !b.templateId && b.so_campos !== true) return j({ ok: false, motivo: "sem texto nem arte" }, 400);
     if (!contactId) return j({ ok: false, motivo: "nao foi possivel achar/criar contato no CRM", email: b.email, fone: b.fone });
-    if (dono && dono !== instancia) {
-      if (b.usar_dono === true) instUsada = dono;
+    // MODO AVISO (v32/v33): so o telefone de fila_config.alerta_fone entra aqui, e a troca de dono
+    // e o ultimo recurso — primeiro tenta mandar pelo proprio dono, se ele estiver de pe.
+    let donoForcado = false; let alertaPeloDono = false;
+    if (b.alerta === true && canal !== "email" && dono !== instancia && instancia) {
+      const alvo = soDigitos(await foneDeAlerta());
+      if (alvo && alvo === soDigitos(b.fone || "")) {
+        if (dono && await instanciaViva(dono)) alertaPeloDono = true;
+        else {
+          const uid = cad?.idDe[instancia];
+          if (uid) {
+            const rr = await ghl("PUT", `/contacts/${contactId}`, { assignedTo: uid });
+            if (rr.ok) { dono = instancia; donoForcado = true; }
+          }
+        }
+      }
+    }
+    const forcarSwitch = b.forcar_switch === true && canal !== "email";
+    if (dono && dono !== instancia && !forcarSwitch) {
+      if (b.usar_dono === true || alertaPeloDono) instUsada = dono;
       else return j({
         ok: false, contactId, via, criado, canal, instancia, dono_crm: dono, dono_divergente: true,
         motivo: "o contato e da " + dono + " no CRM, entao o WhatsApp sairia pelo numero dela e nao pelo da " + instancia + " — texto nao enviado. Ajuste o proprietario no CRM ou mande pela " + dono + ".",
@@ -373,20 +577,17 @@ Deno.serve(async (req) => {
 
     // campos do CRM antes do envio, para o template ter o que imprimir
     const camposGravados = await gravarCampos(contactId, b.campos);
-    // so_campos: grava e para. Serve para conferir o de-para dos campos sem mandar mensagem nenhuma.
     if (b.so_campos === true) return j({ ok: !!camposGravados, contactId, via, criado, campos_gravados: camposGravados, motivo: camposGravados ? undefined : "nenhum campo reconhecido em `campos`" });
 
-    // no WhatsApp o texto chega da tela ja com o [ASSISTENTE] trocado, entao se o envio passou para a
-    // dona do contato o nome escrito no texto tambem precisa mudar — senao a mensagem sai do numero
-    // de uma e assinada por outra.
+    // se o envio passou para a dona do contato, o nome escrito no texto tambem precisa mudar
     let textoUsado = texto; let textoAjustado = false;
     if (instUsada !== instancia && instancia && typeof texto === "string" && texto) {
       const re = new RegExp("(?<![\\p{L}\\p{N}])" + instancia.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}])", "giu");
       if (re.test(texto)) { textoUsado = texto.replace(re, instUsada); textoAjustado = true; }
     }
     const mergeUsado = (instUsada !== instancia && b.merge && typeof b.merge === "object") ? { ...b.merge, instancia: instUsada, assistente: instUsada } : b.merge;
-    const res: any = await enviarMsg(contactId, canal, textoUsado, b.assunto, b.templateId, instUsada || undefined, b.fone, b.nome, mergeUsado, { espera_ms: b.espera_ms, margem_ms: b.margem_ms, exigir_confirmacao: b.exigir_confirmacao, campos: b.campos, checar_entrega: b.checar_entrega, checar_ms: b.checar_ms, anexos: b.anexos });
+    const res: any = await enviarMsg(contactId, canal, textoUsado, b.assunto, b.templateId, instUsada || undefined, b.fone, b.nome, mergeUsado, { espera_ms: b.espera_ms, margem_ms: b.margem_ms, exigir_confirmacao: b.exigir_confirmacao, campos: b.campos, checar_entrega: b.checar_entrega, checar_ms: b.checar_ms, imagens: b.imagens, anexos: b.anexos, conferir_anexo: b.conferir_anexo, switch_inst: forcarSwitch, switch_duplo: b.switch_duplo === true, switch_margem_ms: b.switch_margem_ms });
     const ok = res.status >= 200 && res.status < 300;
-    return j({ ok, contactId, via, criado, canal, instancia: instUsada || null, instancia_pedida: instUsada !== instancia ? instancia : undefined, texto_ajustado: textoAjustado || undefined, campos_gravados: camposGravados || undefined, dono_crm: dono, arte: !!b.templateId, arte_ok: res.arte_ok, motivo: ok ? undefined : (res.recusado || ("GHL " + res.status + ": " + res.body)), bind_nao_confirmado: res.recusado ? true : undefined, instancia_caiu: res.instancia_caiu || undefined, resultado: res, teste: !!b.test });
+    return j({ ok, contactId, via, criado, canal, instancia: instUsada || null, instancia_pedida: instUsada !== instancia ? instancia : undefined, texto_ajustado: textoAjustado || undefined, campos_gravados: camposGravados || undefined, dono_crm: dono, arte: !!b.templateId, arte_ok: res.arte_ok, motivo: ok ? undefined : (res.recusado || ("GHL " + res.status + ": " + res.body)), bind_nao_confirmado: res.recusado ? true : undefined, instancia_caiu: res.instancia_caiu || undefined, numero_sem_whatsapp: res.numero_sem_whatsapp || undefined, erro_rede: res.erro_rede || undefined, pode_retentar: res.pode_retentar || undefined, queda_outra: res.queda_outra || undefined, sinal_outra: res.sinal_outra || undefined, anexo_faltou: res.anexo_faltou || undefined, anexos_confirmados: res.anexos_confirmados, dono_forcado: donoForcado || undefined, switch_pedido: forcarSwitch ? instancia : undefined, switch_aceito: res.switch ? res.switch.aceito : undefined, alerta_pelo_dono: alertaPeloDono || undefined, anexos: (Array.isArray(b.imagens) ? b.imagens.length : 0) || undefined, resultado: res, teste: !!b.test });
   } catch (e) { return j({ ok: false, erro: String(e) }, 500); }
 });
