@@ -3720,3 +3720,48 @@ continua valendo mais do que numero grande suposto.
 gaveteiro do Danilo. Arredondando para baixo (42 + 48) da **R$ 3.134,70, abaixo do minimo de
 R$ 3.500**; para cima (48 + 54) da **R$ 3.549,54**, que passa o minimo e nao chega aos R$ 5.000 do
 desconto. Estoque cobre: gaveteiros com milhares disponiveis, maleta com 153.
+
+### O CNPJ com 12 digitos trava tudo — e os 2 que faltam sao CONTA, nao palpite (18/12)
+
+Lead **1545, Neto Salviano / Casa Neto Salviano**, 64 8155-0141, Planaltina/DF, veio do **anuncio
+META** (tags `whatsapp`, `nina`, `ads` — nao e da landing). O gestor mandou verificar porque "nao
+recebeu o link ja enviou os dados". **Ele enviou quase tudo**: e-mail, CEP, endereco escrito,
+telefone de contato e o ramo. **Faltam os 2 ultimos digitos do CNPJ** — ele escreveu
+`63.111.229 0001`, que sao 12 de 14.
+
+Sem CNPJ a ferramenta `link_pedido` recusa (`link_exige_cnpj`), entao **nunca houve
+`forca_pedir_em`, nunca houve pedido e nunca houve link**. Nao e falha de envio: e falta de dado.
+A coluna `cnpj` esta NULL, e **a Nina fez certo** — pediu os digitos que faltam as 12h02 de SP de
+18/12, com todas as letras ("ele tem 14 ao todo, veio so 63.111.229/0001"). Ele ainda nao respondeu.
+
+**Mas nao e preciso esperar: o digito verificador do CNPJ e deterministico.** `631112290001` da
+**13**, e a Receita confirma que o numero e exatamente a loja dele:
+
+| campo | valor |
+|---|---|
+| CNPJ | **63.111.229/0001-13** |
+| razao social | A. & M. CASAS NETO SALVIANO JESUS LIBERTA LTDA |
+| nome fantasia | **CASAS NETO SALVIANO** |
+| situacao | **ATIVA** (aberta 09/10/2025, micro empresa) |
+| CNAE | 4759-8/99 — varejista de artigos de uso domestico |
+| municipio | PLANALTINA |
+
+Tres conferencias independentes batem: o nome fantasia e o que ele disse, o municipio e o dele, e o
+CNAE e de lojista. **Deduzir o DV so e seguro assim** — a conta sozinha prova que o numero e
+VALIDO, nunca que e DELE (a licao do lead 837: digito verificador valido nao prova que o CNPJ
+existe, e existir nao prova que e o certo).
+
+- **O endereco da Receita e Planaltina/GO e o CEP dele e Planaltina/DF**, e isso esta explicado na
+  propria conversa: *"era em Planaltina de Goias, mas mudamos para o DF"*. O ViaCEP resolve o
+  73340-606 em Quadra 6 Conjunto 6F, Jardim Roriz, Brasilia/DF — exatamente o endereco que ele
+  escreveu. **A Receita tem logradouro preenchido** ("7 MR 12"), entao o gatilho do lead 751 nao
+  deve disparar.
+- **Frete CIF de Brasilia = 9%** (`DF - Capital`), e o CNPJ **nao e cliente** em
+  `AD_VW_COM_CADCLIENTES` — sem trava de representante nem de Clube a esperar.
+- **Destravar e uma linha**: gravar o `cnpj` e marcar `forca_pedir_em = now()`. A `forca-cadastro`
+  abre o pedido e entrega o link na mesma rodada.
+
+**E ele e a TERCEIRA voz sobre o pedido minimo, desta vez com concorrente e numero:** *"o pedido
+muito alto, a PlasUtil 2.000 pelo site 3.000 pelo o representante com a entrega!"* (18/12 13h12
+UTC). Regis e Pauluck foram as duas primeiras. A Nina respondeu certo — *"e minimo de fabrica, nao
+da pra baixar"* — e emendou os 10% acima de R$ 5.000, que e o que ela pode dizer.
