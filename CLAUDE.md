@@ -3648,3 +3648,19 @@ marcar `forca_pedir_em = now()` (sem este ultimo a janela de 36h cala o lead). E
 **A fila nao se esvazia sozinha:** `forca_link_erro` volta a encher a cada poucos dias. Em 18/12
 sobravam tres com pedido VALIDO e erro puramente tecnico — 1535 (Monica, 1734338), 1549 (Israel,
 1734277, **ja cutucado sem ter recebido**) e 1556 (Leticia, 1734047).
+
+**Os tres restantes sairam em 18/12 14h25 UTC**, com ack e `delivered` conferidos um a um na
+conversa. Nos tres a Nina estava com promessa em aberto — Monica *"assim que o mix estiver pronto
+eu te mando"* (07h15 SP), Israel *"ja to montando de novo o mix da Bebely Make"* (09h50), Leticia
+*"to rodando a montagem do seu mix de novo agora"* (17/12 18h41) — e o Israel ja tinha escrito
+**"Nao veio nada"** as 09h47. Link preso nao fica quieto: ele vira promessa repetida.
+
+**E a conversa do Israel trouxe a 2a medicao do `Network error while sending the message`, de novo
+FORA da janela de 12s:** a cutucada saiu 12:45:38 UTC e o erro apareceu **12:46:04 — 26 segundos
+depois**. Com a Erika (18/12 de manha) foram 29s. **Duas de duas ocorrencias chegaram depois dos
+12s do `ENTREGA_CHECK_MS`**, entao na pratica a v36 do `campanhas-enviar` **nao alcanca este sinal**
+pelo caminho normal — ela so o pegaria com `checar_ms` maior na propria chamada. Subir o padrao
+custa os mesmos segundos em TODO envio bem-sucedido e a `forca-cadastro` ja morre em `IDLE_TIMEOUT`
+com lote 3; o ajuste barato e passar `checar_ms` maior so na entrega do link, que e mensagem unica
+e cara. **Decisao do gestor, e ainda nao foi feita.**
+(No Israel o erro foi transitorio: a mensagem apareceu entregue logo depois e ele respondeu.)
