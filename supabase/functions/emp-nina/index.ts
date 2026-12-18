@@ -214,6 +214,11 @@ Deno.serve(async (req) => {
       if (dono && !S(c.assignedTo) && (tipo === "SMS" || tipo === "WhatsApp")) { try { await ghl("PUT", `/contacts/${c.contactId}`, { assignedTo: dono }); } catch { /* */ } }
       const r = await ghl("POST", "/conversations/messages", { type: tipo, contactId: c.contactId, message: texto }, "2021-04-15");
       if (!(r.status >= 200 && r.status < 300)) return { ok: false, motivo: `GHL ${r.status}: ${(await r.text()).slice(0, 200)}` };
+      // O GHL grava a mensagem da Nina com o userId do DONO do contato (a Camila): pelo metadado ela e
+      // indistinguivel da Camila digitando no CRM. O id da mensagem e a unica marca segura - guardamos.
+      const dr = await r.json().catch(() => ({} as any));
+      const msgId = S(dr?.messageId) || S(dr?.message?.id) || S(dr?.id);
+      if (msgId) await sb.from("nina_msg").upsert({ message_id: msgId, conversa_id: String(c.id), contact_id: c.contactId, texto: texto.slice(0, 2000) }, { onConflict: "message_id" });
       if (tipo !== "SMS" && tipo !== "WhatsApp") return { ok: true };
       // aceito nao e entregue: o ZaptosWPP escreve a recusa na conversa 2-8 s depois
       await dorme(Number(P.entrega_check_ms ?? 12000));
@@ -272,6 +277,10 @@ Deno.serve(async (req) => {
       const provEntrada = String((ms.find((x: any) => x?.direction !== "outbound" && x?.conversationProviderId) || {})?.conversationProviderId || "");
       const idsAudio = new Set<string>(ms.filter((m: any) => m?.direction !== "outbound" && anexoAudio(m) && S(m?.id)).slice(-STT_MAX).map((m: any) => String(m.id)));
       const linhas: string[] = []; let ultHumano = 0, ultCliente = 0, ultNina = 0, frase = false;
+      // mensagens que a Nina enviou nesta conversa (id e texto), gravadas no envio
+      const { data: nm } = await sb.from("nina_msg").select("message_id,texto").eq("conversa_id", convId).limit(100);
+      const idsNina = new Set<string>((nm || []).map((x: any) => String(x.message_id)));
+      const txtNina = new Set<string>((nm || []).map((x: any) => norm(x.texto)).filter((x: string) => x.length >= 20));
       for (const m of ms) {
         const tipo = String(m?.messageType || "");
         if (tipo.startsWith("TYPE_ACTIVITY")) continue;
@@ -282,14 +291,16 @@ Deno.serve(async (req) => {
         const quando = m?.dateAdded ? new Date(m.dateAdded).getTime() : 0;
         const doWorkflow = String(m?.source || "").toLowerCase() === "workflow" || (m?.direction === "outbound" && !!t && TXT_AUTO.some((x) => norm(t).includes(x)));
         const userNina = !!NINA_USER && String(m?.userId || "") === NINA_USER;
-        // no modo "ghl" a Nina posta pela API sem userId: so isso e dela. A janela de 3 min em volta de
-        // assumida_em so vale no modo emp-enviar (o eco do Zaptos volta como "app") - no modo ghl ela confundiria
-        // a Camila respondendo pelo celular logo depois da Nina.
-        const daNina = userNina || (!S(m?.userId) && String(m?.source || "") === "api")
+        // Mensagem da Nina: o id esta em nina_msg (o GHL grava com o userId do dono do contato, a Camila, e
+        // por metadado ela e igual a Camila digitando no CRM). Para o que foi enviado antes de nina_msg existir
+        // (18/12): saida pela API ate 60 s antes de assumida_em - a Nina grava assumida_em depois de conferir
+        // a entrega (~12 s). Antes disso a propria mensagem dela contava como "a Camila assumiu" e a calava.
+        const saidaApi = m?.direction === "outbound" && String(m?.source || "") === "api";
+        const daNina = userNina || idsNina.has(String(m?.id || "")) || (saidaApi && !!t && txtNina.has(norm(t)))
+          || (saidaApi && !!ninaEm && !!quando && quando <= ninaEm + 2000 && quando >= ninaEm - 60000)
+          || (!S(m?.userId) && String(m?.source || "") === "api")
           || (ENVIO === "emp-enviar" && !!ninaEm && !!quando && Math.abs(quando - ninaEm) < 180000);
-        const temUser = !!S(m?.userId) && !userNina;
-        const doCelular = !temUser && !!provEntrada && String(m?.conversationProviderId || "") === provEntrada && m?.direction === "outbound" && !daNina;
-        const quem = m?.direction !== "outbound" ? "CLIENTE" : doWorkflow ? "AUTOMATICO" : (temUser || doCelular) ? `EQUIPE (${RESP_NOME})` : daNina ? `${NOME_IA.toUpperCase()} (voce)` : `EQUIPE (${RESP_NOME})`;
+        const quem = m?.direction !== "outbound" ? "CLIENTE" : doWorkflow ? "AUTOMATICO" : daNina ? `${NOME_IA.toUpperCase()} (voce)` : `EQUIPE (${RESP_NOME})`;
         if (m?.direction !== "outbound") { ultCliente = Math.max(ultCliente, quando); if (t && ehTrafego(t)) frase = true; }
         // audio/arquivo da Camila chega sem texto e tambem e ela falando
         else if (quem.startsWith("EQUIPE")) ultHumano = Math.max(ultHumano, quando);
@@ -417,6 +428,7 @@ Deno.serve(async (req) => {
       const minEspera = (agora - ultEntrada) / 60000;
       if (!toque && !soConv && nivel === 2 && minEspera < NIVEL2_MIN) return { nome, decisao: "esperar", motivo: `nivel 1 completo: dou ${NIVEL2_MIN} min para ${RESP_NOME} entrar (passaram ${Math.round(minEspera)})` };
 
+      const origem = doTrafego || pago || h.frase ? "anuncio (Meta)" : "prospeccao / outra origem";
       const fora = contactId ? await foraDoChat(contactId) : [];
       const anuncio = (ficha?.customFields || []).map((x: any) => String(x?.value || "")).filter((v: string) => v.length > 40).slice(0, 2).join(" | ").slice(0, 500);
       const ctx = `\n\nFORA DO CHAT (ultimos ${CTX_DIAS} dias):\n${fora.length ? fora.join("\n") : "nada registrado (isso nao prova que ninguem falou com ele)"}`
@@ -456,7 +468,16 @@ Deno.serve(async (req) => {
         await ghl("POST", `/contacts/${contactId}/notes`, { body: `[${NOME_IA}] PASSAGEM PARA ${RESP_NOME.toUpperCase()}\n${resumoTxt}`.slice(0, 2000) }).catch(() => null);
         const { data: hd } = await sb.from("handoff").insert({ conversa_id: convId, contact_id: contactId, nome, fone, gatilho: S(dec.motivo)?.slice(0, 60) || "qualificado", resumo: resumoTxt, falta: S(dec.falta), prometido_ate: prazo, responsavel_id: RESP_ID || null, ghl_task_id: taskId }).select("id").maybeSingle();
         await sb.from("conversa_estado").update({ humano_ate: new Date(agora + HUMANO_DIAS * 86400000).toISOString(), humano_motivo: `passado para ${RESP_NOME}` }).eq("conversa_id", convId);
-        if (FONES_AVISO.length) await avisarEquipe(`Lead da campanha pronto para ${RESP_NOME} (${EMPRESA}).\n\n${nome || "Contato"}${fone ? " - " + fone : ""}\n${CAMPOS.map((k) => `${k}: ${fx[k] || "-"}`).join("\n")}\n\n${S(dec.resumo) || ""}\n\nA tarefa ja esta no CRM, com ${RESP_NOME}.`.slice(0, 1500));
+        // O aviso diz O QUE e o contato. So e "lead qualificado" quem respondeu o nivel 1; o resto (fornecedor,
+        // "fala com o comprador fulano", quem pediu atendente) vai com o motivo, sem a lista de campos vazios.
+        const qualificado = fichaCompleta(fx, NIVEL1);
+        const preenchidos = CAMPOS.filter((k) => S(fx[k])).map((k) => `${k}: ${fx[k]}`);
+        const SO_QUALIF = S(P.aviso_so_qualificado) === "sim";
+        const cab = qualificado ? `LEAD QUALIFICADO para ${RESP_NOME} (${EMPRESA})` : `Contato passado para ${RESP_NOME} (${EMPRESA}) - NAO e lead qualificado`;
+        const corpoAviso = `${cab}\nOrigem: ${origem}\n\n${nome || "Contato"}${fone ? " - " + fone : ""}\n`
+          + (qualificado ? preenchidos.join("\n") : `Motivo: ${S(dec.motivo) || "-"}${preenchidos.length ? "\nLevantado: " + preenchidos.join(" | ") : ""}`)
+          + `\n\n${S(dec.resumo) || ""}${S(dec.falta) ? "\nProximo passo: " + dec.falta : ""}\n\nA tarefa ja esta no CRM, com ${RESP_NOME}.`;
+        if (FONES_AVISO.length && (qualificado || !SO_QUALIF)) await avisarEquipe(corpoAviso.slice(0, 1500));
         passagem = { id: hd?.id, tarefa: taskId };
       }
       return { ...base, decisao: acao, enviado: true, texto: dec.mensagem, passagem };

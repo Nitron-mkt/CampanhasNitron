@@ -176,3 +176,29 @@ e e-mail), não da campanha. O que mudou:
   → calar; produtor oferecendo fruta → passar para a Camila (a Mood também compra); "vou te passar o
   contato" → pergunta quem cuida das compras.
 - A etiqueta `ads` só vai para quem veio do anúncio (frase ou atribuição paga), não para todo contato novo.
+
+### 18/12/2026 — a Nina se calava com a própria mensagem (corrigido)
+
+Sintoma: avisos de "lead pronto" sem nenhum campo, e quase nenhuma ficha completa. Em 11 dias: 71 conversas,
+30 receberam as perguntas, **0** chegaram ao nível 1 completo; 36 foram marcadas "Camila assumiu".
+
+Causa: o GHL grava a mensagem que a Nina manda pela API com o **userId do dono do contato — a Camila**
+(`TYPE_CUSTOM_SMS`, `source: api`, `userId 0V8Lzu25…`). É exatamente o mesmo metadado da Camila digitando no
+CRM. O código tratava "tem userId" como pessoa da equipe, então, quando o lead respondia às perguntas, a Nina via
+"a Camila falou depois de mim" e calava por 30 dias. Prova: em todas as 30, o horário de "Camila respondeu" é
+o minuto exato do envio da Nina. Um lead do Meta (18/12) respondeu "3 vezes na semana, 2 mil quilos,
+distribuidora" e ficou sem resposta.
+
+Correção:
+- Tabela **`mood.nina_msg`**: o id de cada mensagem que a Nina envia (devolvido pelo GHL no envio). É a única
+  marca segura de "isto é da Nina". Também casa pelo texto enviado.
+- Para mensagens antigas (antes da tabela): saída pela API até 60 s antes de `assumida_em` conta como da Nina.
+- As 30 conversas calada por engano foram liberadas (`humano_motivo = 'liberada 18/12: era a propria Nina'`).
+  Nenhuma foi reaberta à força: a Nina volta a falar quando o lead escrever de novo (ou na varredura de 48 h).
+
+Aviso para a equipe, agora:
+- **"LEAD QUALIFICADO"** só quando volume, frequência e segmento estão respondidos, com os campos.
+- Os demais (fornecedor, "fala com o comprador fulano", quem pediu atendente) chegam como
+  **"Contato passado para Camila — NÃO é lead qualificado"**, com o motivo e o próximo passo, sem a lista de
+  campos vazios. Para receber só os qualificados: `aviso_so_qualificado = sim` em `mood.copiloto_config`.
+- O aviso diz a origem: anúncio (Meta) ou prospecção.
