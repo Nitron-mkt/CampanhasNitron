@@ -4182,3 +4182,51 @@ semana (20/12: 12; 19/12: 48; 18/12: 61). Os 100 sao conversas fora da janela ou
 instancias, e o zero so dizia que **naquele instante** nao havia ninguem elegivel.
 **E a licao dos "137 pendentes" outra vez: numero que explica tudo sozinho merece um controle antes
 de virar diagnostico.** O controle custou uma consulta.
+
+### O minuto do cron 147 foi mudado, e o segundo lojista do 429 esta esperando ha 7h30 (21/12)
+
+Autorizado pelo gestor. `select cron.alter_job(147, schedule := '3-58/5 0,9-23 * * *');` — minutos
+3, 8, 13, 18, 23, 28, 33, 38, 43, 48, 53, 58. Mesma cadencia de 5 em 5, mesma janela de hora.
+
+**Eu ia usar `2-57/5` e isso teria recriado a colisao**: esse padrao cai em 7, 27 e 47, que sao
+exatamente os minutos do `forca-perguntar` (274), movidos para la em 26/11 pelo mesmo motivo. O
+`3-58/5` nao bate com nenhum `*/5`, `*/10`, `*/15`, `*/20`, nem com o 274, nem com o `17 * * * *`
+do `camp-pipeline`. **Ao espalhar um cron, confira os minutos dos que ja foram espalhados antes** —
+senao o conserto de hoje desfaz o de ontem.
+
+**Medido nas duas primeiras rodadas do minuto novo: 3 leads tocados, ZERO 429** — contra 2 leads
+com 429 gravado hoje de manha. **E amostra de duas rodadas**, nao prova de que acabou; o que vale
+conferir amanha e `envio_erro ilike '%429%'` por dia.
+
+### O 429 pegou DOIS lojistas hoje, e o segundo e o caso mais caro
+
+O 1627 destravou sozinho porque ele mandou "?". O **1621** nao teve essa sorte:
+
+| quando (SP) | o que |
+|---|---|
+| 20/12 20:00 | a Nina: *"Com seu CNPJ ja estou montando o mix (...) Ja volto aqui com a resposta"* |
+| 20/12 20:10 | **link entregue**, `delivered`, validade **27/12** |
+| **21/12 08:20:32** | o template de fora (`source: "app"`) pergunta se ele analisou o mix |
+| **21/12 08:20:54** | **o MESMO template de novo, 22 segundos depois** |
+| **08:25:06** | **ele responde**: *"Ainda temos q analisar e nao sei se vamos conseguir ate dia 27/12, pq vamos entrar em recesso"* |
+| 08:30:11 | bind + ack — **e nenhum texto** |
+| 08:30:36 | `envio_erro` = `GHL 429` |
+| — | **silencio ate agora** |
+
+**Tres coisas novas aqui, e nenhuma e o 429:**
+
+1. **Ele respondeu uma pergunta nossa e levou silencio.** Isso e pior do que o 1627, que pedia
+   catalogo: este ja tem o link, ja esta avaliando, e **avisou de um risco de prazo**. A validade
+   vence 27/12 e ele diz que o recesso pode atrapalhar — e ninguem respondeu que **isso nao e
+   problema**, porque orcamento expirado se refaz (provado no Anuar e no Merinaldo em 17/12).
+2. **Sem carimbo, ele deveria ter voltado sozinho e NAO voltou.** O `ultima_msg_id` esta NULL e o
+   `atualizado` parou em 08:30:36 — passados os 120 min de `lead_erro_espera_min` nenhuma rodada o
+   pegou de novo. A soltura existe; o retorno a fila, na pratica, nao aconteceu. **Isso e defeito
+   em aberto e nao e o mesmo do 1627** (la o carimbo prendeu; aqui nao ha carimbo e ele sumiu
+   igual).
+3. **O template de fora saiu DUAS VEZES em 22 segundos, e chamou o lojista pelo nome da RAZAO
+   SOCIAL.** O contato se chama uma coisa e a razao social do MEI e outra — o template usou o nome
+   da razao no primeiro disparo e no segundo saiu `Bom dia !`, sem nome nenhum. **E o caso
+   Beli/Roberta de 18/12 outra vez, agora fora do nosso codigo**: a licao 587 e o rotulo que eu
+   pus na `forca-cutucar` e na `forca-perguntar` nao alcancam o que o CRM dispara. Quem mantem esse
+   template precisa saber disso.
