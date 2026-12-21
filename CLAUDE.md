@@ -4230,3 +4230,21 @@ O 1627 destravou sozinho porque ele mandou "?". O **1621** nao teve essa sorte:
    Beli/Roberta de 18/12 outra vez, agora fora do nosso codigo**: a licao 587 e o rotulo que eu
    pus na `forca-cutucar` e na `forca-perguntar` nao alcancam o que o CRM dispara. Quem mantem esse
    template precisa saber disso.
+
+**O 1621 foi respondido em 21/12, 16h09 SP**, pela instancia da Nina, autorizado pelo gestor. Ack
+as 16:08:54 (bind em 1,9s), texto `status: delivered` as 16:09:15, e nenhuma das quatro linhas de
+falha nos dois minutos seguintes — a espera longa de novo de proposito, pelos 26–29s do erro de
+rede. Mandado com `checar_ms: 45000`.
+
+- **Com acentos**, que e a licao da mensagem de hoje de manha ao 1620. Texto montado em SQL
+  continua sendo texto que chega na tela de alguem.
+- **SEM NOME**, e isso foi escolha: o contato do CRM tem um nome e a razao social do MEI tem outro,
+  e **ele nunca se identificou** nesta conversa. A licao 587 manda usar o nome da loja ou nome
+  nenhum quando a propria pessoa nao escreveu o dela — com dois nomes em conflito, nenhum e a unica
+  saida honesta. Foi exatamente aqui que o template do CRM errou de manha.
+- **A mensagem CRIA UMA PENDENCIA, e ela e humana:** ela diz que, se o acesso vencer no recesso,
+  da para gerar um link novo *"e so me avisar por aqui"*. Isso e verdade (refazer depois de
+  expirado rende 7 dias novos — provado no Anuar, no Merinaldo e no 1300), mas **nao ha automacao
+  que faca**: quem reabre e uma pessoa, com `forca-detalhe?lead=1621` depois de limpar
+  `forca_pedido`/`forca_protocolo`/`forca_link`/`forca_validade`. **Se ele voltar depois de 27/12,
+  alguem tem de executar** — senao isto vira o caso Vania com outro nome.
