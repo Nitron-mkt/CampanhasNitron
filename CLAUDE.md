@@ -4036,3 +4036,77 @@ decisao e dele e foi tomada. Fica so o registro de que **hoje ela improvisa** �
 por disciplina de nao prometer, e a proxima depende disso continuar valendo. Se um dia o assunto
 voltar, o conteudo seria: reconhecer que a Nitron atende SUFRAMA, dizer que a isencao entra na
 NOTA mediante inscricao ativa, e passar ao comercial **sem citar percentual**.
+
+## "SEM E-MAIL" VIROU BECO SEM SAIDA, e o e-mail estava na conversa havia 13 minutos (21/12)
+
+Caso pedido pelo gestor. Lead **1598**, Serranopolis/GO, veio da landing em **19/12**. A conversa
+inteira dura 2h10 de sexta, e o fim dela e uma promessa que faz dois dias que nao se cumpre:
+
+| hora (SP) | o que |
+|---|---|
+| 09:35 | cadastro na landing; card criado no funil |
+| 09:46 | a Nina pede o e-mail (o cadastro chegou sem) |
+| **11:27** | **ela manda o e-mail**, mensagem `inbound`, texto limpo |
+| 11:30 | a Nina: *"Perfeito, recebido! (...) Volto com a resposta aqui num instante"* |
+| 11:33 | ela: **"Estou aguardando"** |
+| **11:40:29** | a `forca-avisar` manda: *"Faltou so o seu e-mail (...) Me manda por aqui"* |
+| **11:40:36** | **7 segundos depois**, a Nina: *"Ja esta tudo rodando, so mais um instante"* |
+| 11:41 | ela: **"Ok. Estou aguardando"** |
+| 11:45 | a Nina: *"So mais um instante, ja ja o link do seu mix chega aqui"* |
+| 12:17 | o card anda para **"Dados completos"** |
+| — | **e nada mais, ate hoje** |
+
+### Tres defeitos, e o terceiro e o que prende o lead para sempre
+
+1. **A `forca-cadastro` passou 13 minutos DEPOIS do e-mail chegar e gravou "nao achei na
+   conversa".** O `emailDaConversa` le as 60 ultimas mensagens, filtra `inbound` e aplica o
+   `RE_EMAIL` — que casa com maiuscula e casaria com aquele endereco. O codigo esta certo; o que
+   falhou foi a LEITURA. E **a funcao nao distingue os dois casos**: `if (!rc.ok) return ""` e
+   `catch { return "" }` devolvem a mesma string vazia de quando realmente nao ha e-mail, e o texto
+   gravado **afirma** ter procurado nos tres lugares.
+   **E a licao de 17/11 e 24/11 pela terceira vez, em funcao diferente:** `sd?.opportunities || []`
+   transformava erro em fato; `conversa()` devolvendo `null` para falha e para ausencia fez o mesmo;
+   agora o `emailDaConversa`. **Busca que volta vazia tem de dizer se foi vazia ou se nao respondeu.**
+   A causa provavel da falha de leitura e a colisao de minuto ja medida em 26/11: **11:40 e minuto
+   redondo**, onde disparam juntos o `copiloto-lead-5min` (147), o `forca-cadastro-5min` (258), o
+   `forca-detalhe-10min` (272) e o `forca-avisar-20min` (261) — quatro funcoes no GHL no mesmo
+   segundo, que e exatamente a receita do `HTTP 429`. **Nao da para provar**: o `net._http_response`
+   nao guarda 19/12. Fica como a explicacao mais plausivel, nao como fato.
+2. **O aviso e a promessa sairam com 7 SEGUNDOS de diferenca, dizendo o contrario um do outro.**
+   "Faltou o seu e-mail" e "ja esta tudo rodando" na mesma tela, no mesmo minuto. Nao e o reenvio
+   contraditorio de 23/11 (la foram 1h27): aqui sao duas maquinas diferentes falando no mesmo
+   segundo, e e a mesma familia da corrida de 20/12 entre a `forca-cadastro` e o `copiloto-lead`.
+3. **O ERRO LOCAL NAO TEM QUEM O REABRA — e esse e o achado estrutural.** A `forca-cadastro` pula
+   quem tem `forca_erro`, entao o e-mail gravado as 11:45 nunca mais foi usado. E a `forca-detalhe`
+   **nao alcanca este caso**: ela so reabre quando um dado mudou em relacao ao `forca_enviado`, e
+   aqui o retrato e **NULL** porque o erro aconteceu ANTES do POST — nao houve chamada, nao houve
+   protocolo, nao houve retrato. **A rede de 23/11 cobre erro da API; erro NOSSO cai fora dela.**
+
+### Quantos estao nesse beco: CINCO, e so UM e mentira
+
+`forca_erro ilike 'sem e-mail%'` devolve 5 leads, todos com `forca_enviado` NULL:
+
+| lead | tem e-mail hoje? | ja escreveu? |
+|---|---|---|
+| **1598** (19/12) | **SIM** — o erro e falso ha dois dias | sim, mandou o e-mail |
+| 1564 (17/12) | nao | **nunca escreveu**, e nem tem contato no CRM |
+| 666 (09/11) · 659 (07/11) · 650 (06/11) | nao | **nunca escreveram uma linha** |
+
+Ou seja: **nos outros quatro o erro e VERDADE** — sao cadastros da landing que nunca conversaram,
+entao nao ha e-mail em conversa que nao existe. So o 1598 esta preso por um motivo que deixou de
+valer. **Isso e o controle que impede o alarme falso:** o beco existe, mas hoje ele aprisiona um,
+nao cinco.
+
+### O conserto de cada camada
+
+- **Para o lead 1598, agora:** limpar `forca_erro` e marcar `forca_pedir_em = now()` (sem este
+  ultimo a janela de 36h cala um lead de 19/12). Nao usar a `forca-detalhe` — nao ha protocolo para
+  consultar nem retrato para comparar; e so a coluna. A `forca-cadastro` abre o pedido e entrega o
+  link na rodada seguinte.
+- **Durável, em duas linhas:** o `emailDaConversa` devolver `{erro}` em vez de `""` quando o GHL nao
+  responde, e a `forca-cadastro` **nao gravar `forca_erro` nesse caso** — lead que nao pode ser lido
+  tem de voltar para a fila, nao sair dela. Enquanto isso nao existe, toda falha de leitura num
+  minuto cheio pode prender um lojista de vez.
+- **E o `forca_erro` local merece um varredor**, como o `forca_link_erro` ja merece: a coluna enche
+  sozinha e nada a esvazia. O atalho barato ja esta provado — `forca_erro ilike 'sem e-mail%'`
+  cruzado com `email is not null` acha o caso em uma consulta.
