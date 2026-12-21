@@ -4110,3 +4110,30 @@ nao cinco.
 - **E o `forca_erro` local merece um varredor**, como o `forca_link_erro` ja merece: a coluna enche
   sozinha e nada a esvazia. O atalho barato ja esta provado — `forca_erro ilike 'sem e-mail%'`
   cruzado com `email is not null` acha o caso em uma consulta.
+
+### Destravado em 21/12 — e a API casa por CNPJ, nao por lead
+
+`forca_erro = null` + `forca_pedir_em = now()` as 14h18:57 SP. A rodada seguinte do cron 258 abriu
+o pedido as 14h20:06 e entregou o link as 14h20:14 — **96 segundos** do UPDATE ao link na mao dela.
+Entrega conferida na conversa: ack `[System]: Contact Instance Updated!` as 14h20:17, texto
+`status: delivered` as 14h20:39, e **nenhuma das quatro linhas de falha** sete minutos depois.
+Ela tinha escrito "Ok. Estou aguardando" **dois dias e tres horas** antes.
+
+**O numero do pedido entregou o resto da historia, e so por ser BAIXO demais.** Os pedidos abertos
+nesta semana estao em 1734xxx–1736xxx; este voltou **1730635**, de ~13/12. Medindo: a mesma loja
+tem **DOIS leads, com DOIS telefones e DOIS contatos no CRM** — um de 13/12, que veio do organico,
+e o de 19/12, que veio da landing. Mesmo CNPJ, mesmo e-mail.
+
+- **A API do Forca casa o orcamento por CNPJ, nao por lead.** O POST de hoje, que era o PRIMEIRO
+  desse lead, devolveu o orcamento que ja existia do outro — e **renovou a validade** (20/12 →
+  26/12) porque o anterior tinha expirado. Isso completa a regra de 16/12: refazer so renova
+  depois de expirado, **e quando o CNPJ ja tem orcamento volta o MESMO numero, nao um novo**. Ali
+  o numero mudou (1727078 → 1733801) porque eu havia limpado `forca_pedido`; aqui nao havia o que
+  limpar.
+- **Ela ja tinha recebido o link em 13/12 — no OUTRO numero.** Ou seja, nao estava no escuro: o
+  acesso foi entregue, venceu em 20/12, e ela voltou pela landing com outro telefone. No contato
+  novo a Nina nao tinha como saber disso, porque o historico mora no contato antigo.
+- **Dois contatos para a mesma loja quebram toda contagem por lead.** A reabordagem ja tinha
+  perguntado ao lead velho em 14/12; o lead novo nasceu com a fila zerada. O dedupe por CNPJ da
+  `forca-perguntar` existe exatamente para isso e cobre a pergunta — mas o link, a cutucada e o
+  funil continuam contando por lead.
