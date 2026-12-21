@@ -3897,3 +3897,19 @@ e uma mensagem que cumpre a promessa e aponta o link que ja esta na conversa del
 **O conserto durável e o mesmo ja proposto e ainda nao feito:** o toque de seguimento e o prompt
 lerem `forca_link_em`. Enquanto nao lerem, todo lead da landing corre o risco de ouvir a Nina
 oferecer o que ele ja tem na mao.
+
+**A mensagem que cumpre a promessa saiu em 21/12 (domingo), autorizada pelo gestor**, pela
+instancia da Nina, apontando o link que ja estava na conversa. Entrega conferida: ack
+`[System]: Contact Instance Updated!` as 11:47:45 (bind confirmado em 1,9s), texto as 11:48:06 com
+`status: delivered`, e **nenhuma das quatro linhas de falha** nos tres minutos seguintes — a espera
+longa e de proposito, porque as duas ocorrencias medidas do `Network error while sending the
+message` chegaram aos 26s e 29s, fora da janela de 12s do `ENTREGA_CHECK_MS`. Pedido **nao** foi
+refeito: refazer so renova validade depois de expirado.
+
+**E a mensagem saiu SEM ACENTO, por reflexo meu de montar o texto em SQL.** "ja esta montado",
+"organizacao", "preco", "regiao", "sabado" — enquanto a mensagem da Nina logo acima, na mesma
+conversa, tem todos os acentos. Nao muda o sentido e nao justifica uma segunda mensagem (a regra de
+23/11: reenvio na mesma tela parece correcao de si mesmo), mas o lojista ve a diferenca. **Texto
+montado a mao em `jsonb_build_object` e texto que chega na tela de alguem, nao log** — e a mesma
+licao do texto de reserva da `forca-perguntar`, que precisou ganhar acento depois de sair de
+verdade. Escrever sem acento e seguro em nome de coluna e em log; em corpo de mensagem, nao.
