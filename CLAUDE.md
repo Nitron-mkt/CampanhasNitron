@@ -4031,7 +4031,8 @@ A **Roberta assumiu as 10h42** (*"aqui na Nitron trabalhamos com SUFRAMA (...) v
 cadastro ativo na SUFRAMA?"* e *"vou verificar os descontos e ja te retorno"*) — entao o caso esta
 com humano, que e exatamente onde ele tem de estar.
 
-**O que falta, e e decisao do gestor:** uma licao dando a ela resposta padrao para SUFRAMA
-(reconhecer que a Nitron atende, dizer que a isencao entra na NOTA mediante inscricao ativa, e
-passar ao comercial **sem citar percentual**). Hoje ela improvisa — acertou desta vez, e a proxima
-depende de sorte. A licao entra sem deploy.
+**Propus uma licao de SUFRAMA para a Nina e o gestor disse NAO** (21/12). Nao insistir: a
+decisao e dele e foi tomada. Fica so o registro de que **hoje ela improvisa** — acertou neste caso
+por disciplina de nao prometer, e a proxima depende disso continuar valendo. Se um dia o assunto
+voltar, o conteudo seria: reconhecer que a Nitron atende SUFRAMA, dizer que a isencao entra na
+NOTA mediante inscricao ativa, e passar ao comercial **sem citar percentual**.
