@@ -3913,3 +3913,48 @@ conversa, tem todos os acentos. Nao muda o sentido e nao justifica uma segunda m
 montado a mao em `jsonb_build_object` e texto que chega na tela de alguem, nao log** — e a mesma
 licao do texto de reserva da `forca-perguntar`, que precisou ganhar acento depois de sair de
 verdade. Escrever sem acento e seguro em nome de coluna e em log; em corpo de mensagem, nao.
+
+## A REATIVACAO JA ESTA EM PRODUCAO DIARIA, e o registro dizia que nao (21/12)
+
+Pedido do gestor: *"pedir para Nina reiniciar uma conversa com os contatos que nao responderam
+sabado 19/12 e domingo 20/12, tem muitos que nao interagiram com ela"*. Antes de montar qualquer
+disparo, medi — e o que apareceu foi uma maquina que este arquivo dava como desligada.
+
+**Existe o cron `nina-reativa-onda2` (jobid 248), ATIVO**, `*/4 12-18 * * 1-6` — de 4 em 4 minutos,
+**9h as 15h de SP, segunda a sabado**. Este arquivo dizia, desde 03/11, que o cron da reativacao
+tinha sido removido e que *"`reativa_ativo` continua `sim` e sem cron nada sai sozinho"*. **Isso
+deixou de ser verdade em algum momento e ninguem registrou** — e a chave `reativa_max_dias` tambem
+foi de 7 para **60**, ou seja, a faixa autorizada em 03/11 ("os 96 mais quentes") virou dois meses.
+
+Estado medido em 21/12 de manha: **1.187 leads ja reativados no total**, 244 na fila, e **16
+mensagens entre 09h00 e 09h13 de hoje**, com a rodada seguindo ate as 15h. E o terceiro caso da
+mesma familia (`nitronmob-nina-10min` jobid 196 e os tres crons do recrutamento): **cron ativo que
+nao esta em lugar nenhum da documentacao**. Antes de propor rotina nova, listar `cron.job`.
+
+### O publico que ele descreveu e exatamente o que a trava de 48h segura
+
+No fim de semana **47 leads** receberam mensagem nossa: 26 reativacoes e 1 cutucada no sabado, 12
+reabordagens, 7 links no sabado e 5 no domingo. Desses, **29 tem link entregue e pedido aberto** e
+**7 nunca escreveram uma linha**.
+
+**Mas eles nao entram na fila de hoje**, e a razao e a trava certa: `reativa_silencio_h` = 48h conta
+de `atualizado`, entao quem foi tocado no sabado so abre hoje a noite e quem foi tocado no domingo
+abre amanha. Sao **84 leads presos pelo silencio** hoje de manha. A fila de 244 que esta andando e
+de gente parada ha mais tempo — nao e esse grupo.
+
+**E 26 dos 47 JA RECEBERAM a reativacao no proprio sabado.** O teto da `nina-reativa` e **uma por
+lead**, de proposito. Mandar outra hoje seria a segunda mensagem espontanea em dois dias, que e
+exatamente a forma do toque duplicado de 28/10 e de 24/11 — e o teto de espontaneas conta na
+conversa do CRM justamente para isso.
+
+### EU TROQUEI OS DIAS DA SEMANA, E O ERRO FOI PARA A TELA DO LOJISTA
+
+**19/12 foi sabado, 20/12 foi domingo e hoje 21/12 e segunda** — o gestor escreveu certo e eu e que
+vinha chamando o dia 20 de sabado desde ontem. O registro do lead 1620 diz "16 minutos de sabado" e
+esta errado: a conversa dele foi **domingo**. Pior: a mensagem que saiu para ele hoje as 11h48 diz
+*"naquele link que te mandei sabado"*, e o link foi entregue no **domingo**.
+
+Nao justifica uma segunda mensagem (a regra de 23/11), e um lojista provavelmente nem repara. Mas e
+a mesma doenca de 16/09 em escala minima: **numero ou data na boca da Nina sem conta atras**. O
+`haDias()` existe no `copiloto-repasse` exatamente porque escrever "ha dois dias" a mao erra.
+**Quando a data entrar num texto que vai para fora, calcule-a — nao a escreva de cabeca.**
