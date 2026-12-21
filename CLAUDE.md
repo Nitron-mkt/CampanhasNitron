@@ -3853,3 +3853,47 @@ das quatro linhas de falha. **Do "cadastro alterado" ao link na mao dela: 13 min
   Chamei o `pg_net` com o nome errado e o `'Bearer ' || null` virou NULL — o `jsonb_build_object`
   manda o header vazio e a funcao responde `401 UNAUTHORIZED_NO_AUTH_HEADER`. Nao e a funcao: e o
   header que nao existiu. `select name from vault.decrypted_secrets` antes de montar a chamada.
+
+## A Nina pediu um dado que ja tinhamos e prometeu um mix ja entregue (lead 1620, 20/12)
+
+O gestor apontou um contato com quem a Nina *"ficou devendo uma resposta"*. Ficou mesmo, e a
+conversa inteira cabe em 16 minutos de sabado. Lead **1620**, supermercado/mercearia no interior
+do CE, vindo da landing Nitron Direto:
+
+| hora (SP) | o que |
+|---|---|
+| 16:44 | o lead chega pela landing, com CNPJ, CEP, e-mail e ramo ja preenchidos |
+| **16:50:38** | a `forca-cadastro` **ENTREGA O LINK** (pedido 1736197, validade 27/12), `status: delivered` |
+| **16:50:42** | **4 segundos depois**, o `copiloto-lead` manda: *"Pra eu ja montar sua lista com os precos certinhos, so preciso do seu e-mail"* |
+| 16:56 | ele responde com o e-mail |
+| 17:00:45 | a Nina: *"Com seu CNPJ ja estou montando o mix certo pra sua loja (...) **Ja volto com a resposta por aqui**"* |
+| 17:17 | o `camp-pipeline` move o card para **"Link entregue"** |
+| — | **e nunca mais nada** |
+
+**Sao DOIS defeitos em sequencia, e o segundo e o que o gestor viu.**
+
+1. **O e-mail ja era nosso quando ela o pediu.** `email_origem = "contato do CRM"` — a ponte da
+   landing gravou o endereco as 16:44, e foi com ele que a `forca-cadastro` abriu o pedido as
+   16:50. Ou seja, o dado foi pedido **seis minutos depois de ja ter sido usado**. E a licao do
+   Cassio por outra porta: o `jaSei` nao conta ao modelo o que ja esta na linha do lead.
+2. **"Ja volto com a resposta" nao tinha maquina atras.** O `link_pedido` marcou
+   `forca_pedir_em` as 17:00:17, mas a `forca-cadastro` **pula quem ja tem `forca_pedido`** — e
+   nao existe reenvio de link neste fluxo (a licao da Vania, 26/11). A promessa morreu ali.
+
+**A corrida e nova e vale guardar:** em lead da landing as duas maquinas falam quase juntas. A
+`forca-cadastro` (cron 258) entrega o link e o `copiloto-lead` (cron 147) responde a mensagem de
+abertura na mesma janela de segundos — **nenhuma das duas sabe o que a outra acabou de mandar**.
+Com 4 segundos de diferenca o lojista recebeu o acesso e, logo abaixo, um pedido de dado para
+"montar a lista" que ele ja tinha recebido.
+
+**E nada o resgata sozinho**, por tres travas que estao certas uma a uma: a ultima mensagem e
+NOSSA (entao o `copiloto-lead` nao tem o que responder), o toque de seguimento nao fala sabado
+depois das 13h nem domingo (`foraHorarioComercial()`), e a `forca-cutucar` e a `forca-perguntar`
+perguntam *"conseguiu abrir?"*, nao *"aqui esta o que eu prometi"*.
+
+**O link esta VIVO** (`delivered`, validade 27/12), entao o conserto para ele nao e refazer pedido:
+e uma mensagem que cumpre a promessa e aponta o link que ja esta na conversa dele.
+
+**O conserto durável e o mesmo ja proposto e ainda nao feito:** o toque de seguimento e o prompt
+lerem `forca_link_em`. Enquanto nao lerem, todo lead da landing corre o risco de ouvir a Nina
+oferecer o que ele ja tem na mao.
