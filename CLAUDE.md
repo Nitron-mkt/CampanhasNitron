@@ -4137,3 +4137,48 @@ e o de 19/12, que veio da landing. Mesmo CNPJ, mesmo e-mail.
   perguntado ao lead velho em 14/12; o lead novo nasceu com a fila zerada. O dedupe por CNPJ da
   `forca-perguntar` existe exatamente para isso e cobre a pergunta — mas o link, a cutucada e o
   funil continuam contando por lead.
+
+## O `HTTP 429` tambem derruba a NINA, e agora ha prova gravada (21/12)
+
+Lead **1627**, do anuncio META, chegou 20/12 a noite. Ele pediu com todas as letras
+*"Gostaria de ter acesso ao catalogo e tabela de precos"* as **08h35 SP** e ficou **sete horas**
+sem resposta. A conversa, em ordem:
+
+| hora (SP) | o que |
+|---|---|
+| 06:01 | a Nina abre: *"que bom que voce viu nosso video la no Instagram (...) que tipo de loja voce tem?"* — `delivered` |
+| 08:18 | a **Roberta** entra a mao (`source: "app"`, o template com emoji) |
+| 08:35 | ele: **"Gostaria de ter acesso ao catalogo e tabela de precos"** |
+| **08:40:09** | sai o `#contact_instance:Nina`, ack as 08:40:10 — **e nenhum texto** |
+| **08:40:31** | `copiloto_lead.envio_erro` = **`GHL 429: {"statusCode":429,"message":"Too Many Requests"}`** |
+| 15:30 | ele cobra: **"?"** |
+| 15:35:51 | a Nina responde de verdade, `delivered` |
+
+**O 429 das 08h40 e 11h40 UTC — minuto redondo.** E a colisao medida em 26/11, agora apanhada
+numa funcao diferente: nos minutos multiplos de 5 disparam juntos o `copiloto-lead-5min` (147), o
+`forca-cadastro-5min` (258), o `forca-detalhe-10min` (272) e, nos multiplos de 20, o
+`forca-avisar-20min` (261) e o `forca-perguntar` — mais o resto. Ali a cota do GHL acaba.
+**E isso eleva a hipotese do lead 1598 (19/12):** la o `emailDaConversa` falhou e gravou "nao achei
+na conversa" tambem as **11:40 UTC**, e eu registrei a colisao como "explicacao plausivel, nao
+fato" porque o `net._http_response` nao guardava o dia. Dois dias diferentes, o mesmo minuto, e
+agora um deles com o 429 gravado em coluna.
+
+**O que custou as 7 horas nao foi o 429 — foi o carimbo.** O `ultima_msg_id` e gravado quando ela
+MONTA a resposta, e a soltura em recusa tecnica (a correcao de 06/11, publicada em 18/11) nao
+devolveu este lead a fila: passados os 120 min de `lead_erro_espera_min` ele nao voltou. **Quem o
+destravou foi o proprio lojista**, mandando "?" — uma mensagem com `id` novo, que o carimbo velho
+nao cobria. Sem esse "?" ele seguiria em silencio.
+
+**O conserto barato e o mesmo de 26/11, e e so o minuto do cron:** tirar o 147 dos multiplos de 5
+(`2-57/5 0,9-23 * * *`) o separa do 258, do 272, do 260 e do 261. Nao muda o que e enviado nem para
+quem; custa ate 2 minutos de atraso na resposta e se desfaz com uma chamada. **Decisao do gestor.**
+
+### E o alarme que eu quase dei: `da_instancia_na_janela: 0` NAO era parada geral
+
+A previa do `copiloto-lead` devolveu `inbound_sem_resposta: 100` e **`da_instancia_na_janela: 0`**
+em duas rodadas, minutos diferentes. Lido sozinho, parecia a Nina ter parado de atender todo mundo.
+**Nao era**: medido na tabela, hoje ela tocou **107 leads, 89 com carimbo** — o maior volume da
+semana (20/12: 12; 19/12: 48; 18/12: 61). Os 100 sao conversas fora da janela ou de outras
+instancias, e o zero so dizia que **naquele instante** nao havia ninguem elegivel.
+**E a licao dos "137 pendentes" outra vez: numero que explica tudo sozinho merece um controle antes
+de virar diagnostico.** O controle custou uma consulta.
