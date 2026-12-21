@@ -3958,3 +3958,80 @@ Nao justifica uma segunda mensagem (a regra de 23/11), e um lojista provavelment
 a mesma doenca de 16/09 em escala minima: **numero ou data na boca da Nina sem conta atras**. O
 `haDias()` existe no `copiloto-repasse` exatamente porque escrever "ha dois dias" a mao erra.
 **Quando a data entrar num texto que vai para fora, calcule-a — nao a escreva de cabeca.**
+
+## SUFRAMA: o fluxo inteiro NAO SABE o que e isso, e o beneficio vale 6,5% medidos (21/12)
+
+Pergunta do gestor sobre um lead de **Macapa/AP** (lead 1609, veio da landing pelo Google):
+*"tem o beneficio suframa, referente ao link de vendas, como fica esse caso? voce ja gera um link
+com esse desconto de beneficiario?"*
+
+**NAO, e nao ha como gerar — por tres motivos independentes, todos medidos:**
+
+1. **A palavra SUFRAMA nao existe em lugar nenhum do projeto.** Zero ocorrencias no repositorio
+   (grep recursivo), zero em `copiloto_config`, zero nas licoes da Nina. Nao ha chave, percentual
+   nem regra. As quatro licoes que falam de IPI (560, 565, 566, 576) sao sobre **como consultar o
+   Sankhya**, nao sobre o que dizer ao lojista.
+2. **A API do Forca nao tem campo para isso.** O corpo aceito continua `cnpj, contato, email,
+   whatsapp` + `entrega{cep, numero, complemento}` — nao ha inscricao SUFRAMA nem regime fiscal. E
+   mandar assim mesmo nao resolve: a sonda de 23/11 provou que **a API aceita campo extra em
+   silencio e o descarta** (o controle `zzz_campo_que_nao_existe` passou).
+3. **SUFRAMA nao e desconto, e regime fiscal.** Isencao de IPI — e, conforme o caso, ICMS e
+   PIS/COFINS — muda a NOTA, nao o preco de tabela, e depende de inscricao ativa e da internacao
+   comprovada da mercadoria. Nao e um `~F<perc>` que se pendura no link: e TOP fiscal + cadastro
+   no ERP, e quem faz isso e pessoa.
+
+### O tamanho do beneficio, medido — e por que ele NAO aparece na tela
+
+`AD_VW_COM_CADPRODUTOS`, produtos ativos: **2.682 com `PERC_IPI` = 6,5%**, 730 com zero, e 7 casos
+soltos (9,75 · 15 · 1,3). Ou seja, **a isencao de IPI vale 6,5% na esmagadora maioria da linha** —
+e dinheiro de verdade, nao detalhe.
+
+**Mas ela nao muda o preco do link, e isso e estrutural:** o preco de tabela e sem IPI (a propria
+view diz `FATURAMENTO_ITEM` = valor do item **sem IPI/ST**, enquanto `VALOR_NOTA` = total **com**
+IPI/ST/frete). O IPI e somado no faturamento. Logo **a tela esta certa como esta**, e o beneficio
+aparece depois, na nota. Dizer ao lojista que "o link ja vem com o desconto" seria falso nos dois
+sentidos: nao vem, e nao e ali que ele entra.
+
+### A Nitron ATENDE Zona Franca, e com volume
+
+Ultimos 12 meses, clientes PJ de **AM, AP, RR, AC e RO**: dezenas de notas pelas TOPs **3200,
+3213, 3214, 3218, 3246 e 3247**, quase todas a prazo longo (30-40-50…120 dias, 60-90-120). So no
+AP ha uma nota de **R$ 222.024,30**. Entao "trabalhamos com SUFRAMA" — o que a Roberta respondeu ao
+lojista — **e verdade e tem lastro**.
+
+**O que NAO da para ver deste perfil, e e preciso dizer em vez de supor:** qual dessas TOPs e a de
+Zona Franca. A descricao da TOP nao esta em nenhuma view liberada (so a de DEVOLUCOES tem
+`TOP_DESCRICAO`), e a **inscricao SUFRAMA do cliente mora na `TGFPAR`**, que este perfil nao
+alcanca. Para medir isso direito falta uma coluna na `AD_VW_COM_CADCLIENTES` (inscricao SUFRAMA) ou
+uma view de TOPs — pergunta para o TI, nao teste nosso.
+
+### Dois numeros da praca dele que ninguem olhou, e um deles conflita com o que a Nina fala
+
+| | |
+|---|---|
+| frete CIF de Macapa (`AP - CAPITAL`) | **15%** — o patamar mais alto da tabela |
+| **venda minima CIF da regiao** | **R$ 5.000** |
+
+**O minimo CIF da praca dele e R$ 5.000, e a Nina anuncia R$ 3.500 para todo mundo** (ordem do
+gestor em 26/10, e a `venda_min_cif` ficou como dado, nao como regra de conversa). Ele perguntou
+exatamente *"para pedido minimo tem desconto?"* e ouviu os 3.500. Nao e erro da Nina — e a regra
+em vigor —, mas e um lojista do Norte montando pedido contra um minimo que a regiao dele pode nao
+aceitar. **Decisao do gestor.**
+
+### A Nina fez CERTO, e isso e o contrario do caso de 27/11
+
+Quando ele escreveu *"temos o beneficio suframa somos isentos de IPI e descontos"*, ela respondeu:
+*"Ja registrei aqui o seu beneficio de Suframa, isencao de IPI e desconto — isso e condicao
+especial que o vendedor confirma certinho com voce, ja encaminhei junto com seu caso."* Ela **nao
+prometeu aplicar**, nao inventou percentual, e gravou no `resumo` do lead. No boleto faturado que
+ele pediu em seguida, repetiu a regra certa (a vista ou 6x no cartao na primeira compra, licao de
+26/10). **Sem lição nenhuma sobre SUFRAMA, ela acertou por disciplina de nao prometer.**
+
+A **Roberta assumiu as 10h42** (*"aqui na Nitron trabalhamos com SUFRAMA (...) voce ja possui
+cadastro ativo na SUFRAMA?"* e *"vou verificar os descontos e ja te retorno"*) — entao o caso esta
+com humano, que e exatamente onde ele tem de estar.
+
+**O que falta, e e decisao do gestor:** uma licao dando a ela resposta padrao para SUFRAMA
+(reconhecer que a Nitron atende, dizer que a isencao entra na NOTA mediante inscricao ativa, e
+passar ao comercial **sem citar percentual**). Hoje ela improvisa — acertou desta vez, e a proxima
+depende de sorte. A licao entra sem deploy.
