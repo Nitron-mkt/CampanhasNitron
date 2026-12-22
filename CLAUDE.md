@@ -4248,3 +4248,45 @@ rede. Mandado com `checar_ms: 45000`.
   que faca**: quem reabre e uma pessoa, com `forca-detalhe?lead=1621` depois de limpar
   `forca_pedido`/`forca_protocolo`/`forca_link`/`forca_validade`. **Se ele voltar depois de 27/12,
   alguem tem de executar** — senao isto vira o caso Vania com outro nome.
+
+## REABRIR a fila do fim de semana exigiu SOLTAR TETO A MAO — nao havia via automatica (22/12)
+
+Ordem do gestor, repetida de 21/12 e agora explicita: *"manda um comando para a Nina entrar em
+contato novamente com o pessoal de sabado e domingo ate os que nao responderam mais entre sabado e
+domingo"*.
+
+**O obstaculo nao era a janela de 48h — era o TETO DE UMA MENSAGEM POR LEAD, e ele ja estava
+gasto.** Medido: 51 leads tocados em 19 e 20/12, dos quais **7 responderam** (nao se mexe) e 44
+nao. Desses 44, **um** tinha via automatica livre; os outros 43 ja tinham usado o teto da maquina
+que os alcanca.
+
+| grupo | quantos | o que ja tinham usado | o que os alcanca |
+|---|---|---|---|
+| com link, ja reabordados | 25 | `forca_perg_vezes` = 1 (teto `forca_perg_max`) | `forca-perguntar` |
+| sem link, ja reativados | 18 | `reativa_em` preenchido | `nina-reativa` |
+| livre | 1 | nada | ja entrava sozinho |
+
+**As duas filtram por campo diferente, e so o codigo diz qual** (conferido antes de mexer, nao
+suposto): a `forca-perguntar` corta em `forca_perg_vezes=lt.<max>` e **exige `forca_link_em` nao
+nulo** — por isso ela nao alcanca os 18 sem link; a `nina-reativa` corta em `.is("reativa_em",
+null)`. Entao reabrir e zerar **`forca_perg_vezes`** num grupo e **`reativa_em`** no outro.
+
+- **Zerar `forca_perg_vezes` preserva o historico**; zerar `reativa_em` APAGA a data. Por isso o
+  comando de reversao, com as 18 datas originais, foi gravado ANTES em
+  `/tmp/claude-0/s/432931926489/scratchpad/reverter-reabertura-22-12.sql`. **Marca que e filtro e
+  historico ao mesmo tempo nao se limpa sem copia.**
+- **A guarda `forca_perg_resp_em is null` tirou 2 dos 25** (1444 e 1511): quem ja respondeu alguma
+  vez nao pode levar de novo um "por que voce nao fechou?". Foram 23, nao 25.
+- **As travas de CARGA ficaram todas de pe**, e e isso que torna a reabertura segura: silencio de
+  24h/48h, horario, teto de 2 espontaneas e 3 nossas em 24h **contado na conversa do CRM**, lote 3,
+  dedupe por CNPJ e o `forca_perg_pular`. Conferido na previa logo depois: o 689 (o unico da coorte
+  que ja comprou) foi pulado por estar na lista, e os candidatos que passaram vinham com
+  `espontaneas_24h: 0` e `nossas_24h: 0`.
+- **Previa depois de soltar:** `forca-perguntar` com **26 candidatos** (era residual) e
+  `nina-reativa` com a fila em **367** e 27 na faixa. Quem drena sao os crons 274 e 248 — nao houve
+  disparo manual.
+- **O volume nao e anormal:** a reativacao ja vinha mandando 8 a 44 por dia (41 em 21/12, 11 hoje
+  antes disto). Os 18 entram nesse ritmo em vez de somar uma onda.
+
+**A leitura de 21/12 continua certa e nao se contradiz:** a janela de 48h segurava **aquele grupo**,
+nao a fila inteira — a maquina estava rodando normalmente o tempo todo para outros leads.
