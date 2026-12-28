@@ -4527,3 +4527,38 @@ vai recusar de novo.
 **Entao o caminho para os cinco tem duas pernas, e so a primeira e nossa:** trocar a mensagem
 (codigo) e, para quem confirmar o numero, concluir o cadastro **a mao no Sankhya** — que e o mesmo
 caminho humano dos barrados na Inscricao Estadual.
+
+### O lojista CONFIRMOU em 63 segundos, e a hipotese do CNPJ novo esta provada (28/12)
+
+Ordem do gestor ao autorizar a mensagem: *"envie a mensagem, mas nao tire a 'culpa e nossa'"*.
+**Ele estava certo, e a razao fica registrada:** mesmo sendo o CNPJ dele que a Receita nao
+reconhece, a falha **nao e dele** — ele digitou o numero certo da propria empresa. Quem nao
+consegue ler e a nossa consulta. Entao o texto manteve *"continua travado aqui do nosso lado — nao
+e nada que voce tenha feito errado"* e so acrescentou a pergunta que **so ele** pode responder.
+
+Mensagem entregue 17:15:45 UTC (`delivered`, ack as 17:15:24, nenhuma das quatro linhas de falha).
+**Resposta dele as 17:16:48 — 63 segundos depois:**
+
+> *"Eu abri ele a menos de uma mes, e esse CNPJ"*
+
+**Isso fecha o padrao do prefixo 70 com a palavra do proprio lojista.** As quatro conferencias
+tecnicas diziam "bem formado e inexistente nas bases"; a quinta, que nenhuma API da, veio dele:
+**empresa aberta ha menos de um mes**. A leitura que eu tinha registrado como "explicacao mais
+provavel, nao fato" passou a ter confirmacao direta no caso que a originou.
+
+**A licao de redacao que o gestor ensinou aqui:** "a culpa e nossa" e "preciso que voce confirme um
+dado" **nao sao excludentes**. O texto velho errava por parar na primeira metade — dizia que estava
+com a equipe e nao pedia nada, entao o lojista nao tinha o que fazer. O texto novo mantem a
+responsabilidade **e** abre a unica porta que existe. Resposta em 63 segundos, depois de 4 dias de
+silencio, e a medida disso.
+
+**O dado foi gravado no `resumo` do lead** (a licao 445 aplicada a mim): confirmacao dele, a data,
+o que ja foi tentado e o caminho que resta. Sem isso a confirmacao morreria na conversa.
+
+**O que resta e humano e e no Sankhya:** criar o cadastro do parceiro a mao, porque a API recusa
+criar o que a Receita nao confirma. Feito isso, `forca-detalhe?lead=1706` (resta **1** tentativa do
+teto) reabre e o link sai sozinho na rodada seguinte — o mesmo caminho dos barrados na Inscricao
+Estadual.
+
+**E os outros quatro do prefixo 70 continuam com a mensagem errada**, porque o conserto do
+classificador (`RE_CNPJ_NAO` casar `receitaws`) nao foi feito — segue como decisao do gestor.
