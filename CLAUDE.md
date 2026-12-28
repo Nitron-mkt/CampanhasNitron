@@ -4290,3 +4290,77 @@ null)`. Entao reabrir e zerar **`forca_perg_vezes`** num grupo e **`reativa_em`*
 
 **A leitura de 21/12 continua certa e nao se contradiz:** a janela de 48h segurava **aquele grupo**,
 nao a fila inteira — a maquina estava rodando normalmente o tempo todo para outros leads.
+
+## A ATIVIDADE DE FUNIL CALA A NINA — e a nossa propria funcao e uma das que calam (28/12)
+
+Caso trazido pelo gestor: um contato do anuncio escreveu e nao foi atendido. A causa nao e a
+instancia, nem o 429, nem o carimbo: e **linha de ATIVIDADE DE OPORTUNIDADE contando como mensagem
+nossa**.
+
+O `atender()` do `copiloto-lead` (linhas 624-628) monta a conversa assim:
+
+```ts
+const msgs = arr.slice().reverse().filter((m) => String(m?.body || "").trim());
+const ultima = msgs[msgs.length - 1];
+if (ultima.direction !== "inbound") return pular "a ultima e nossa — alguem respondeu";
+```
+
+O filtro so exige `body` nao vazio. E **"Opportunity created" / "Opportunity updated" vem com
+`body` preenchido, `direction: "outbound"`, `messageType: TYPE_ACTIVITY_OPPORTUNITY`, `type: 28`**.
+Ou seja: mover um card no funil **responde a conversa**, do ponto de vista do copiloto.
+
+**E a mesma doenca que a `forca-perguntar` v5 ja tinha consertado em 25/11** — la o `ehCano()`
+tirou `#contact_instance`, `#switch`, `[System]:` e as linhas de atividade da CONTAGEM de
+espontaneas. Aqui as mesmas linhas quebram outra coisa: a decisao de **quem falou por ultimo**.
+O conserto e irmao e nunca foi aplicado deste lado.
+
+### Dois casos medidos no mesmo dia, de TRES candidatos elegiveis
+
+A previa (`?dry=1&acao=inbound`) devolveu `da_instancia_na_janela: 3` e **2 pularam por "a ultima e
+nossa"**. Os dois foram conferidos na conversa, um a um — nenhum tinha humano respondendo:
+
+| contato | o que ele escreveu | o que calou |
+|---|---|---|
+| cliente de Sertaozinho/SP (codparc 54432) | 09h04 SP, *"Quero saber mais sobre os produtos da Nitron."* (clique no anuncio) | automacao do pipeline **Entregas** criando oportunidade **a cada ~2h30, 24h por dia** |
+| lead da campanha, Sao Paulo/SP | 11h12 SP, *"Bom dia"* + *"Vou verificar"* | o **nosso `camp-pipeline`** (cron 259), que 5 min depois moveu o card de "Dados completos" para "Link entregue" |
+
+**O primeiro nunca seria atendido**: a automacao dele escreve na conversa mais rapido do que a
+janela de 48h, entao a ultima linha e sempre uma atividade.
+
+**E o segundo e a nossa funcao cegando a outra.** O `camp-pipeline` roda de hora em hora e existe
+para mostrar o lead andando no funil; o efeito colateral e silenciar o `copiloto-lead` naquela
+conversa.
+
+### Nao e incendio, e vazamento — e o controle importa
+
+A Nina **nao parou**: 58 leads tocados em 28/12, o maior volume da semana (27: 18 · 26: 51 ·
+25: 44 · 22: 43). O defeito morde caso a caso, so quando uma atividade cai entre o inbound do
+lojista e a rodada seguinte de 5 min. Sem esse controle o numero "2 de 3" viraria um alarme falso
+de maquina parada.
+
+**O que NAO da para medir daqui:** ha quanto tempo isso acontece. O `camp-pipeline` existe desde
+17/11 e as automacoes do CRM sao mais antigas; varrer o historico de conversa do GHL atras de
+"atividade por ultimo" custa uma chamada por conversa. Fica o que foi medido: dois casos hoje,
+nenhum deles com humano na conversa.
+
+### A segunda trava do primeiro caso, e essa esta CERTA
+
+O contato de Sertaozinho **nao e lead**: e cliente ativo (codparc 54432), **representante
+SEBASTIAO (codvend 25)**, tabela **155 — CLUBE NITRON ATACADO**, ultima compra 05/11. Mesmo que o
+copiloto passasse, o `campanhas-enviar` recusaria o envio: o dono do contato no CRM e a **Bianca**
+(`prFUPJJkIIvN6OwykAKU`, instancia de cobranca), nao a Nina. E o link do Forca bateria nas duas
+recusas conhecidas (`CLIENTE_COM_REPRESENTANTE` e `CLIENTE_CLUBE`).
+
+**A tag `inadimplente-cobranca` do CRM esta VELHA:** medido em `AD_VW_COM_TITULOS`, ele tem **zero
+titulos vencidos** e 1 a vencer. Nao afirmar inadimplencia por tag do CRM — a conta esta no Sankhya.
+
+### O conserto
+
+Uma funcao auxiliar irma do `ehCano()`, aplicada antes de escolher a `ultima`: descartar
+`type: 28` / `messageType` comecando em `TYPE_ACTIVITY_`, o `#contact_instance`, o `#switch` e as
+linhas `[System]:`. Mexe no `copiloto-lead` (98 KB, atendendo lead, sem CLI) — **decisao do
+gestor**, com o ritual de sempre (fechar o cron 147, publicar, conferir md5, previa, reabrir).
+
+**Enquanto nao houver conserto, nao existe destravamento por coluna:** a trava le a conversa do
+CRM, nao uma marca nossa. O lead so volta a ser visto se ELE escrever de novo — ou se um humano
+responder a mao.
