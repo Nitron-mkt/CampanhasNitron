@@ -4618,3 +4618,51 @@ ter o que fazer. Mas a categoria de destino **nao** deve ser a `cnpj` que cobra 
 calado, e so falar com o lojista se a retomada falhar com o teto esgotado. O `forca_retomar_max`=2
 ja existe para segurar laco, e a `forca-detalhe` ja sabe reabrir. **Decisao do gestor** — e agora
 com numero: 4 de 4 resolveram sozinhos entre 18 e 34 dias, sem o lojista fazer nada.
+
+### A retomada por CNPJ recem-aberto virou codigo (`forca-detalhe` v10, 28/12)
+
+Ordem do gestor: avisar a vendedora do lead 1253 e **implementar a retomada automatica**.
+
+**O aviso a vendedora saiu pela instancia da NINA, nao pela dela.** O contato interno da Monica
+tem `assignedTo` da Nina — e o numero de saida E o dono, entao mandar "pela Monica" seria mandar
+dela para ela mesma. Molde do `copiloto-repasse`: CNPJ em linha propria, praca, contato, o numero
+do pedido e a validade. E diz **por que o link nao foi mandado ao lojista**, que e a informacao que
+ela nao teria de outro jeito. Entregue 19:15:39, `delivered`, com acentos.
+
+**A porta 2 da retomada.** A regra antiga so reabria quando MUDAVA um dado que a API aceita — e no
+CNPJ recem-aberto nada muda e nada ha para o lojista corrigir, entao esses leads ficavam presos
+para sempre. Agora `ehCnpjNaoAchado()` reconhece as duas formas da recusa (o codigo
+`CNPJ_NAO_ENCONTRADO` e a URL opaca do receitaws) e tenta de novo a cada `forca_retomar_cnpj_dias`
+(**7**), ate `forca_retomar_cnpj_max` (**5**) vezes — cobrindo ~35 dias, que e a janela medida
+(4 de 4 resolveram entre 18 e 34 dias).
+
+- **`diasParado()` conta do maior entre `forca_em` e `forca_retomado_em`**, nao do erro original.
+  Sem isso as cinco tentativas sairiam todas na primeira rodada elegivel.
+- **Teto proprio, separado do `forca_retomar_max`** (2). A query usa o maior dos dois e a decisao
+  e por porta: quem reabre por dado mudado continua com 2, quem espera a Receita tem 5. Misturar
+  faria um teto corromper o outro.
+- **Ela NAO manda mensagem nenhuma** — grava diagnostico e limpa colunas. E por isso que nascer
+  ligada nao fere a regra de 16/09: o que sai depois e o link, com as travas dele.
+
+**A PREVIA ACHOU UM DEFEITO MEU ANTES DE ELE CUSTAR ALGUMA COISA, e ele e de uma linha.**
+`Number(x) || padrao` trata **zero como ausente** — entao `forca_retomar_cnpj_max = 0`, que e
+exatamente como se desliga a porta por UPDATE, viraria o padrao **5** em silencio. A regra de 16/09
+(tem de dar para desligar) ficaria so no papel. Hoje um `num()` proprio usa `Number.isFinite`.
+**Descobri porque a previa devolveu `espera_cnpj_dias: 7` depois de eu ter posto 0 para testar** —
+o teste nao fazia o que eu pensava, e o motivo era o defeito. **Previa que nao reage ao parametro
+que voce acabou de mudar esta dizendo alguma coisa.**
+
+**Os tres controles, todos em previa (`dry=1`, que nao escreve nada):**
+
+| teste | esperado | medido |
+|---|---|---|
+| espera 7 dias, lead travado hoje | nao entra | `reabertos: 0` |
+| espera 0 dias | entra pela porta nova | `via: "cnpj novo"`, `tentativa: 2` |
+| `forca_retomar_cnpj_max = 0` | porta desligada | `reabertos: 0` |
+
+Ritual cumprido: cron 272 fechado, publicado (v9, depois v10 com o conserto do zero), `tsc` limpo
+nas duas, tres previas pelo `pg_net`, valores devolvidos a 7 e 5, cron reaberto.
+
+**O que isso NAO faz:** nao abre pedido para quem a Receita ainda nao publicou — so volta a tentar.
+O lead 1706 tem a proxima tentativa em ~7 dias, e se nem as 5 resolverem, o caminho continua sendo
+o cadastro a mao no Sankhya.

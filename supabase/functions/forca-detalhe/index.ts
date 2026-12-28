@@ -29,6 +29,18 @@
 // mesma recusa a cada 5 minutos — e e exatamente o caso do lead 751, onde o que falta e a RUA e a
 // API nao tem campo para ela. Reabrir ali seria barulho sem conserto.
 //
+// A SEGUNDA PORTA (28/12): O CNPJ RECEM-ABERTO, ONDE ESPERAR *E* O CONSERTO.
+// Quando a consulta da Receita nao acha o numero, nada mudou e nada ha para o lojista corrigir —
+// a empresa e que acabou de abrir e ainda nao foi publicada. A regra de "so reabre se mudou um
+// dado" nunca alcanca esses leads, e eles ficavam presos para sempre.
+// Medido em 28/12 nos CINCO travados do projeto, todos com CNPJ do prefixo 70: as empresas tinham
+// aberto de 1 a 18 dias antes de travar, e QUATRO ja apareciam na base publica 18 a 34 dias
+// depois — sem o lojista fazer nada. Entao esta porta tenta de novo a cada
+// `forca_retomar_cnpj_dias`, ate `forca_retomar_cnpj_max` vezes, EM SILENCIO.
+// Ela nao manda mensagem nenhuma: o que sai depois e o link, com as travas dele.
+// E e por isso que a alternativa foi rejeitada — mandar o lojista "reconferir o numero" seria
+// cobra-lo por um dado que sempre esteve certo.
+//
 // Uso (chave de servico no Authorization):
 //   ?dry=1             previa das duas passadas, sem escrever nada
 //   ?acao=detalhe      so busca e grava o motivo
@@ -44,6 +56,14 @@ const URL_ = () => Deno.env.get("SUPABASE_URL")!;
 const FORCA_BASE = "https://vendas.nitron.com.br";
 const FORCA_ID = "crm-nitron";
 const digits = (v: unknown) => String(v ?? "").replace(/\D/g, "");
+
+// `Number(x) || padrao` trata ZERO como ausente — e zero e justamente como se DESLIGA a porta 2
+// por UPDATE (`forca_retomar_cnpj_max = 0`). Sem isto, desligar viraria o padrao 5 em silencio,
+// e a regra de 16/09 (tem de dar para desligar) ficaria so no papel.
+const num = (v: string, padrao: number) => {
+  const n = Number(String(v).trim());
+  return Number.isFinite(n) ? n : padrao;
+};
 
 async function rest(path: string, init?: RequestInit) {
   const k = srvKey();
@@ -105,8 +125,27 @@ function mudou(L: any): string[] {
   return Object.keys(hoje).filter((k) => String((env as any)[k] ?? "") !== hoje[k]);
 }
 
+// O CNPJ RECEM-ABERTO. A consulta da Receita volta vazia de duas formas: com o codigo
+// `CNPJ_NAO_ENCONTRADO` ou com a URL OPACA da propria consulta, que nao diz nada
+// (`Receita Federal: http://www.receitaws.com.br/v1/cnpj/<n>`). As duas significam a mesma coisa,
+// e em nenhuma ha dado errado do lojista.
+const ehCnpjNaoAchado = (L: any) => {
+  const t = `${L.forca_erro_cod || ""} ${L.forca_erro_detalhe || ""}`;
+  return /CNPJ_NAO_ENCONTRADO/i.test(t) || /receitaws\.com\.br/i.test(t) ||
+         /n.o existe na Receita/i.test(t);
+};
+
+// Dias desde a ultima coisa que aconteceu com o pedido: o erro, ou a ultima retomada. Contar
+// sempre do erro original faria as tentativas sairem todas juntas na primeira rodada elegivel.
+const diasParado = (L: any) => {
+  const base = Math.max(new Date(L.forca_em || 0).getTime(),
+                        new Date(L.forca_retomado_em || 0).getTime());
+  return base > 0 ? (Date.now() - base) / 86_400_000 : 999;
+};
+
 const SEL = "id,nome,empresa,cnpj,cep,fone,email,numero,forca_protocolo,forca_pedido,forca_erro," +
-            "forca_erro_cod,forca_erro_detalhe,forca_erro_resolve,forca_enviado,forca_retomadas,forca_em";
+            "forca_erro_cod,forca_erro_detalhe,forca_erro_resolve,forca_enviado,forca_retomadas," +
+            "forca_em,forca_retomado_em";
 
 Deno.serve(async (req) => {
   try {
@@ -174,30 +213,45 @@ Deno.serve(async (req) => {
     const retomados: Record<string, unknown>[] = [];
     const ligado = (await cfg("forca_retomar_ativo", "nao")).toLowerCase() === "sim";
     const teto = Number(await cfg("forca_retomar_max", "2")) || 2;
+    const tetoCnpj = num(await cfg("forca_retomar_cnpj_max", "5"), 5);
+    const diasCnpj = num(await cfg("forca_retomar_cnpj_dias", "7"), 7);
+    const tetoMax = Math.max(teto, tetoCnpj);
     if (!acao || acao === "retomar") {
       const url = soLead
         ? `copiloto_lead?select=${SEL}&id=eq.${soLead}`
         : `copiloto_lead?select=${SEL}&or=${f}&forca_erro=not.is.null&forca_pedido=is.null` +
-          `&forca_enviado=not.is.null&forca_retomadas=lt.${teto}&descartado_em=is.null` +
+          `&forca_enviado=not.is.null&forca_retomadas=lt.${tetoMax}&descartado_em=is.null` +
           `&order=forca_em.desc&limit=50`;
       const q = await rest(url);
       const rows: any[] = q.ok ? await q.json() : [];
       for (const L of rows) {
         if (!L.forca_erro || L.forca_pedido) continue;
-        if (Number(L.forca_retomadas || 0) >= teto && !soLead) continue;
+        const feitas = Number(L.forca_retomadas || 0);
+        // PORTA 1 — mudou um dado que a API aceita.
         // `?lead=N` dispensa a comparacao: e o destravar a mao, quando uma pessoa ja sabe que o
         // dado foi corrigido. A rodada automatica NUNCA dispensa.
-        const campos = soLead ? ["(manual)"] : mudou(L);
+        let campos = soLead ? ["(manual)"] : mudou(L);
+        let via = soLead ? "manual" : (campos.length ? "dado mudou" : "");
+        if (campos.length && !soLead && feitas >= teto) continue;
+        // PORTA 2 — o CNPJ recem-aberto (ver o cabecalho). Nada mudou e nada ha a corrigir: o
+        // que falta e a Receita publicar o numero, entao o unico instrumento e o tempo.
+        if (!campos.length && !soLead && ehCnpjNaoAchado(L)) {
+          const d = diasParado(L);
+          if (feitas < tetoCnpj && d >= diasCnpj) {
+            campos = [`CNPJ ainda nao publicado na Receita — ${Math.floor(d)} dia(s) parado`];
+            via = "cnpj novo";
+          }
+        }
         if (!campos.length) continue;
-        retomados.push({ lead: L.id, empresa: L.empresa, mudou: campos,
+        retomados.push({ lead: L.id, empresa: L.empresa, via, mudou: campos,
                          erro_anterior: String(L.forca_erro).slice(0, 90),
-                         tentativa: Number(L.forca_retomadas || 0) + 1 });
+                         tentativa: feitas + 1 });
         if (!dry && (ligado || soLead)) {
           await patch(L.id, {
             forca_erro: null, forca_erro_cod: null, forca_erro_detalhe: null,
             forca_erro_etapa: null, forca_erro_resolve: null, forca_protocolo: null,
             forca_retomado_em: new Date().toISOString(),
-            forca_retomadas: Number(L.forca_retomadas || 0) + 1,
+            forca_retomadas: feitas + 1,
           });
         }
         if (retomados.length >= lote) break;
@@ -208,7 +262,8 @@ Deno.serve(async (req) => {
       ok: true, previa: dry,
       detalhe: { gravados: detalhes.length, itens: detalhes },
       retomada: {
-        ligado, teto, reabertos: retomados.length, itens: retomados,
+        ligado, teto, teto_cnpj: tetoCnpj, espera_cnpj_dias: diasCnpj,
+        reabertos: retomados.length, itens: retomados,
         nota: ligado ? undefined : "forca_retomar_ativo nao esta 'sim' — a previa mostra, mas nada e reaberto",
       },
     });
