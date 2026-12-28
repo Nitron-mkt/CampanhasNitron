@@ -4437,3 +4437,93 @@ bem alem dos 26–29s em que o `Network error while sending the message` aparece
 **Conferir o cadastro ANTES de reabrir custou uma consulta e tirou a duvida toda:** o codparc
 236803 foi criado pelo proprio fluxo em 21/12, com **AUTO ATEND. (67)** e tabela **0** — sem
 representante e sem Clube, entao nao havia recusa a esperar. E barato e evita o caso 1568.
+
+## O detalhe OPACO do receitaws tem um PADRAO, e ele e o PREFIXO DO CNPJ (28/12)
+
+O gestor mandou verificar o 70.746.996/0001-64 (lead **1706**, Vilmar, Piraquara/PR, abrindo loja
+online de cama, mesa e banho). E o caso do lead 837 (26/11) pela quinta vez — mesmo
+`forca_erro_detalhe`, so a URL da consulta:
+
+```
+Receita Federal: http://www.receitaws.com.br/v1/cnpj/70746996000164
+```
+
+Nenhum regex do `classificar()` casa, entao caiu em **`nosso`** e as 11h00 de 24/12 ele ouviu
+*"Isso e do nosso lado, nao do que voce me mandou. Ja esta com a nossa equipe para resolver."*
+**Ninguem na Nitron tem o que fazer** — o `resumo` do lead ate repete a frase errada, porque a Nina
+leu o aviso na conversa e o adotou (a terceira voz de 27/11 outra vez, agora contaminando o resumo).
+
+### E depois do aviso errado ele ficou esperando DUAS vezes
+
+| quando (SP) | o que |
+|---|---|
+| 24/12 11h00 | o aviso errado ("e do nosso lado") |
+| 24/12 11h03 | ele responde: **"Por aqui mesmo"** (como preferia ser contatado) |
+| 24/12 11h09 | o envio seguinte e RECUSADO (`troca de instancia nao confirmada`) — **ele nao teve resposta** |
+| 26/12 11h20 | a **`nina-reativa`** entra: *"voltei com boa noticia (...) Quer que eu mande?"* |
+| 26/12 11h21 | ele: **"Sim"** |
+| 26/12 11h28 | a Nina: *"Ja to colocando o mix (...) Te mando assim que ficar pronto"* |
+| — | **nada, ate 28/12** |
+
+A promessa de 26/12 morreu pelo mesmo vao do lead 1620: o `link_pedido` marca `forca_pedir_em`, mas
+a **`forca-cadastro` pula quem tem `forca_erro`** — e ele tem. **A reativacao alcanca lead travado
+e promete o que o fluxo nao pode cumprir**: ela le `reativa_em`, nao `forca_erro`. E a mesma
+familia das travas que leem `forca_link_em` e ignoram `forca_link_erro`.
+
+### O CNPJ e bem formado e NAO existe nas bases publicas — quatro conferencias
+
+| conferencia | resultado |
+|---|---|
+| digito verificador (conta local, deterministica) | **passa** — logo nao e `cnpj_dv` |
+| BrasilAPI em 24/12, pela propria funcao (`cnae_em` gravado, `razao_social`/`cnae` NULL) | nao achou |
+| BrasilAPI agora | `not_found` |
+| **minhareceita.org agora, COM CONTROLE** | `not_found` — e o mesmo endpoint devolveu ficha completa para o CNPJ do lead 1528 |
+
+O controle importa: sem ele, "nao achou" podia ser a API fora do ar.
+
+### O PADRAO: todos os travados comecam com 70, e isso e medido
+
+Varridos os ~550 leads com CNPJ de 14 digitos, agrupados pelos dois primeiros digitos:
+
+| prefixo | leads | travaram no receitaws | a Receita respondeu |
+|---|---|---|---|
+| **70** | **26** | **5 (19%)** | 8 de 26 (31%) |
+| 68 · 69 · 67 · 66 · 64 · 63 · … (67 outros prefixos) | ~520 | **ZERO** | ~60 a 70% |
+
+**Os cinco travados sao os unicos travados do projeto inteiro, e os cinco estao na faixa 70** — que
+tem so 26 dos 550 leads. Dentro da propria faixa a direcao se mantem:
+
+| grupo (prefixo 70) | n | bloco medio | a Receita respondeu |
+|---|---|---|---|
+| abriu pedido | 17 | 70.233.723 | **8 (47%)** |
+| **TRAVOU** | **5** | **70.423.867** | **0 (0%)** |
+
+Os travados sao, em media, **190 mil blocos mais novos** que os que passaram, e **nenhum** deles
+teve resposta da Receita. A faixa 70 e a que a Receita esta emitindo agora, entao a explicacao mais
+provavel e **CNPJ recem-aberto que ainda nao propagou para as bases publicas** — nao erro de
+digitacao do lojista.
+
+**Mas isso NAO e fato fechado, e a ressalva e honesta:** a amostra e de 5 contra 17, e as faixas se
+sobrepoem (o 70.234.603 travou e o 70.493.371 passou). E, sobretudo, **a propagacao nao resolveu em
+quatro dias**: a retomada de 28/12 (abaixo) bateu na mesma recusa.
+
+### Reabrir e tambem diagnostico — e desta vez a resposta foi NAO
+
+`forca-detalhe?lead=1706` reabriu (`forca_retomadas: 1` de 2), e **mais o `forca_pedir_em = now()`**,
+sem o qual a janela de 36h calaria o lead (o `forca_pedir_em` dele era de 26/12). Duas rodadas do
+cron 258 depois: protocolo novo **`ORC-BS6SBN5Y`**, **mesmo `ERRO_ERP`, mesmo detalhe do receitaws**,
+nenhum pedido.
+
+Ou seja, quatro dias nao bastaram. **Resta UMA tentativa** no teto `forca_retomar_max`.
+
+### O que o conserto durável resolveria, e o que NAO resolveria
+
+Fazer o `RE_CNPJ_NAO` casar `receitaws\.com\.br` (a linha proposta em 26/11) poria estes cinco na
+categoria **`cnpj`**, cujo texto manda o lojista reconferir o numero — **e isso continua sendo o
+certo**, mesmo que a causa seja propagacao: so ele pode confirmar se o CNPJ e esse e desde quando
+existe. O que o conserto nao faz e abrir o pedido: se o CNPJ e novo demais para a Receita, o Forca
+vai recusar de novo.
+
+**Entao o caminho para os cinco tem duas pernas, e so a primeira e nossa:** trocar a mensagem
+(codigo) e, para quem confirmar o numero, concluir o cadastro **a mao no Sankhya** — que e o mesmo
+caminho humano dos barrados na Inscricao Estadual.
