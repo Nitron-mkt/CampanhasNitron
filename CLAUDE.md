@@ -4562,3 +4562,59 @@ Estadual.
 
 **E os outros quatro do prefixo 70 continuam com a mensagem errada**, porque o conserto do
 classificador (`RE_CNPJ_NAO` casar `receitaws`) nao foi feito — segue como decisao do gestor.
+
+### Os quatro do prefixo 70 destravados — e o conserto certo NAO era o que eu tinha proposto (28/12)
+
+Ordem do gestor: *"corrija os outros quatro"*. Eu ia alargar o `RE_CNPJ_NAO` para casar `receitaws`
+e reenviar o aviso na categoria `cnpj`, que manda o lojista **reconferir o numero**. **Medir antes
+mostrou que essa mensagem estaria errada nos quatro.**
+
+Consultados os CNPJs na base publica hoje, com a data de abertura:
+
+| lead | CNPJ aberto em | travou em | ja aparece hoje? |
+|---|---|---|---|
+| 837 | **20/11** | 25/11 | **sim** |
+| 993 | **01/12** | 02/12 | **sim** |
+| 1253 | **19/11** | 07/12 | **sim** |
+| 1372 | **07/12** | 10/12 | **sim** |
+
+**Quatro de quatro travaram poucos dias depois de a empresa abrir, e quatro de quatro ja propagaram.**
+Somado ao 1706, que confirmou por escrito que abrira a empresa havia menos de um mes, a hipotese do
+prefixo 70 deixa de ser leitura de padrao e vira causa medida: **nao e erro de digitacao, e tempo de
+propagacao.** Pedir ao lojista que "reconfira o numero" seria cobra-lo por um dado que sempre esteve
+certo — o mesmo enquadramento que o gestor mandou nao usar no 1706.
+
+**Entao o conserto foi reabrir, nao escrever.** `forca-detalhe?lead=N` nos quatro (todos com
+`forca_retomadas` 0 de 2) + `forca_pedir_em = now()` nos que iam receber link, sem o qual a janela
+de 36h os calaria. Resultado, em 20 minutos e **sem uma linha de codigo publicada**:
+
+| lead | pedido | validade | link |
+|---|---|---|---|
+| 837 | 1741263 | 04/01 | entregue 17:50, `delivered` |
+| 993 | 1741256 | 04/01 | entregue 17:42, `delivered` |
+| 1372 | 1741254 | 04/01 | entregue 17:41, `delivered` |
+| 1253 | 1741255 | 04/01 | **de proposito, nao enviado** |
+
+- **O 1253 ficou sem link porque a MONICA assumiu a conversa** — o contato esta com ela e a ultima
+  mensagem e dela, de hoje. Reabrir o pedido da a ela um orcamento pronto; mandar o link da Nina por
+  cima seria atropelar quem esta atendendo. **Ler a conversa antes mudou a decisao em 1 dos 4, pela
+  terceira vez** (16/12 e 28/12 de manha foram as outras). A coluna do dono nao distingue robo de
+  humano; a conversa distingue.
+- **Duas promessas em aberto foram cumpridas no mesmo ato:** no 993 a Nina tinha dito em 04/12 que o
+  link vinha "daqui a pouquinho" (24 dias), e no 1372 em 18/12 que chamaria "assim que resolver"
+  (10 dias). Nenhuma delas tinha maquina atras — e a familia do caso Vania.
+- **`sent` nao e falha: o 993 ficou `sent` por 11 minutos e virou `delivered`.** Reconferir antes de
+  alarmar; o que prova falha sao as quatro linhas de sistema, e nenhuma apareceu.
+- **Dois alarmes falsos meus na mesma meia hora, e os dois por ler cedo demais:** achei que o 837
+  estava fora da fila por `status='frio'` (a `forca-cadastro` **nao filtra status**) e depois pelo
+  `limit=50` da consulta de novos (a fila tinha **zero**). Ele estava simplesmente em `processando`,
+  com protocolo novo ja gravado — o 202 que a API devolve nos dois casos. **Lead que "nao anda" entre
+  duas leituras pode estar a meio caminho, nao travado.**
+
+**O conserto durável mudou de forma por causa disto.** Alargar o regex continua valendo — detalhe
+opaco caindo em `nosso` e o que fez cinco lojistas ouvirem "ja esta com a nossa equipe" sem ninguem
+ter o que fazer. Mas a categoria de destino **nao** deve ser a `cnpj` que cobra o numero: para
+`CNPJ_NAO_ENCONTRADO` e para a URL do receitaws o certo e **retomar sozinho depois de alguns dias**,
+calado, e so falar com o lojista se a retomada falhar com o teto esgotado. O `forca_retomar_max`=2
+ja existe para segurar laco, e a `forca-detalhe` ja sabe reabrir. **Decisao do gestor** — e agora
+com numero: 4 de 4 resolveram sozinhos entre 18 e 34 dias, sem o lojista fazer nada.
