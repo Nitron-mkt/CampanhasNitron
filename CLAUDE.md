@@ -4385,3 +4385,55 @@ e o `TOM_REP` de sempre. Com acentos, que e a licao de 21/12 para texto montado 
 **O que isso NAO resolve:** o lojista continua sem resposta na conversa dele, e o defeito da
 atividade de funil segue de pe. O encaminhamento transfere o atendimento a quem tem a conta; nao
 destrava a Nina.
+
+### Mais um link preso, e desta vez o LOJISTA desmentiu a maquina (lead 1528, 28/12)
+
+O gestor mandou verificar o 11 94865-0639. Mesmo defeito do Cicero (18/12), com uma prova nova e
+melhor: **o proprio lojista disse, sem saber, que nunca tinha recebido nada.**
+
+| quando (SP) | o que |
+|---|---|
+| 21/12 11:58 | ele manda CNPJ + CEP |
+| 21/12 12:10 | manda o e-mail — **12 minutos do primeiro dado ao ultimo** |
+| 21/12 12:15 | a Nina: *"ja estou montando o mix (...) Ja volto aqui com a resposta"* |
+| **21/12 12:25** | o envio do link e RECUSADO: `troca de instancia nao confirmada` |
+| 22/12 12:31 | a cutucada: *"bateu um dia desde que te passei o link do pedido"* |
+| 22/12 14:28 | a reabordagem: *"o que acabou pesando pra nao fechar ainda?"* |
+| **23/12 11:53** | **ele: "Bom dia, tem alugm catalogo com preço?"** |
+| 23/12 11:59 | a Nina: *"o acesso que te mandei ja e o catalogo com preco"* |
+
+**A pergunta dele de 23/12 e o controle que faltava nos casos anteriores.** No Cicero a prova veio
+de ele cobrar ("O orcamento nao veio"); aqui e mais sutil e mais forte: depois de DUAS mensagens
+nossas afirmando que o link tinha sido mandado, ele pergunta se existe catalogo com preco — e
+leva de volta a afirmacao de que ja recebeu. **Tres camadas falando de um estado que nunca
+existiu**, pela mesma causa de sempre: todas leem `forca_link_em` (gravado ANTES do envio) e
+nenhuma le `forca_link_erro` ao lado.
+
+**O conserto continua sendo a mesma linha proposta em 17/12 e ainda nao feita** — `and
+forca_link_erro is null` na audiencia da `forca-cutucar` e da `forca-perguntar`, e a mesma leitura
+no `camp-pipeline`. Este e o terceiro caso medido.
+
+### A VALIDADE VENCIA NO PROPRIO DIA, e a escolha foi do gestor
+
+O pedido 1736964 tinha validade **28/12** — o dia do destravamento. As duas saidas se excluem:
+
+| caminho | o que rende | o que custa |
+|---|---|---|
+| soltar hoje | ele ve o catalogo hoje, respondendo a pergunta de 23/12 | validade de horas |
+| esperar expirar e refazer amanha | 7 dias cheios | mais um dia de silencio, depois de uma semana |
+
+**Refazer HOJE nao era opcao**, e isso ja estava medido: a API so renova depois de expirado — antes
+disso devolve o mesmo numero com a mesma data (893, 1333 e 1188 em 16/12).
+
+Autorizado pelo gestor ("sim"), foi feito **o par**: link entregue agora **e** lembrete agendado
+para 29/12 09h30 SP para refazer, caso ele nao tenha concluido. **A pendencia de renovacao virou
+tarefa agendada em vez de promessa** — e e exatamente o que faltou no 1621 de 21/12, onde a mesma
+promessa ficou dependendo de alguem lembrar.
+
+Entrega conferida na conversa: ack `[System]: Contact Instance Updated!` as 16:30:06 UTC, link
+`status: delivered` as 16:30:28, e nenhuma das quatro linhas de falha **quatro minutos depois** —
+bem alem dos 26–29s em que o `Network error while sending the message` apareceu nas duas medicoes.
+
+**Conferir o cadastro ANTES de reabrir custou uma consulta e tirou a duvida toda:** o codparc
+236803 foi criado pelo proprio fluxo em 21/12, com **AUTO ATEND. (67)** e tabela **0** — sem
+representante e sem Clube, entao nao havia recusa a esperar. E barato e evita o caso 1568.
