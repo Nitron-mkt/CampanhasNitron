@@ -4364,3 +4364,24 @@ gestor**, com o ritual de sempre (fechar o cron 147, publicar, conferir md5, pre
 **Enquanto nao houver conserto, nao existe destravamento por coluna:** a trava le a conversa do
 CRM, nao uma marca nossa. O lead so volta a ser visto se ELE escrever de novo — ou se um humano
 responder a mao.
+
+### Encaminhado ao representante, e a instancia certa e a do ASSISTENTE dele (28/12)
+
+Ordem do gestor: *"encaminhe o Sertaozinho ao sebastiao"*. Mensagem entregue as 14:55:19 UTC,
+`status: delivered`, ack `[System]: Contact Instance Updated!` as 14:54:57 (bind em 3,6s), e
+nenhuma das quatro linhas de falha passado um minuto — a espera longa de proposito, pelos 26–29s
+do `Network error while sending the message`.
+
+**A instancia nao e a Nina nem a Camyla: e a MARA.** O `snap_rep` do codvend 25 traz
+`assistente: Mara`, e o contato dele no CRM tem `assignedTo` da Mara (`WlHZT90d36qnnXFbKzbl`) —
+o numero de saida E o dono, entao mandar pela Nina seria recusado por dono divergente. **Antes de
+avisar um representante, leia o `assistente` do `snap_rep` e confirme com o `assignedTo` do
+contato**; os dois bateram aqui.
+
+A mensagem leva o **CNPJ em linha propria** (a regra de 28/08) e o telefone do lojista, diz que a
+Nitron **nao respondeu** para nao atropelar o atendimento dele, e **nao cobra contato nem prazo** —
+e o `TOM_REP` de sempre. Com acentos, que e a licao de 21/12 para texto montado em SQL.
+
+**O que isso NAO resolve:** o lojista continua sem resposta na conversa dele, e o defeito da
+atividade de funil segue de pe. O encaminhamento transfere o atendimento a quem tem a conta; nao
+destrava a Nina.
