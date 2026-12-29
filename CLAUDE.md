@@ -4666,3 +4666,58 @@ nas duas, tres previas pelo `pg_net`, valores devolvidos a 7 e 5, cron reaberto.
 **O que isso NAO faz:** nao abre pedido para quem a Receita ainda nao publicou — so volta a tentar.
 O lead 1706 tem a proxima tentativa em ~7 dias, e se nem as 5 resolverem, o caminho continua sendo
 o cadastro a mao no Sankhya.
+
+## O campo `contato` tambem quebra por ser PEQUENO demais (`forca-cadastro` v15, 29/12)
+
+Em 16/12 dois cadastros morreram por campo GRANDE demais. Em 29/12 um lead ficou **tres dias**
+travado pelo contrario: `POST 400: contato e obrigatorio (ate 100 caracteres).`
+
+A causa era a linha 336: `contato: L.nome.slice(0, 40)`. O `nome` daquele lead era **um ponto** —
+o que o perfil do WhatsApp dele mostrava —, e a API recusa isso como nome de gente. Ele tinha
+mandado CNPJ, CEP e e-mail em 22 minutos. O nome ainda vazou para a tela dele: o aviso automatico
+da `forca-avisar` saiu comecando com `Oi, .!`. Ele desistiu na mesma noite.
+
+**Nao era caso unico: SETE leads com CNPJ completo esperavam a mesma recusa** — tres com emoji, um
+com `**` e dois com o proprio telefone no lugar do nome. So um tinha chegado a tentar.
+
+### O conserto NAO e gravar a razao social no `nome`, e e isso que importa
+
+O `nome` do lead e TAMBEM como a Nina trata a pessoa na conversa. Gravar a razao social de uma
+empresa ali faria ela abrir a mensagem com o nome da pessoa juridica — o erro de 18/12 (licao 587)
+por outra porta. **Por isso o fallback vive so no corpo que vai para o ERP:**
+`nome` -> `razao_social` -> `empresa` -> `"Responsavel"`, exigindo 2 letras para valer, e tirando o
+numero do CNPJ da frente da razao social de MEI.
+
+**Conferido em SQL nos sete, reproduzindo o fallback publicado:** 3 resolvem pela razao social de
+MEI (virando o titular), 2 pela razao social de empresa, 1 pelo campo `empresa` e 1 pelo `nome` ja
+corrigido. **Nenhum cai em `"Responsavel"`** — a fonte existia nos sete e so nao estava sendo usada.
+
+### Duas conferencias antes de reabrir, e uma delas nao dava para prever
+
+O CNPJ estava **ATIVO**, mas **o logradouro da Receita vinha VAZIO** — o padrao que travou o lead
+751 no gatilho do Oracle. O CEP, porem, tinha rua. Nao havia como decidir no papel: tentou e passou.
+Pedido aberto, link entregue, `delivered` com ack e nenhuma das quatro linhas de falha.
+
+**Nota de versao:** o `tsc` acusa quatro `TS2783` na `?acao=avulso` (chaves repetidas num objeto que
+ja vem do `...reg`). **E pre-existente, nao regressao** — estava igual no publicado v14. Limpo na
+v15, e o fonte daqui foi alinhado ao publicado depois do deploy, como manda a licao de 18/11.
+
+### "Troca de instancia nao confirmada" quer dizer ATRASO, nao falha (29/12)
+
+Medido no mesmo dia, ao renovar um acesso vencido: o envio foi recusado as 13:05 com
+`troca de instancia nao confirmada`, e o ack `[System]: Contact Instance Updated!` apareceu na
+conversa as **13:06:32 — 87 segundos depois**, sozinho, sem texto nenhum atras. Ou seja, a troca
+TINHA acontecido; o que nao coube foi a janela de espera da funcao.
+
+E a mesma familia dos 26–29s do `Network error while sending the message`: **o sinal do ZaptosWPP
+pode chegar depois de a funcao ter desistido de olhar**. Reenviar resolveu na rodada seguinte, sem
+refazer o pedido. Por isso a recusa tecnica nao deve ser lida como "o bind falhou", e sim como
+"nao deu tempo de confirmar" — e por isso ela merece voltar para a fila sozinha, com teto.
+
+### O lembrete agendado funcionou, e e o modelo para a pendencia de renovacao
+
+Um acesso entregue em 28/12 vencia **no proprio dia**. Em vez de prometer renovar, ficou um lembrete
+agendado para o dia seguinte. Ele disparou, a conversa foi lida primeiro (nenhum sinal de que o
+lojista concluiu), o pedido foi refeito — **validade de 7 dias cheios, confirmando a regra de 16/12:
+refazer so renova depois de expirado** — e o link saiu. **Pendencia que vira tarefa agendada se
+cumpre; pendencia que vira promessa na conversa e o caso Vania.**
