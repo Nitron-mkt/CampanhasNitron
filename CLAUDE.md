@@ -4721,3 +4721,75 @@ agendado para o dia seguinte. Ele disparou, a conversa foi lida primeiro (nenhum
 lojista concluiu), o pedido foi refeito — **validade de 7 dias cheios, confirmando a regra de 16/12:
 refazer so renova depois de expirado** — e o link saiu. **Pendencia que vira tarefa agendada se
 cumpre; pendencia que vira promessa na conversa e o caso Vania.**
+
+## "CNPJ inativo" sem MOTIVO e sem DATA faz o lojista devolver o mesmo numero (29/12)
+
+Dois contatos verificados a pedido do gestor, e eles sao o par que separa as duas causas que vinham
+sendo tratadas como uma so. Nos dois o Forca recusou por CNPJ; **num deles o nosso sistema e que nao
+enxergava, no outro a Receita esta certa** — e a resposta certa e oposta em cada caso.
+
+| | CNPJ recem-aberto | CNPJ INAPTO |
+|---|---|---|
+| o que a Receita diz | nao encontrado | INAPTA, com data e motivo |
+| de quem e o conserto | de ninguem — e esperar | **da contabilidade do lojista** |
+| o que a Nina deve dizer | "e do nosso lado, ja esta encaminhado" | o motivo, a data e o que fazer |
+| ja tem maquina atras? | **sim**, a porta 2 da `forca-detalhe` v10 | **nao, e nunca vai ter** |
+
+### O caso INAPTO: a recusa estava CERTA e a conversa e que mentiu
+
+Lead da landing, MEI de padaria/confeitaria aberto em 2022. A base publica da Receita devolve
+**INAPTA desde 02/09/2024, motivo 63 — OMISSAO DE DECLARACOES**. Dois anos e quatro meses. O
+`CNPJ_INATIVO` do Forca nao e falha de consulta: e verdade.
+
+**O que custou dez dias foi o texto do aviso, que diz so "inativo".** Sem motivo e sem data, o
+lojista le aquilo como engano nosso — e o comportamento dela prova:
+
+| quando | o que ela fez |
+|---|---|
+| 19/12 | recebe o aviso: "a Receita esta mostrando esse CNPJ como inativo" |
+| 22/12 | o **template do CRM** (a terceira voz) pede "CNPJ ativo, e-mail e CEP" |
+| 26/12 | **se cadastra DE NOVO pela landing**, como se a primeira vez tivesse falhado |
+| 26/12 | manda **exatamente o mesmo CNPJ** de volta |
+| 28/12 | manda o e-mail e **pede desculpa pela demora** |
+
+Quem sabe que esta inapto nao reenvia o numero. Quem acha que o sistema do fornecedor errou,
+reenvia — e ainda se desculpa.
+
+**E entao a Nina transformou a recusa correta numa promessa que ninguem pode cumprir:** *"deixei
+registrado pra nossa equipe confirmar isso direitinho e destravar o cadastro. Assim que isso
+resolver, eu volto com o acesso."* Nao existe equipe que destrave uma inaptidao na Receita. E o
+caso Vania aplicado a um problema que **nem e nosso** — pior, porque ali ao menos a promessa era
+tecnicamente possivel.
+
+### INAPTA nao e BAIXADA, e e por isso que ha o que dizer
+
+Inaptidao por omissao de declaracoes **se regulariza**: entregues as declaracoes em atraso, a
+situacao volta a ATIVA e o cadastro passa. Entao a mensagem util existe e tem tres partes — **o
+motivo, a data, e de quem e a bola** —, e nenhuma delas estava sendo dita.
+
+Mensagem enviada em 29/12 (entregue, conferida na conversa): motivo e data com todas as letras,
+que quem resolve e a contabilidade dela, que **nao adianta reenviar o mesmo numero**, e que e so
+avisar aqui quando regularizar. Sem prazo e sem dizer que alguem daqui resolve.
+
+**O resumo do lead foi reescrito junto, e isso e metade do conserto.** O prompt le o `resumo`, e o
+antigo dizia so que o CNPJ "esta aparecendo como inativo, travando o mix" — vago o bastante para a
+Nina reconstruir a promessa na proxima mensagem. O novo diz que a recusa esta correta, que ninguem
+na Nitron pode destravar, e proibe prometer validacao da equipe. **Entra sem deploy.**
+
+### O conserto duravel, e ele e diferente do que eu vinha propondo
+
+Para o `CNPJ_NAO_ENCONTRADO` a conclusao de 28/12 foi **retomar calado**, porque o dado do lojista
+esta certo. Aqui e o inverso: o lojista precisa ser avisado, **e com mais informacao do que temos
+hoje**. O texto da categoria deveria trazer a situacao, a data e o motivo — que **nao estao no
+`forca_erro_detalhe`** (ele diz so "CNPJ nao esta ativo na Receita Federal") e sim na base publica,
+a uma consulta de distancia. Decisao do gestor, e mexe em funcao que fala com lojista.
+
+### De brinde, duas ocorrencias que confirmam defeitos ja registrados
+
+- **A terceira voz entrou nessa conversa duas vezes** (22 e 28/12), pedindo dados que a Nina ja
+  estava pedindo. Mais um caso do template do CRM escrevendo na conversa que a IA le depois.
+- **No outro contato, a recusa tecnica calou uma resposta de verdade:** ele respondeu a uma pergunta
+  nossa em 24/12 e o envio seguinte foi recusado por `troca de instancia nao confirmada` — ficou
+  **dois dias** sem resposta, ate a reativacao alcanca-lo. Sabendo desde hoje que esse sinal e
+  ATRASO do ack e nao falha, o caso reforca que a recusa tecnica precisa voltar para a fila sozinha,
+  com teto.
