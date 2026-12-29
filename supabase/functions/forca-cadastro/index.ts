@@ -232,7 +232,8 @@ type Lead = { id: number; nome: string; cnpj: string; cep: string; fone: string;
               contact_id: string | null; empresa: string | null; forca_protocolo: string | null;
               forca_pedido: number | null; forca_link: string | null; forca_validade: string | null;
               forca_link_em: string | null; forca_pedir_em: string | null; criado: string;
-              numero: string | null; complemento: string | null; forca_tarefa_id: number | null };
+              numero: string | null; complemento: string | null; forca_tarefa_id: number | null;
+              razao_social: string | null };
 
 async function patch(id: number, campos: Record<string, unknown>) {
   await rest(`copiloto_lead?id=eq.${id}`, { method: "PATCH", body: JSON.stringify(campos) });
@@ -333,7 +334,24 @@ async function tratar(L: Lead): Promise<Record<string, unknown>> {
   //     complemento no mesmo campo. Cortavamos em 10 e o Sankhya aceita 6.
   // O numero nao e so truncado: a parte numerica vai para `numero` e o RESTO vai para o
   // complemento, senao "161casa" viraria "161cas" e o dado do lojista se perderia calado.
-  const corpo: Record<string, unknown> = { cnpj: digits(L.cnpj), contato: L.nome.slice(0, 40), email, whatsapp: digits(L.fone) };
+  // O CONTATO NAO PODE SER O NOME DO PERFIL DO WHATSAPP (29/12).
+  // `contato` e o NOMECONTATO do Sankhya, e a API recusa o que nao parece nome de gente. O lead
+  // 1700 ficou TRES DIAS travado com `POST 400: contato e obrigatorio` porque o nome dele aqui e
+  // um PONTO — que e o que o perfil do WhatsApp dele mostra. Ele tinha mandado CNPJ, CEP e e-mail
+  // em 22 minutos, levou um "Oi, .!" de aviso automatico e desistiu: "3 dias so pra ver o
+  // catalogo / Obrigado nao precisa mais". Medidos no mesmo dia, outros SEIS leads com CNPJ
+  // completo esperavam a mesma recusa: tres com emoji, um com `**` e dois com o proprio telefone.
+  // NAO se conserta gravando a razao social no `nome` do lead: o `nome` e TAMBEM como a Nina trata
+  // a pessoa na conversa, e chamar o lojista de "W&J LOJA DAS VARIEDADES LTDA" e exatamente o erro
+  // de 18/12 (licao 587). Por isso o fallback vive AQUI, so no corpo que vai para o ERP.
+  // A razao social de MEI vem com o CNPJ na frente ("68.326.947 FULANO DE TAL") — o numero sai,
+  // senao o cadastro nasce com um contato que comeca em digito.
+  const nomeUtil = (v: unknown) =>
+    (String(v ?? "").match(/[A-Za-z]/g) || []).length >= 2 ? String(v).trim() : "";
+  const contato = (nomeUtil(L.nome) || nomeUtil(L.razao_social) || nomeUtil(L.empresa) || "Responsavel")
+    .replace(/^\d[\d./\-]*\s+/, "")
+    .slice(0, 40);
+  const corpo: Record<string, unknown> = { cnpj: digits(L.cnpj), contato, email, whatsapp: digits(L.fone) };
   const cepEnt = digits(L.cep);
   const numRaw = String(L.numero || "").trim();
   const mNum = numRaw.match(/\d{1,6}/);   // o primeiro grupo de digitos, esteja onde estiver ("casa 10")
@@ -499,11 +517,11 @@ Deno.serve(async (req) => {
                     validade: d?.validade || null, erro: d?.erro || null,
                     mensagem: d?.mensagem || null, consultas, segundos: seg };
       await rest("forca_teste", { method: "POST", body: JSON.stringify(reg) });
-      return j({ ok: true, caso, razao, http: r.status, status: d?.status || null, segundos: seg, consultas, ...reg });
+      return j({ ok: true, http: r.status, status: d?.status || null, ...reg });
     }
 
     const filtroOrigem = await filtro();
-    const sel = "id,nome,cnpj,cep,fone,email,contact_id,empresa,numero,complemento,forca_protocolo,forca_pedido,forca_link,forca_validade,forca_link_em,forca_erro,forca_tarefa_id,criado";
+    const sel = "id,nome,cnpj,cep,fone,email,contact_id,empresa,razao_social,numero,complemento,forca_protocolo,forca_pedido,forca_link,forca_validade,forca_link_em,forca_erro,forca_tarefa_id,criado";
 
     if (acao === "status") {
       const q = await rest(`copiloto_lead?select=${sel}&or=${filtroOrigem}&limit=1000`);
