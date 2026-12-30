@@ -21,12 +21,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Largada Nitron 2027: dois corredores da Nitron rumo ao pórtico de largada e um astronauta em um foguete. 10% OFF + 5% bonificado no Clube e 5% OFF nas Tabelas Padrão e Acelera.">
+  <meta property="og:image:alt" content="Largada Nitron: dois corredores da Nitron rumo ao pórtico do Clube Nitron e um astronauta em um foguete. 10% OFF + 5% bonificado no Clube e 5% OFF nas Tabelas Padrão e Acelera.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Largada Nitron 2027 | Campanha para revenda">
   <meta name="twitter:description" content="54 produtos selecionados. 10% OFF na Tabela Clube sem mínimo e 5% OFF nas Tabelas Padrão e Acelera. De 01/01 a 28/02/2027.">
   <meta name="twitter:image" content="https://promo.nitron.com.br/largada-nitron-2027-thumb.jpg">
-  <meta name="twitter:image:alt" content="Largada Nitron 2027: dois corredores da Nitron rumo ao pórtico de largada e um astronauta em um foguete. 10% OFF + 5% bonificado no Clube e 5% OFF nas Tabelas Padrão e Acelera.">
+  <meta name="twitter:image:alt" content="Largada Nitron: dois corredores da Nitron rumo ao pórtico do Clube Nitron e um astronauta em um foguete. 10% OFF + 5% bonificado no Clube e 5% OFF nas Tabelas Padrão e Acelera.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -373,48 +373,49 @@
       .price-new{font-size:23px}
       .price-block--clube .price-new{font-size:29px}
     }
-    /* Arte da campanha */
-    :root{--hero-h:max(600px,100svh)}
-    .hero{min-height:0;background:#00516a}
+    /* Arte da campanha: a arte aparece inteira; as informações ficam no esmaecido, abaixo dos pés (86% da altura da arte) */
+    :root{--info:148px;--art-h:min(56.28vw,calc((max(560px,100svh) - var(--info))/.86));--hero-h:min(max(560px,100svh),calc(48.4vw + var(--info)))}
+    .hero{min-height:0;background:var(--petroleum)}
     .hero__inner:before{display:none}
-    .hero-art{position:absolute;inset:0 0 188px;display:block}
-    .hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-    .hero-panel{position:absolute;left:0;right:0;bottom:0;padding:22px 0 24px;background:var(--petroleum);border-top:6px solid var(--yellow)}
-    .hero-panel__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
-    .hero-panel .campaign-title{font-size:clamp(46px,4.8vw,64px);line-height:.9}
-    .hero-panel .campaign-title span{color:#fff}
-    .hero-panel .period{margin:10px 0 0;font-size:17px;color:var(--yellow)}
-    .hero-panel .offers{grid-template-columns:1fr 1fr;gap:12px}
-    .hero-panel .offer-card{min-height:112px;padding:13px 16px;gap:8px;border:0;background:#0d4853}
+    .hero-art{position:absolute;left:0;right:0;top:0;height:var(--art-h);overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,rgba(0,0,0,.45) 90%,transparent);mask-image:linear-gradient(#000 80%,rgba(0,0,0,.45) 90%,transparent)}
+    .hero-art:before{content:"";position:absolute;inset:-60px;background:url(/largada-2027-desktop-v2.webp) 50% 50%/100% 100%;filter:blur(22px)}
+    .hero-art img{position:relative;height:100%;width:auto;max-width:none;aspect-ratio:1672/941;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+    .hero-panel{position:absolute;left:0;right:0;bottom:0;height:var(--info);display:flex;align-items:center}
+    .hero-panel__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+    .hero-panel .period{margin:0;color:#fff;font-size:23px;font-weight:900;font-style:italic;line-height:1.15;letter-spacing:-.02em}
+    .hero-panel .period span{display:block;max-width:8.5em}
+    .hero-panel .period small{display:block;margin-top:6px;color:var(--yellow);font-size:15px;font-style:normal;font-weight:800;letter-spacing:0}
+    .hero-panel .offers{grid-template-columns:1.15fr 1fr;gap:12px}
+    .hero-panel .offer-card{min-height:0;padding:13px 16px;gap:7px;border:0;background:#0d4853}
     .hero-panel .offer-card:first-child{background:#fff;border:0}
     .hero-panel .offer-card .discount{font-size:clamp(32px,3vw,40px)}
     .hero-panel .offer-card .discount small{display:inline;margin:0 0 0 8px;font-size:18px}
     .hero-panel .offer-card .offer-name{font-size:15px}
     .hero-panel .offer-card .offer-note{font-size:13px}
-    .hero-panel .hero-cta{min-height:56px;padding:0 20px;background:var(--yellow);color:var(--text);font-size:16px;letter-spacing:0;white-space:nowrap}
+    .hero-panel .hero-cta{min-height:58px;padding:0 20px;background:var(--yellow);color:var(--text);font-size:16px;letter-spacing:0;white-space:nowrap}
     .hero-panel .hero-cta:hover{background:#ffd75f}
     @media(max-width:1180px) and (min-width:761px){
-      :root{--hero-h:calc(50vw + 290px)}
-      .hero-art{bottom:290px}
-      .hero-panel__in{grid-template-columns:1fr auto;gap:18px 24px}
+      :root{--info:216px}
+      .hero-panel__in{grid-template-columns:1fr auto;gap:14px 24px}
+      .hero-panel .period span{max-width:none}
       .hero-panel .offers{grid-column:1/-1;grid-row:2}
     }
-    @media(max-width:1180px){.hero-panel .offer-card .discount small{display:block;margin:5px 0 0}}
     @media(max-width:760px){
-      :root{--hero-h:max(640px,100svh)}
-      .hero{min-height:0;background:#005066}
-      .hero-art{--up:clamp(-12vw,calc(100svh - 87vw - 388px),0px);inset:var(--up) 0 auto;aspect-ratio:1080/1920;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-      .hero-art img{object-position:50% 0}
-      .hero-panel{top:calc(87vw + clamp(-12vw,calc(100svh - 87vw - 388px),0px));padding:0 0 14px;background:none;border:0;display:flex;align-items:center}
-      .hero-panel__in{display:flex;flex-direction:column;align-items:stretch;gap:clamp(10px,2.2svh,20px)}
-      .hero-panel .campaign-title{font-size:clamp(54px,17.5vw,80px);line-height:.86}
-      .hero-panel .period{font-size:18px;margin-top:9px}
+      :root{--hero-h:max(620px,100svh);--art-h:177.7vw}
+      .hero{background:#005066}
+      .hero-art{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+      .hero-art:before{display:none}
+      .hero-art img{width:100%;height:auto;aspect-ratio:941/1672;-webkit-mask-image:none;mask-image:none}
+      .hero-panel{top:88vw;height:auto;padding-bottom:12px}
+      .hero-panel__in{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.6svh,24px)}
+      .hero-panel .period{font-size:clamp(24px,7.2vw,32px)}
+      .hero-panel .period span{max-width:none;white-space:nowrap}
+      .hero-panel .period small{font-size:17px;margin-top:3px}
       .hero-panel .offers{grid-template-columns:1.06fr 1fr;gap:8px}
-      .hero-panel .offer-card{min-height:0;padding:11px;gap:7px;background:var(--petroleum)}
+      .hero-panel .offer-card{padding:clamp(11px,2svh,18px) 11px;gap:8px;background:var(--petroleum)}
       .hero-panel .offer-card .discount{font-size:clamp(30px,9.2vw,42px)}
-      .hero-panel .offer-card .discount small{font-size:16px;margin-top:4px}
-      .hero-panel .offer-card .offer-name{font-size:14px}
-      .hero-panel .hero-cta{margin:0;min-height:52px;font-size:17px}
+      .hero-panel .offer-card .discount small{display:block;font-size:16px;margin:4px 0 0}
+      .hero-panel .hero-cta{margin:0;min-height:54px;font-size:18px}
     }
     .legend{border-top-color:var(--teal)}
     .track-divider,footer:before{background:repeating-linear-gradient(90deg,var(--yellow) 0 54px,transparent 54px 63px)}
@@ -424,16 +425,15 @@
   <header class="hero" id="topo">
     <h1 class="sr-only">Largada Nitron 2027: 10% OFF no Clube e 5% OFF nas Tabelas Padrão e Acelera, de 01/01 a 28/02/2027</h1>
     <div class="hero__inner">
-      <picture class="hero-art">
-        <source media="(max-width:760px)" srcset="/largada-2027-mobile.webp" width="1080" height="1920">
-        <img src="/largada-2027-desktop.webp" alt="" width="2000" height="1125" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="hero-art" aria-hidden="true">
+        <picture>
+          <source media="(max-width:760px)" srcset="/largada-2027-mobile-v2.webp" width="941" height="1672">
+          <img src="/largada-2027-desktop-v2.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
       <div class="hero-panel">
         <div class="wrap hero-panel__in">
-          <div class="hero-panel__title">
-            <h2 class="campaign-title"><span class="title-main">Largada</span><span class="title-tail">Nitron 2027</span></h2>
-            <p class="period">De 01/01 a 28/02/2027</p>
-          </div>
+          <p class="period"><span>De 01/01 a 28/02/2027</span><small>54 itens selecionados</small></p>
           <div class="offers" aria-label="Condições da campanha">
             <article class="offer-card">
               <strong class="discount">10% OFF<small>+ 5% bonificado</small></strong>
