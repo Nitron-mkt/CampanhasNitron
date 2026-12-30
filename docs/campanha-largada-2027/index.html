@@ -374,11 +374,11 @@
       .price-block--clube .price-new{font-size:29px}
     }
     /* Arte da campanha: imagem normal, de ponta a ponta; só esmaece embaixo, onde ficam as informações (abaixo dos pés) */
-    :root{--info:132px;--art-h:56.28vw;--hero-h:calc(48.6vw + var(--info))}
+    :root{--info:128px;--art-h:max(40.95vw,min(56.28vw,calc((max(540px,100svh) - var(--info))/.86)));--hero-h:calc(var(--art-h)*.86 + var(--info))}
     .hero{min-height:0;background:var(--petroleum)}
     .hero__inner:before{display:none}
     .hero-art{position:absolute;left:0;right:0;top:0;height:var(--art-h);overflow:hidden;-webkit-mask-image:linear-gradient(#000 84%,rgba(0,0,0,.4) 91%,transparent 99%);mask-image:linear-gradient(#000 84%,rgba(0,0,0,.4) 91%,transparent 99%)}
-    .hero-art img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:1672/941}
+    .hero-art img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
     @media(min-width:761px){.hero__inner{opacity:calc(1.9 - var(--p)*2.8);transform:none}.bar{background:rgba(6,50,58,calc((var(--p) - .45)*4))}}
     .hero-panel{position:absolute;left:0;right:0;bottom:0;height:var(--info);display:flex;align-items:center}
     .hero-panel__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
@@ -404,7 +404,7 @@
       :root{--hero-h:max(620px,100svh);--art-h:177.7vw}
       .hero{background:#005066}
       .hero-art{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-      .hero-art img{width:100%;height:auto;aspect-ratio:941/1672}
+      .hero-art img{position:static;transform:none;width:100%;height:auto;aspect-ratio:941/1672}
       .hero-panel{top:88vw;height:auto;padding-bottom:12px}
       .hero-panel__in{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.6svh,24px)}
       .hero-panel .period{font-size:clamp(24px,7.2vw,32px)}
@@ -427,7 +427,8 @@
       <div class="hero-art" aria-hidden="true">
         <picture>
           <source media="(max-width:760px)" srcset="/largada-2027-mobile-v2.webp" width="941" height="1672">
-          <img src="/largada-2027-desktop-v2.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+          <source media="(max-aspect-ratio:13/10),(min-width:1181px) and (max-aspect-ratio:16/10)" srcset="/largada-2027-desktop-v2.webp" width="1672" height="941">
+          <img src="/largada-2027-desktop-v3.webp" alt="" width="2300" height="941" fetchpriority="high" decoding="async">
         </picture>
       </div>
       <div class="hero-panel">
